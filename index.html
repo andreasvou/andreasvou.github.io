@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ανδρέας Βούλγαρης — Portfolio</title>
+<meta name="description" content="Portfolio — IT Operations, LMS & ERP/CRM, Learning Technologies, Process Automation">
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#13305a; --blue:#1f6feb; --sky:#e8f1fd; --ink:#1b2430; --muted:#5b6675;
+    --line:#e3e8ef; --bg:#f7f9fc; --card:#ffffff; --radius:14px;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+  a{color:var(--blue)}
+  a:focus-visible, button:focus-visible{outline:3px solid #ffb703;outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+  .skip:focus{left:12px;top:12px}
+
+  header.top{position:sticky;top:0;z-index:5;background:rgba(11,31,58,.96);backdrop-filter:blur(6px)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{color:#fff;font-weight:700;text-decoration:none;letter-spacing:.2px}
+  nav.links{display:flex;gap:18px;align-items:center}
+  nav.links a{color:#cfe0f7;text-decoration:none;font-size:15px}
+  nav.links a:hover{color:#fff}
+  .lang{display:flex;border:1px solid #3b5884;border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;color:#cfe0f7;border:0;padding:6px 12px;font:600 13px var(--font);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+  @media (max-width:760px){nav.links a{display:none}}
+
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1b4a86 100%);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+  .hero svg.net{position:absolute;right:-60px;top:-20px;width:520px;opacity:.22;pointer-events:none}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 10px}
+  .hero .role{font-size:clamp(17px,2.4vw,20px);color:#cfe0f7;margin:0 0 22px;max-width:760px}
+  .hero p.lead{max-width:720px;color:#e6eefa;margin:0 0 26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:14px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+  .btn.primary{background:#fff;color:var(--navy)}
+  .btn.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+
+  section{padding:60px 0}
+  h2{font-size:clamp(24px,3.4vw,30px);margin:0 0 8px;color:var(--navy)}
+  .sub{color:var(--muted);margin:0 0 30px;max-width:720px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(11,31,58,.06)}
+  .stat b{display:block;font-size:26px;color:var(--navy)}
+  .stat span{color:var(--muted);font-size:14px}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:22px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+  @media (max-width:860px){.case{grid-template-columns:1fr}}
+  .case h3{margin:6px 0 10px;font-size:21px;color:var(--navy)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:3px 10px;border-radius:999px}
+  .status{display:inline-block;font-size:12px;font-weight:600;color:#7a4b00;background:#fff3d6;padding:3px 10px;border-radius:999px;margin-left:6px}
+  dl.prs{margin:14px 0 0}
+  dl.prs dt{font-weight:700;color:var(--navy);margin-top:12px;font-size:15px}
+  dl.prs dd{margin:2px 0 0;color:#2c3746}
+  ul.tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0 0}
+  ul.tools li{font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 9px;color:#3a4656}
+  figure.shot{margin:0;border:2px dashed #c8d3e2;border-radius:12px;background:repeating-linear-gradient(45deg,#f4f7fb,#f4f7fb 10px,#eef3f9 10px,#eef3f9 20px);min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:16px}
+  figure.shot img{max-width:100%;border-radius:10px;display:block}
+  .note{font-size:14px;color:var(--muted)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .box h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+  .box ul{margin:0;padding-left:18px;color:#2c3746}
+
+  footer{background:var(--navy);color:#cfe0f7;padding:44px 0}
+  footer h2{color:#fff}
+  footer a{color:#fff}
+  .small{font-size:13px;color:#9fb4d1;margin-top:26px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span></a>
+    <nav class="links" aria-label="Menu">
+      <a href="#work"><span lang="el">Δουλειές</span><span lang="en">Work</span></a>
+      <a href="#skills"><span lang="el">Δεξιότητες</span><span lang="en">Skills</span></a>
+      <a href="#contact"><span lang="el">Επικοινωνία</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <svg class="net" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="#9cc4ff" stroke-width="1.2">
+    <g fill="#9cc4ff"><circle cx="40" cy="60" r="4"/><circle cx="140" cy="30" r="5"/><circle cx="250" cy="80" r="4"/><circle cx="350" cy="40" r="5"/><circle cx="90" cy="170" r="5"/><circle cx="210" cy="190" r="6"/><circle cx="330" cy="160" r="4"/><circle cx="150" cy="270" r="4"/><circle cx="290" cy="260" r="5"/></g>
+    <path d="M40 60L140 30L250 80L350 40M40 60L90 170L210 190L330 160L350 40M140 30L210 190M250 80L330 160M90 170L150 270L290 260L330 160M210 190L290 260M250 80L210 190"/>
+  </svg>
+  <div class="wrap">
+    <h1><span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span></h1>
+    <p class="role"><span lang="el">IT Operations &amp; Systems Administration · LMS &amp; ERP/CRM · Τεχνολογίες Μάθησης · Αυτοματοποίηση Διαδικασιών</span><span lang="en">IT Operations &amp; Systems Administration · LMS &amp; ERP/CRM · Learning Technologies · Process Automation</span></p>
+    <p class="lead">
+      <span lang="el">Κρατάω την τεχνολογία των οργανισμών κατάρτισης σε λειτουργία και τη βελτιώνω. Εδώ θα βρείτε επιλεγμένα δείγματα δουλειάς μου: μαθήματα e-learning, υλοποίηση ERP/CRM, εργαλεία και αυτοματισμούς.</span>
+      <span lang="en">I keep the technology of training organisations running, and I make it work better. Here are selected examples of my work: e-learning courses, an ERP/CRM implementation, tools and automations.</span>
+    </p>
+    <ul class="chips">
+      <li>Moodle · MELo · Pixel</li><li>Argus ERP/CRM</li><li>Google Workspace</li><li>Google Apps Script</li><li>Windows Server</li><li>Mindsmith · Storyline · Rise</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="#work"><span lang="el">Δείτε τη δουλειά μου</span><span lang="en">See my work</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/andreas-voulgaris-728ab6234" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/andreasvou" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>7.000+</b><span lang="el">ωφελούμενοι εκπαιδεύτηκαν μέσα από LMS που διαχειρίστηκα</span><span lang="en">learners trained on LMS platforms I administered</span></div>
+    <div class="stat"><b>2</b><span lang="el">υλοποιήσεις ERP/CRM σε κέντρα διά βίου μάθησης</span><span lang="en">ERP/CRM implementations for lifelong learning centres</span></div>
+    <div class="stat"><b>~4</b><span lang="el">χρόνια ως υπεύθυνος τεχνικού τμήματος</span><span lang="en">years leading a technical department</span></div>
+    <div class="stat"><b>BSc</b><span lang="el">Cyber Security and Networks (UEL)</span><span lang="en">Cyber Security and Networks (UEL)</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2><span lang="el">Επιλεγμένες δουλειές</span><span lang="en">Selected work</span></h2>
+    <p class="sub"><span lang="el">Για κάθε δουλειά: ποια ήταν η ανάγκη, τι έκανα και τι προέκυψε. Δεν περιλαμβάνονται στοιχεία πελατών ή εσωτερικά δεδομένα οργανισμών.</span><span lang="en">For each piece of work: the need, what I did and the outcome. No client details or internal organisational data are included.</span></p>
+
+    <!-- 1. Basic computer skills course -->
+    <article class="case">
+      <div>
+        <span class="tag">E-learning</span><span class="status"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span>
+        <h3><span lang="el">«Βασικές δεξιότητες Η/Υ με τη βοήθεια του AI»</span><span lang="en">“Basic Computer Skills with the help of AI”</span></h3>
+        <dl class="prs">
+          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
+          <dd><span lang="el">Ενήλικες που ετοιμάζονται για πιστοποίηση γνώσεων υπολογιστή χρειάζονται εξάσκηση στην πράξη, όχι μόνο θεωρία.</span><span lang="en">Adults preparing for computer-skills certification need hands-on practice, not just theory.</span></dd>
+          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
+          <dd><span lang="el">Σχεδίασα και έγραψα ασύγχρονο πρόγραμμα (Word, Excel, Internet-Outlook) με διαδραστικές προσομοιώσεις Excel και τεστ εξάσκησης βασισμένα στην ύλη της ΚΥΑ 33198/Κ6/2023.</span><span lang="en">I designed and wrote an asynchronous course (Word, Excel, Internet-Outlook) with interactive Excel simulations and practice tests based on the official Greek syllabus (Joint Ministerial Decision 33198/K6/2023).</span></dd>
+          <dt><span lang="el">Αποτέλεσμα</span><span lang="en">Outcome</span></dt>
+          <dd><span lang="el">Ο εκπαιδευόμενος δοκιμάζει χωρίς φόβο λάθους, σε σύντομες ενότητες. Το μάθημα είναι υπό ανάπτυξη.</span><span lang="en">Learners practise safely in short units. The course is still in development.</span></dd>
+        </dl>
+        <ul class="tools"><li>Mindsmith</li><li>AI</li><li>Instructional design</li></ul>
+      </div>
+      <figure class="shot"><figcaption><span lang="el">[ Στιγμιότυπο: προσομοίωση Excel ]</span><span lang="en">[ Screenshot: Excel simulation ]</span></figcaption></figure>
+    </article>
+
+    <!-- 2. AI course -->
+    <article class="case">
+      <div>
+        <span class="tag">E-learning</span><span class="status"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span>
+        <h3><span lang="el">«Εισαγωγή στη Σύγχρονη Τεχνητή Νοημοσύνη»</span><span lang="en">“Introduction to Modern Artificial Intelligence”</span></h3>
+        <dl class="prs">
+          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
+          <dd><span lang="el">Μια κατανοητή εισαγωγή στο AI για το ευρύ κοινό, με εξάσκηση και όχι μόνο ορισμούς.</span><span lang="en">An accessible introduction to AI for a general audience, with practice rather than definitions alone.</span></dd>
+          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
+          <dd><span lang="el">Σχεδιάζω και γράφω πρόγραμμα 12 ενοτήτων, με διαδραστικές δραστηριότητες που φιλοξενούνται σε Cloudflare Workers.</span><span lang="en">I am designing and writing a 12-unit course, with interactive activities hosted on Cloudflare Workers.</span></dd>
+        </dl>
+        <ul class="tools"><li>Mindsmith</li><li>Cloudflare Workers</li><li>HTML/CSS</li></ul>
+      </div>
+      <figure class="shot"><figcaption><span lang="el">[ Στιγμιότυπο: διαδραστική δραστηριότητα ]</span><span lang="en">[ Screenshot: interactive activity ]</span></figcaption></figure>
+    </article>
+
+    <!-- 3. Inbox Zero -->
+    <article class="case">
+      <div>
+        <span class="tag">E-learning</span><span class="status"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span>
+        <h3>Inbox Zero Masterclass</h3>
+        <dl class="prs">
+          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
+          <dd><span lang="el">Οι επαγγελματίες χάνουν χρόνο στη διαχείριση email και ημερολογίου.</span><span lang="en">Professionals lose time managing email and calendars.</span></dd>
+          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
+          <dd><span lang="el">Σχεδιάζω ασύγχρονο πρόγραμμα έως 50 ωρών για την οργάνωση email και ημερολογίου σε Outlook και Gmail, με αξιοποίηση του AI.</span><span lang="en">I am designing an asynchronous course of up to 50 hours on organising email and calendars in Outlook and Gmail, using AI.</span></dd>
+        </dl>
+        <ul class="tools"><li>Outlook</li><li>Gmail</li><li>AI</li></ul>
+      </div>
+      <figure class="shot"><figcaption><span lang="el">[ Στιγμιότυπο: δομή μαθήματος ]</span><span lang="en">[ Screenshot: course structure ]</span></figcaption></figure>
+    </article>
+
+    <!-- 4. Argus -->
+    <article class="case">
+      <div>
+        <span class="tag">ERP/CRM</span>
+        <h3><span lang="el">Υλοποίηση Argus ERP/CRM σε κέντρα διά βίου μάθησης</span><span lang="en">Argus ERP/CRM implementation for lifelong learning centres</span></h3>
+        <dl class="prs">
+          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
+          <dd><span lang="el">Ένας οργανισμός κατάρτισης χρειάζεται ένα σύστημα για προγράμματα, εκπαιδευόμενους, πωλήσεις και ροές εργασίας, που να το χρησιμοποιεί άνετα το προσωπικό.</span><span lang="en">A training organisation needs one system for programmes, learners, sales and workflows that its staff can use with confidence.</span></dd>
+          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
+          <dd><span lang="el">Το έστησα από την αρχή σε δύο κέντρα: ανάλυση απαιτήσεων, παραμετροποίηση (προγράμματα, CRM, marketing, χρήστες, ροές εργασίας), στήσιμο δεδομένων, οδηγοί χρήσης, εκπαίδευση προσωπικού και υποστήριξη στην έναρξη λειτουργίας. Στο ΚΕΚ10 ήμουν ο Super Administrator του συστήματος.</span><span lang="en">I set it up from scratch for two centres: requirements analysis, configuration (programmes, CRM, marketing, users, workflows), data setup, user guides, staff training and go-live support. At KEK10 I was the system's Super Administrator.</span></dd>
+          <dt><span lang="el">Αποτέλεσμα</span><span lang="en">Outcome</span></dt>
+          <dd><span lang="el">Το προσωπικό δουλεύει σε ένα κοινό σύστημα, με τεκμηριωμένες διαδικασίες.</span><span lang="en">Staff work in one shared system, with documented procedures.</span></dd>
+        </dl>
+        <ul class="tools"><li>Argus ERP/CRM</li><li>Requirements analysis</li><li>User training</li><li>Documentation</li></ul>
+      </div>
+      <figure class="shot"><figcaption><span lang="el">[ Διάγραμμα: τα βήματα της υλοποίησης ]</span><span lang="en">[ Diagram: implementation steps ]</span></figcaption></figure>
+    </article>
+
+    <!-- 5. IT Master Tools -->
+    <article class="case">
+      <div>
+        <span class="tag"><span lang="el">Εφαρμογή</span><span lang="en">Application</span></span><span class="status"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span>
+        <h3>IT Master Tools</h3>
+        <dl class="prs">
+          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
+          <dd><span lang="el">Η υποστήριξη εταιρικών υπολογιστών και εργαστηρίων κατάρτισης περιλαμβάνει πολλές ίδιες εργασίες σε πολλά μηχανήματα.</span><span lang="en">Supporting company workstations and training labs means repeating the same tasks on many machines.</span></dd>
+          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
+          <dd><span lang="el">Αναπτύσσω εφαρμογή Windows για διαχείριση και συντήρηση υπολογιστών: χρήστες, ασφάλεια, δίσκοι, διαγνωστικά, δίκτυο, μαζικές εργασίες και αναφορές, με ενσωματωμένο chat, meetings και ticketing για την εσωτερική υποστήριξη.</span><span lang="en">I am developing a Windows application for managing and maintaining computers: users, security, disks, diagnostics, network, bulk tasks and reports, with built-in chat, meetings and ticketing for internal support.</span></dd>
+        </dl>
+        <ul class="tools"><li>Windows</li><li>AI-assisted development</li><li>IT support</li></ul>
+      </div>
+      <figure class="shot"><figcaption><span lang="el">[ Στιγμιότυπο: κεντρική οθόνη ]</span><span lang="en">[ Screenshot: main screen ]</span></figcaption></figure>
+    </article>
+
+    <!-- 6. Apps Script -->
+    <article class="case">
+      <div>
+        <span class="tag"><span lang="el">Αυτοματοποίηση</span><span lang="en">Automation</span></span>
+        <h3><span lang="el">Αυτοματισμοί με Google Apps Script</span><span lang="en">Google Apps Script automations</span></h3>
+        <dl class="prs">
+          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
+          <dd><span lang="el">Επαναλαμβανόμενοι έλεγχοι και ενημερώσεις που γίνονταν με το χέρι κάθε εβδομάδα.</span><span lang="en">Repetitive checks and updates that were done by hand every week.</span></dd>
+          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
+          <dd><span lang="el">Αυτοματισμοί πάνω στο Google Workspace: ειδοποιήσεις, έλεγχοι εγγραφών και ενημέρωση δεδομένων ανάμεσα σε εργαλεία.</span><span lang="en">Automations on Google Workspace: notifications, enrolment checks and data updates between tools.</span></dd>
+          <dt><span lang="el">Αποτέλεσμα</span><span lang="en">Outcome</span></dt>
+          <dd><span lang="el">Σημαντική εξοικονόμηση χρόνου σε επαναλαμβανόμενες εργασίες και λιγότερα λάθη.</span><span lang="en">Significant time saved on repetitive tasks, and fewer errors.</span></dd>
+        </dl>
+        <ul class="tools"><li>Google Apps Script</li><li>Google Sheets</li><li>Gmail</li></ul>
+        <p class="note"><a href="https://github.com/andreasvou/apps-script-automations" rel="noopener"><span lang="el">Δείτε παραδείγματα στο GitHub →</span><span lang="en">See examples on GitHub →</span></a></p>
+        <p class="note"><span lang="el">Ο κώδικας που γράφτηκε για εργοδότες δεν δημοσιεύεται.</span><span lang="en">Code written for employers is not published.</span></p>
+      </div>
+      <figure class="shot"><figcaption><span lang="el">[ Διάγραμμα: πριν / μετά ]</span><span lang="en">[ Diagram: before / after ]</span></figcaption></figure>
+    </article>
+  </div>
+</section>
+
+<section id="skills" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2><span lang="el">Δεξιότητες</span><span lang="en">Skills</span></h2>
+    <p class="sub"><span lang="el">Αυτά που έχω εφαρμόσει στη δουλειά, και αυτά που αναπτύσσω τώρα.</span><span lang="en">What I have applied at work, and what I am developing now.</span></p>
+    <div class="grid3">
+      <div class="box">
+        <h3>IT Operations</h3>
+        <ul><li>Windows Server, SQL Server, IIS</li><li><span lang="el">Δίκτυα, virtualization</span><span lang="en">Networks, virtualization</span></li><li><span lang="el">Google Workspace, πρόσβαση χρηστών</span><span lang="en">Google Workspace, user access</span></li><li>Help desk &amp; IT support</li></ul>
+      </div>
+      <div class="box">
+        <h3><span lang="el">Τεχνολογίες Μάθησης</span><span lang="en">Learning Technologies</span></h3>
+        <ul><li>Moodle, MELo, Pixel</li><li>Argus ERP/CRM</li><li>Mindsmith, Storyline, Rise</li><li><span lang="el">Εκπαίδευση Εκπαιδευτών Ενηλίκων (100 ώρες)</span><span lang="en">Adult Trainer Training (100 hours)</span></li></ul>
+      </div>
+      <div class="box">
+        <h3><span lang="el">Συντονισμός &amp; αυτοματοποίηση</span><span lang="en">Coordination &amp; automation</span></h3>
+        <ul><li><span lang="el">Χρονοδιαγράμματα, παραδοτέα, αναφορές</span><span lang="en">Timelines, deliverables, reporting</span></li><li>Stakeholder management</li><li>Google Apps Script</li><li><span lang="el">Τεκμηρίωση και εκπαίδευση χρηστών</span><span lang="en">Documentation and user training</span></li></ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px"><b><span lang="el">Σε ανάπτυξη:</span><span lang="en">Developing:</span></b> SCORM &amp; xAPI · Supabase &amp; APIs · <span lang="el">ανάλυση δεδομένων με AI</span><span lang="en">AI-assisted data analysis</span> · <span lang="el">κυβερνοασφάλεια</span><span lang="en">cybersecurity</span></p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2><span lang="el">Ας μιλήσουμε</span><span lang="en">Let’s talk</span></h2>
+    <p><span lang="el">Για θέσεις ή συνεργασίες σε IT operations, διαχείριση LMS και τεχνολογίες μάθησης, στην Αθήνα, υβριδικά ή εξ αποστάσεως.</span><span lang="en">For roles or collaborations in IT operations, LMS administration and learning technologies, in Athens, hybrid or remote.</span></p>
+    <p>Email: <a href="mailto:a1voulgaris@gmail.com">a1voulgaris@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/andreas-voulgaris-728ab6234" rel="noopener">linkedin.com/in/andreas-voulgaris-728ab6234</a><br>GitHub: <a href="https://github.com/andreasvou" rel="noopener">github.com/andreasvou</a></p>
+    <p class="small">© 2026 <span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'Andreas Voulgaris — Portfolio' : 'Ανδρέας Βούλγαρης — Portfolio';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  var hash = (location.hash || '').toLowerCase();
+  if (hash === '#en' || hash === '#el') saved = hash.slice(1);
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+</body>
+</html>
