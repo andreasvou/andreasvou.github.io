@@ -1,2 +1,4 @@
 # andreasvou.github.io
-Portfolio - Andreas Voulgaris (IT Operations, LMS &amp; ERP/CRM, Learning Technologies)
+Portfolio – Andreas Voulgaris (digital course creation, learning technologies, LMS, IT)
+
+Live site: https://andreasvou.github.io
