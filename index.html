@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ανδρέας Βούλγαρης — Portfolio</title>
-<meta name="description" content="Portfolio — IT Operations, LMS & ERP/CRM, Learning Technologies, Process Automation">
+<meta name="description" content="Portfolio — Δημιουργία ψηφιακών μαθημάτων, LMS, Τεχνολογίες Μάθησης, IT / Digital course creation, LMS, Learning Technologies, IT">
 <style>
   :root{
     --navy:#0b1f3a; --navy2:#13305a; --blue:#1f6feb; --sky:#e8f1fd; --ink:#1b2430; --muted:#5b6675;
@@ -47,11 +47,14 @@
   section{padding:60px 0}
   h2{font-size:clamp(24px,3.4vw,30px);margin:0 0 8px;color:var(--navy)}
   .sub{color:var(--muted);margin:0 0 30px;max-width:720px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-34px;position:relative}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(11,31,58,.06)}
   .stat b{display:block;font-size:26px;color:var(--navy)}
   .stat span{color:var(--muted);font-size:14px}
-  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat b span{color:inherit;font-size:inherit}
+  .stat .edu{display:block;line-height:1.45}
+  .stat .edu+.edu{margin-top:4px}
+  @media (max-width:760px){.stats{grid-template-columns:1fr}}
 
   .case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:22px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
   @media (max-width:860px){.case{grid-template-columns:1fr}}
@@ -109,13 +112,13 @@
   </svg>
   <div class="wrap">
     <h1><span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span></h1>
-    <p class="role"><span lang="el">IT Operations &amp; Systems Administration · LMS &amp; ERP/CRM · Τεχνολογίες Μάθησης · Αυτοματοποίηση Διαδικασιών</span><span lang="en">IT Operations &amp; Systems Administration · LMS &amp; ERP/CRM · Learning Technologies · Process Automation</span></p>
+    <p class="role"><span lang="el">Δημιουργία ψηφιακών μαθημάτων · Τεχνολογίες Μάθησης · LMS · IT</span><span lang="en">Digital course creation · Learning Technologies · LMS · IT</span></p>
     <p class="lead">
-      <span lang="el">Κρατάω την τεχνολογία των οργανισμών κατάρτισης σε λειτουργία και τη βελτιώνω. Εδώ θα βρείτε επιλεγμένα δείγματα δουλειάς μου: μαθήματα e-learning, υλοποίηση ERP/CRM, εργαλεία και αυτοματισμούς.</span>
-      <span lang="en">I keep the technology of training organisations running, and I make it work better. Here are selected examples of my work: e-learning courses, an ERP/CRM implementation, tools and automations.</span>
+      <span lang="el">Σχεδιάζω και δημιουργώ ψηφιακά μαθήματα με έμφαση στην εμπειρία μάθησης: σύντομες ενότητες, διαδραστικές προσομοιώσεις και εξάσκηση στην πράξη. Στη δουλειά αυτή φέρνω και την τεχνική μου εμπειρία από την πληροφορική και τη διαχείριση LMS. Εδώ θα βρείτε επιλεγμένα δείγματα.</span>
+      <span lang="en">I design and build digital courses with a focus on the learning experience: short units, interactive simulations and hands-on practice. I bring to this work my technical background in IT and LMS administration. Here are selected examples.</span>
     </p>
     <ul class="chips">
-      <li>Moodle · MELo · Pixel</li><li>Argus ERP/CRM</li><li>Google Workspace</li><li>Google Apps Script</li><li>Windows Server</li><li>Mindsmith · Storyline · Rise</li>
+      <li>Mindsmith · Storyline · Rise</li><li>Moodle · MELo · Pixel</li><li>AI</li><li>Google Workspace</li><li>Google Apps Script</li>
     </ul>
     <div class="cta">
       <a class="btn primary" href="#work"><span lang="el">Δείτε τη δουλειά μου</span><span lang="en">See my work</span></a>
@@ -127,10 +130,9 @@
 
 <div class="wrap">
   <div class="stats">
-    <div class="stat"><b>7.000+</b><span lang="el">ωφελούμενοι εκπαιδεύτηκαν μέσα από LMS που διαχειρίστηκα</span><span lang="en">learners trained on LMS platforms I administered</span></div>
-    <div class="stat"><b>2</b><span lang="el">υλοποιήσεις ERP/CRM σε κέντρα διά βίου μάθησης</span><span lang="en">ERP/CRM implementations for lifelong learning centres</span></div>
-    <div class="stat"><b>~4</b><span lang="el">χρόνια ως υπεύθυνος τεχνικού τμήματος</span><span lang="en">years leading a technical department</span></div>
-    <div class="stat"><b>BSc</b><span lang="el">Cyber Security and Networks (UEL)</span><span lang="en">Cyber Security and Networks (UEL)</span></div>
+    <div class="stat"><b>5</b><span lang="el">χρόνια στον κλάδο της εκπαίδευσης</span><span lang="en">years in the education sector</span></div>
+<div class="stat"><b>10</b><span lang="el">χρόνια στον χώρο της πληροφορικής</span><span lang="en">years in IT</span></div>
+<div class="stat"><b><span lang="el">Εκπαίδευση</span><span lang="en">Education</span></b><span class="edu">BSc Cyber Security and Networks (UEL)</span><span class="edu"><span lang="el">ΙΕΚ – Τεχνικός Δικτύων και Τηλεπικοινωνιών</span><span lang="en">IEK vocational diploma – Network and Telecommunications Technician</span></span></div>
   </div>
 </div>
 
@@ -189,24 +191,6 @@
       <figure class="media"><img src="img/inbox-zero.webp" width="800" height="550" loading="lazy" alt="Άσκηση σειράς βημάτων στον Rules Wizard του Outlook / Rules Wizard step-ordering exercise"><figcaption><span lang="el">Άσκηση εξάσκησης: σωστή σειρά βημάτων για κανόνα στο Outlook.</span><span lang="en">Practice exercise: putting the Outlook rule steps in order.</span></figcaption></figure>
     </article>
 
-    <!-- 4. Argus -->
-    <article class="case">
-      <div>
-        <span class="tag">ERP/CRM</span>
-        <h3><span lang="el">Υλοποίηση Argus ERP/CRM σε κέντρα διά βίου μάθησης</span><span lang="en">Argus ERP/CRM implementation for lifelong learning centres</span></h3>
-        <dl class="prs">
-          <dt><span lang="el">Ανάγκη</span><span lang="en">Need</span></dt>
-          <dd><span lang="el">Ένας οργανισμός κατάρτισης χρειάζεται ένα σύστημα για προγράμματα, εκπαιδευόμενους, πωλήσεις και ροές εργασίας, που να το χρησιμοποιεί άνετα το προσωπικό.</span><span lang="en">A training organisation needs one system for programmes, learners, sales and workflows that its staff can use with confidence.</span></dd>
-          <dt><span lang="el">Τι έκανα</span><span lang="en">What I did</span></dt>
-          <dd><span lang="el">Το έστησα από την αρχή σε δύο κέντρα: ανάλυση απαιτήσεων, παραμετροποίηση (προγράμματα, CRM, marketing, χρήστες, ροές εργασίας), στήσιμο δεδομένων, οδηγοί χρήσης, εκπαίδευση προσωπικού και υποστήριξη στην έναρξη λειτουργίας. Στο ΚΕΚ10 ήμουν ο Super Administrator του συστήματος.</span><span lang="en">I set it up from scratch for two centres: requirements analysis, configuration (programmes, CRM, marketing, users, workflows), data setup, user guides, staff training and go-live support. At KEK10 I was the system's Super Administrator.</span></dd>
-          <dt><span lang="el">Αποτέλεσμα</span><span lang="en">Outcome</span></dt>
-          <dd><span lang="el">Το προσωπικό δουλεύει σε ένα κοινό σύστημα, με τεκμηριωμένες διαδικασίες.</span><span lang="en">Staff work in one shared system, with documented procedures.</span></dd>
-        </dl>
-        <ul class="tools"><li>Argus ERP/CRM</li><li>Requirements analysis</li><li>User training</li><li>Documentation</li></ul>
-      </div>
-      <figure class="media"><svg viewBox="0 0 400 300" role="img" aria-label="Implementation steps"><rect width="400" height="300" fill="#f7f9fc"/><line x1="60" y1="40" x2="60" y2="262" stroke="#9fb4d1" stroke-width="2"/><rect x="80" y="18" width="290" height="36" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/><circle cx="60" cy="36" r="13" fill="#0b1f3a"/><text x="60" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">1</text><text lang="el" x="96" y="41" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Ανάλυση απαιτήσεων</text><text lang="en" x="96" y="41" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Requirements analysis</text><rect x="80" y="63" width="290" height="36" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/><circle cx="60" cy="81" r="13" fill="#0b1f3a"/><text x="60" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">2</text><text lang="el" x="96" y="86" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Παραμετροποίηση συστήματος</text><text lang="en" x="96" y="86" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">System configuration</text><rect x="80" y="108" width="290" height="36" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/><circle cx="60" cy="126" r="13" fill="#0b1f3a"/><text x="60" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">3</text><text lang="el" x="96" y="131" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Στήσιμο δεδομένων</text><text lang="en" x="96" y="131" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Data setup</text><rect x="80" y="153" width="290" height="36" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/><circle cx="60" cy="171" r="13" fill="#0b1f3a"/><text x="60" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">4</text><text lang="el" x="96" y="176" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Οδηγοί χρήσης</text><text lang="en" x="96" y="176" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">User guides</text><rect x="80" y="198" width="290" height="36" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/><circle cx="60" cy="216" r="13" fill="#0b1f3a"/><text x="60" y="221" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">5</text><text lang="el" x="96" y="221" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Εκπαίδευση προσωπικού</text><text lang="en" x="96" y="221" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Staff training</text><rect x="80" y="243" width="290" height="36" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/><circle cx="60" cy="261" r="13" fill="#0b1f3a"/><text x="60" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">6</text><text lang="el" x="96" y="266" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Υποστήριξη στην έναρξη</text><text lang="en" x="96" y="266" font-size="13" fill="#1b2430" font-family="Segoe UI,Arial">Go-live support</text></svg><figcaption><span lang="el">Τα βήματα της υλοποίησης (διάγραμμα).</span><span lang="en">Implementation steps (diagram).</span></figcaption></figure>
-    </article>
-
     <!-- 5. IT Master Tools -->
     <article class="case">
       <div>
@@ -251,12 +235,12 @@
     <p class="sub"><span lang="el">Αυτά που έχω εφαρμόσει στη δουλειά, και αυτά που αναπτύσσω τώρα.</span><span lang="en">What I have applied at work, and what I am developing now.</span></p>
     <div class="grid3">
       <div class="box">
-        <h3>IT Operations</h3>
-        <ul><li>Windows Server, SQL Server, IIS</li><li><span lang="el">Δίκτυα, virtualization</span><span lang="en">Networks, virtualization</span></li><li><span lang="el">Google Workspace, πρόσβαση χρηστών</span><span lang="en">Google Workspace, user access</span></li><li>Help desk &amp; IT support</li></ul>
+        <h3><span lang="el">Ψηφιακά μαθήματα &amp; LMS</span><span lang="en">Digital courses &amp; LMS</span></h3>
+        <ul><li><span lang="el">Σχεδιασμός ασύγχρονων μαθημάτων</span><span lang="en">Asynchronous course design</span></li><li>Mindsmith, Storyline, Rise</li><li>Moodle, MELo, Pixel</li><li><span lang="el">Εκπαίδευση Εκπαιδευτών Ενηλίκων (100 ώρες)</span><span lang="en">Adult Trainer Training (100 hours)</span></li></ul>
       </div>
       <div class="box">
-        <h3><span lang="el">Τεχνολογίες Μάθησης</span><span lang="en">Learning Technologies</span></h3>
-        <ul><li>Moodle, MELo, Pixel</li><li>Argus ERP/CRM</li><li>Mindsmith, Storyline, Rise</li><li><span lang="el">Εκπαίδευση Εκπαιδευτών Ενηλίκων (100 ώρες)</span><span lang="en">Adult Trainer Training (100 hours)</span></li></ul>
+        <h3>IT Operations</h3>
+        <ul><li>Windows Server, SQL Server, IIS</li><li><span lang="el">Δίκτυα, virtualization</span><span lang="en">Networks, virtualization</span></li><li><span lang="el">Google Workspace, πρόσβαση χρηστών</span><span lang="en">Google Workspace, user access</span></li><li>Help desk &amp; IT support</li></ul>
       </div>
       <div class="box">
         <h3><span lang="el">Συντονισμός &amp; αυτοματοποίηση</span><span lang="en">Coordination &amp; automation</span></h3>
@@ -271,7 +255,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2><span lang="el">Ας μιλήσουμε</span><span lang="en">Let’s talk</span></h2>
-    <p><span lang="el">Για συνεργασίες σε τεχνολογίες μάθησης, ψηφιακά μαθήματα, LMS και IT operations.</span><span lang="en">For collaborations in learning technologies, digital courses, LMS and IT operations.</span></p>
+    <p><span lang="el">Για συνεργασίες στη δημιουργία ψηφιακών μαθημάτων, σε τεχνολογίες μάθησης, LMS και IT.</span><span lang="en">For collaborations in digital course creation, learning technologies, LMS and IT.</span></p>
     <p>Email: <a href="mailto:a1voulgaris@gmail.com">a1voulgaris@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/andreas-voulgaris-728ab6234" rel="noopener">linkedin.com/in/andreas-voulgaris-728ab6234</a><br>GitHub: <a href="https://github.com/andreasvou" rel="noopener">github.com/andreasvou</a></p>
     <p class="small">© 2026 <span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span></p>
   </div>
