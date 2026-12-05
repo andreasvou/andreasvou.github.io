@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Έχεις 12 νέα email — δείγμα σεναρίου</title>
+<style>
+:root{--ink:#16232b;--muted:#56656e;--teal:#0e5a52;--coral:#e2603f;--line:#d9e3e0;--soft:#f2f7f5;--ok:#1d6b3a;--okbg:#e3f4e8;--no:#8a2b14;--nobg:#fdeee8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 6px}
+.intro{margin:0 0 10px;color:#33434c}
+.legend{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.legend ul{margin:6px 0 0;padding-left:20px}
+.legend b{color:var(--teal)}
+ol.mails{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mail{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.mail.ok{border-color:#9fd1ae;background:var(--okbg)}
+.mail.no{border-color:#efb7a3;background:var(--nobg)}
+.from{font-size:14px;color:var(--muted)}
+.subj{font-weight:700;margin:2px 0}
+.prev{margin:0 0 8px;color:#33434c;font-size:15px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:13px;font-weight:700;color:var(--muted);padding:0;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;background:#fff;min-height:40px}
+.opts input{margin:0;accent-color:var(--teal)}
+.opts label:has(input:checked){border-color:var(--teal);background:#e6f2ef;font-weight:600}
+.opts label:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.fb{margin:8px 0 0;font-size:15px}
+.fb b{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+button{font:600 16px inherit;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;border:1.5px solid var(--teal);background:#fff;color:var(--teal)}
+button.primary{background:var(--teal);color:#fff}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+#summary{font-weight:700;margin:6px 0 0}
+#summary:empty{display:none}
+.take{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.take[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Έχεις 12 νέα email. Τι κάνεις με το καθένα;</h1>
+  <p class="intro">Δευτέρα πρωί, πριν ξεκινήσει η μέρα. Για κάθε μήνυμα διάλεξε μία από τις πέντε αποφάσεις και μετά πάτησε «Έλεγχος».</p>
+  <div class="legend">
+    <b>Οι πέντε αποφάσεις</b>
+    <ul>
+      <li><b>Διαγραφή:</b> δεν σου χρειάζεται ούτε τώρα ούτε μετά.</li>
+      <li><b>Αρχειοθέτηση:</b> δεν θέλει ενέργεια, αλλά ίσως το χρειαστείς για αναφορά.</li>
+      <li><b>Ανάθεση:</b> το χειρίζεται καλύτερα κάποιος άλλος.</li>
+      <li><b>Άμεση ενέργεια:</b> είναι επείγον ή γίνεται σε λίγα λεπτά.</li>
+      <li><b>Αναβολή με σχέδιο:</b> θέλει δουλειά, οπότε ορίζεις πότε θα γίνει.</li>
+    </ul>
+  </div>
+  <ol class="mails" id="mails"></ol>
+  <div class="bar">
+    <button type="button" class="primary" id="check">Έλεγχος</button>
+    <button type="button" id="reset">Ξανά από την αρχή</button>
+  </div>
+  <p id="summary" role="status" aria-live="polite"></p>
+  <div class="take" id="take" hidden>
+    <b>Τι κρατάμε</b>
+    <p style="margin:6px 0 0">Το Inbox Zero δεν σημαίνει ότι απαντάς σε όλα αμέσως. Σημαίνει ότι για κάθε μήνυμα παίρνεις μία απόφαση, μία φορά. Στο πρόγραμμα, κάθε απόφαση συνδέεται με συγκεκριμένες λειτουργίες του Outlook και του Gmail: κανόνες, φίλτρα, ετικέτες, σημαίες και ημερολόγιο.</p>
+  </div>
+</main>
+<script>
+(function(){
+var D=['Διαγραφή','Αρχειοθέτηση','Ανάθεση','Άμεση ενέργεια','Αναβολή με σχέδιο'];
+var M=[
+ {f:'Κατάστημα ηλεκτρονικών «MegaDeal»',s:'Μόνο σήμερα: -70% σε όλα!',p:'Δεν θυμάσαι να έχεις γραφτεί ποτέ σε αυτή τη λίστα.',a:0,w:'Δεν σου χρειάζεται. Διάγραψέ το και κάνε διαγραφή από τη λίστα, ώστε να μην ξαναέρθει.'},
+ {f:'Προμήθειες γραφείου',s:'Επιβεβαίωση παραγγελίας #4471',p:'Η παραγγελία σας για χαρτί και μελάνια πληρώθηκε και θα παραδοθεί την Τετάρτη.',a:1,w:'Δεν θέλει ενέργεια, αλλά μπορεί να το χρειαστείς αν κάτι πάει στραβά με την παράδοση. Αρχειοθέτηση, ως υλικό αναφοράς.'},
+ {f:'Ελένη Π., πελάτισσα',s:'Λάθος ΑΦΜ στο τιμολόγιο',p:'Το τιμολόγιο που λάβαμε έχει λάθος ΑΦΜ. Το χρειαζόμαστε διορθωμένο σήμερα για να πληρωθεί.',a:3,w:'Είναι επείγον και αφορά πληρωμή. Άμεση ενέργεια.'},
+ {f:'Μαρία Κ., προϊσταμένη',s:'Πρόταση για την εκπαίδευση του Μαρτίου',p:'Ετοίμασε μια πρόταση για το πρόγραμμα εκπαίδευσης του Μαρτίου έως την Παρασκευή.',a:4,w:'Θέλει χρόνο και έχει προθεσμία. Αναβολή με σχέδιο: κλείνεις χρόνο στο ημερολόγιο για να τη γράψεις πριν την Παρασκευή.'},
+ {f:'Γιώργος, λογιστήριο',s:'Άδεια για πρόγραμμα;',p:'Μου λέει το πρόγραμμα ότι έληξε η άδεια. Ξέρεις τι κάνουμε;',a:2,w:'Οι άδειες λογισμικού είναι δουλειά του τμήματος IT. Ανάθεση: το προωθείς εκεί και το παρακολουθείς ως «σε αναμονή».'},
+ {f:'Νίκος, συνάδελφος',s:'Η παρουσίαση της Πέμπτης',p:'Μπορείς να μου στείλεις το αρχείο της παρουσίασης; Το θέλω για να το δω πριν τη συνάντηση.',a:3,w:'Γίνεται σε ένα λεπτό. Άμεση ενέργεια: το στέλνεις τώρα και τελείωσε.'},
+ {f:'Υπηρεσία λογαριασμών',s:'Ο λογαριασμός σας θα κλειδωθεί!',p:'Επιβεβαιώστε τα στοιχεία σας μέσα σε 24 ώρες πατώντας τον παρακάτω σύνδεσμο.',a:0,w:'Πίεση χρόνου, γενικός αποστολέας, σύνδεσμος για στοιχεία: έχει όλα τα σημάδια phishing. Δεν πατάς τίποτα. Το αναφέρεις ως phishing και το διαγράφεις.'},
+ {f:'Ένωση Εκπαιδευτών',s:'Πρόσκληση σε webinar σε 3 εβδομάδες',p:'Θέμα: Ψηφιακά εργαλεία στην εκπαίδευση ενηλίκων. Απαιτείται εγγραφή.',a:4,w:'Σε ενδιαφέρει, αλλά όχι σήμερα. Αναβολή με σχέδιο: κάνεις την εγγραφή όταν έχεις χρόνο μέσα στην εβδομάδα και βάζεις την ημερομηνία στο ημερολόγιο.'},
+ {f:'Πελάτης, κ. Δημητρίου',s:'Ο εκτυπωτής δεν τυπώνει',p:'Από χθες ο εκτυπωτής που μας εγκαταστήσατε βγάζει σφάλμα. Μπορεί κάποιος να βοηθήσει;',a:2,w:'Είναι αίτημα για την τεχνική υποστήριξη. Ανάθεση στο σωστό τμήμα, και παρακολούθηση ότι απαντήθηκε.'},
+ {f:'Ομάδα έργου',s:'Πρακτικά συνάντησης',p:'Σας στέλνουμε τα πρακτικά της χθεσινής συνάντησης για ενημέρωση. Δεν χρειάζεται απάντηση.',a:1,w:'Δεν θέλει ενέργεια, αλλά είναι χρήσιμο αρχείο. Αρχειοθέτηση, για να το βρίσκεις όταν το χρειαστείς.'},
+ {f:'Κοινωνικό δίκτυο',s:'Έχετε 3 νέες ειδοποιήσεις',p:'Δείτε ποιος σχολίασε την ανάρτησή σας.',a:0,w:'Τις ειδοποιήσεις τις βλέπεις ήδη στην εφαρμογή. Διαγραφή, και ίσως ρύθμιση να μην έρχονται με email.'},
+ {f:'Προμηθευτής εξοπλισμού',s:'Προσφορά για 10 νέους υπολογιστές',p:'Σας στέλνουμε την προσφορά που ζητήσατε. Ισχύει έως το τέλος του μήνα.',a:2,w:'Την έγκριση της αγοράς την κάνει η διευθύντρια. Ανάθεση: της την προωθείς με μια σύντομη σημείωση και παρακολουθείς την απάντηση.'}
+];
+var list=document.getElementById('mails'),sum=document.getElementById('summary'),take=document.getElementById('take');
+function build(){list.textContent='';M.forEach(function(m,i){
+ var li=document.createElement('li');li.className='mail';li.id='m'+i;
+ li.innerHTML='<div class="from"></div><div class="subj"></div><p class="prev"></p>';
+ li.querySelector('.from').textContent='Από: '+m.f;li.querySelector('.subj').textContent=(i+1)+'. '+m.s;li.querySelector('.prev').textContent=m.p;
+ var fs=document.createElement('fieldset');var lg=document.createElement('legend');lg.textContent='Απόφαση για το email '+(i+1);fs.appendChild(lg);
+ var o=document.createElement('div');o.className='opts';
+ D.forEach(function(d,k){var l=document.createElement('label');var r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=k;l.appendChild(r);l.appendChild(document.createTextNode(d));o.appendChild(l)});
+ fs.appendChild(o);li.appendChild(fs);var fb=document.createElement('div');fb.className='fb';fb.id='fb'+i;li.appendChild(fb);list.appendChild(li)});
+ sum.textContent='';take.hidden=true}
+document.getElementById('check').onclick=function(){var ok=0,empty=0;M.forEach(function(m,i){
+ var li=document.getElementById('m'+i),fb=document.getElementById('fb'+i),c=li.querySelector('input:checked');li.classList.remove('ok','no');fb.textContent='';
+ if(!c){empty++;return}
+ var good=+c.value===m.a;if(good)ok++;li.classList.add(good?'ok':'no');
+ var b=document.createElement('b');b.textContent=good?'Σωστά: '+D[m.a]+'.':'Καλύτερη επιλογή: '+D[m.a]+'.';fb.appendChild(b);fb.appendChild(document.createTextNode(m.w))});
+ sum.textContent=empty?'Απάντησες σε '+(M.length-empty)+' από 12. Σωστές: '+ok+'. Διάλεξε απόφαση και για τα υπόλοιπα.':'Σωστές αποφάσεις: '+ok+' από 12.'+(ok<12?' Δες τις εξηγήσεις στα μηνύματα με κόκκινο πλαίσιο.':' Τέλεια διαλογή!');
+ if(!empty)take.hidden=false};
+document.getElementById('reset').onclick=function(){build();window.scrollTo(0,0);list.querySelector('input').focus()};
+build();
+})();
+</script>
+</body>
+</html>
