@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.9 SUM και AVERAGE — Προσομοίωση</title>
+<style>
+:root{
+  --xl:#217346; --xl-dark:#185c37; --blue:#2C3E50; --accent:#3D5A80;
+  --grid:#e1e1e1; --hdr:#f3f3f3; --hdr-sel:#d2e7d9; --txt:#1f1f1f;
+  --ok:#1e7b45; --warn:#9a6700; --err:#b42318;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f8f8f7;color:var(--txt);
+  font-family:"Segoe UI","Noto Sans",Arial,sans-serif;font-size:14px}
+#app{max-width:980px;margin:0 auto;padding:6px 8px;position:relative}
+/* ---------- αποστολή ---------- */
+.task{background:#fff;border:1px solid #d9dde3;border-left:5px solid var(--accent);
+  border-radius:8px;padding:7px 12px;margin-bottom:6px}
+.task-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.task-label{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.dots{display:flex;gap:5px;margin-left:auto}
+.dot{width:12px;height:12px;border-radius:50%;background:#d9dde3}
+.dot.cur{background:var(--accent)}
+.dot.done{background:var(--ok)}
+.dot.star{background:#e3a008}
+.task-title{font-size:15px;font-weight:700;color:var(--blue)}
+.task-text{line-height:1.4;margin-top:3px}
+.task-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #c5ccd6;background:#fff;
+  padding:4px 10px;color:var(--blue);font-size:13px}
+button:hover{background:#f1f4f8}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#2f4866}
+button:focus-visible{outline:3px solid #9cc3ff;outline-offset:1px}
+code,.code{font-family:Consolas,"Courier New",monospace;background:#eef1f5;border-radius:4px;padding:1px 5px}
+.feedback{margin-top:6px;max-height:84px;overflow-y:auto}
+.touchkeys{display:none;gap:6px;flex-wrap:wrap;padding:5px 6px;background:#f7f7f7;border-bottom:1px solid #e2e2e2}
+.touchkeys button{min-width:40px;min-height:32px;padding:3px 8px;font-size:12.5px;border-radius:6px;background:#fff;border:1px solid #c5ccd6;font-family:inherit}
+.touchkeys button:active{background:#e6f0ea}
+.touchkeys button.on{background:#d2e7d9;border-color:var(--xl);font-weight:700}
+.touchkeys .tk-note{font-size:11px;color:#777;align-self:center}
+@media (pointer:coarse){ .touchkeys{display:flex} }
+.msg{border-radius:6px;padding:6px 10px;line-height:1.4;border:1px solid;font-size:13px}
+.msg.info{background:#eef4fb;border-color:#c9dbf0}
+.msg.hint{background:#fff8e6;border-color:#f0d58c}
+.msg.warn{background:#fff3f0;border-color:#f3c3b8}
+.msg.ok{background:#ecf7f0;border-color:#b7e0c6}
+.msg .mt{font-weight:700;margin-bottom:2px}
+/* ---------- Excel ---------- */
+.excel{background:#fff;border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);user-select:none}
+.titlebar{display:none}
+.tabs{display:flex;gap:2px;background:var(--xl);padding:0 8px;flex-wrap:wrap}
+.tab{color:#fff;padding:4px 9px;font-size:12.5px;cursor:pointer;border-radius:4px 4px 0 0;border:none;background:transparent}
+.tab:hover{background:rgba(255,255,255,.15)}
+.tab.active{background:#f3f3f3;color:var(--txt)}
+.ribbon{background:#f3f3f3;border-bottom:1px solid #d4d4d4;padding:4px 10px;min-height:34px;
+  display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.rgroup{display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  border-right:1px solid #d4d4d4;padding:0 10px 0 2px;gap:4px}
+.rgroup .rbtns{display:flex;gap:4px}
+.rgroup .rname{display:none}
+.rbtn{font-size:12px;padding:5px 9px;border:1px solid transparent;background:transparent;border-radius:4px;color:var(--txt)}
+.rbtn:hover:not([disabled]){background:#e2e2e2;border-color:#c8c8c8}
+.rbtn.on{background:#d2e7d9;border-color:#9fc8ad}
+.rbtn[disabled]{color:#9a9a9a;cursor:default}
+.rnote{font-size:12px;color:#777;align-self:center}
+.fbar{display:flex;align-items:center;border-bottom:1px solid #d4d4d4;background:#fff}
+.namebox{width:80px;border:none;border-right:1px solid #d4d4d4;padding:6px;font:inherit;font-size:13px}
+.fxbtns{display:flex;gap:2px;padding:0 6px;color:#666;border-right:1px solid #d4d4d4}
+.fxbtns span{padding:4px 5px;font-size:13px}
+.fxwrap{position:relative;flex:1;height:26px}
+.fxwrap input,.fxwrap .fxov{position:absolute;inset:0;font-family:Consolas,"Courier New",monospace;font-size:14px;
+  padding:4px 8px;border:none;margin:0;white-space:pre;letter-spacing:0}
+.fxwrap input{background:transparent;outline:none;width:100%;z-index:2}
+.fxwrap input.colored{color:transparent;caret-color:#000}
+.fxov{z-index:1;pointer-events:none;overflow:hidden;color:#000}
+.gridwrap{overflow:auto;max-height:221px;position:relative}
+table.grid{border-collapse:collapse;table-layout:fixed}
+.grid th,.grid td{border:1px solid var(--grid);height:22px;padding:0 4px;font-size:13px;
+  white-space:nowrap;overflow:hidden;text-overflow:clip}
+.grid th{background:var(--hdr);font-weight:400;color:#444;text-align:center;position:sticky;top:0;z-index:3}
+.grid th.rowh{position:sticky;left:0;z-index:2;width:36px}
+.grid th.corner{left:0;z-index:4}
+.grid th.sel{background:var(--hdr-sel);color:var(--xl-dark);font-weight:600}
+.grid td{position:relative;cursor:cell;background:#fff}
+.grid td.num{text-align:right}
+.grid td.errv{text-align:center}
+.grid td.bold{font-weight:700}
+.grid td.selected{outline:2px solid var(--xl);outline-offset:-2px;z-index:1}
+.grid td.filltarget{background:#e8f3ec}
+.grid td.flash{animation:flash .6s ease}
+@keyframes flash{0%{background:#ffe9a8}100%{background:#fff}}
+.grid td input.cellinput{position:absolute;inset:0;width:100%;border:2px solid var(--xl);font:inherit;
+  font-size:13px;padding:0 3px;outline:none;z-index:5;background:#fff}
+.handle{position:absolute;width:8px;height:8px;background:var(--xl);border:1px solid #fff;
+  right:0;bottom:0;cursor:crosshair;z-index:6;touch-action:none}
+.sheets{display:none}
+.sheettab{background:#fff;border-bottom:3px solid var(--xl);padding:3px 12px;color:var(--xl-dark);font-weight:600}
+.status{display:flex;justify-content:space-between;background:#f3f3f3;border-top:1px solid #e2e2e2;
+  padding:3px 10px;font-size:12px;color:#555}
+/* ---------- πάνελ ταξιδιού ---------- */
+.travel{position:fixed;right:14px;bottom:30px;width:300px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #c9d3df;border-radius:8px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:30;font-size:13px}
+.travel .tclose{position:absolute;top:4px;right:6px;border:none;background:transparent;font-size:16px;padding:2px 6px}
+.travel h3{margin:0 0 6px;font-size:14px;color:var(--blue);padding-right:20px}
+.travel .row{display:flex;gap:10px;align-items:center;padding:3px 0;opacity:0;transform:translateY(4px);
+  transition:all .25s ease;font-family:Consolas,"Courier New",monospace}
+.travel .row.show{opacity:1;transform:none}
+.travel .addr{width:46px;color:#555}
+.rel{background:#ffe2c2;border-radius:3px;padding:0 2px}
+.abs{background:#d6e6fb;border-radius:3px;padding:0 2px}
+.legend{font-size:12px;color:#555;margin-top:6px;font-family:inherit}
+/* ---------- παράθυρα ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(20,30,40,.35);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal{background:#fff;border-radius:8px;width:min(560px,94vw);box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
+.modal .mh{background:#f3f3f3;padding:8px 12px;font-weight:600;border-bottom:1px solid #ddd;display:flex;justify-content:space-between}
+.modal .mb{padding:12px}
+.evbox{font-family:Consolas,"Courier New",monospace;font-size:16px;border:1px solid #ccc;border-radius:4px;padding:10px;min-height:44px;background:#fff}
+.evbox u{text-decoration:none;border-bottom:3px solid #e3a008}
+.evhist{font-family:Consolas,"Courier New",monospace;font-size:13px;color:#555;margin-top:8px;line-height:1.7}
+.modal .mf{display:flex;gap:8px;justify-content:flex-end;padding:10px 12px;border-top:1px solid #eee}
+.done{text-align:center}
+.done .big{font-size:40px}
+.hidden{display:none !important}
+@media (max-width:640px){#app{padding:6px}.task-title{font-size:15px}}
+/* ===== Επέκταση βάσης: προσβασιμότητα, περιοχές, Δείξε μου, λεξιλόγιο ===== */
+.grid td.fl{background:#fff6cf}
+.grid td.inrange{background:#d9eee0}
+.msg::before{float:left;margin-right:6px;font-weight:700}
+.msg.ok::before{content:"✓";color:var(--ok)}
+.msg.warn::before{content:"⚠";color:var(--err)}
+.msg.info::before{content:"ℹ";color:var(--accent)}
+.msg.hint::before{content:""}
+#gridwrap:focus-visible{outline:2px solid #9cc3ff;outline-offset:-2px}
+.status .errinfo{color:var(--err);font-weight:600;flex:1;text-align:center;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hintBtn.nudge{box-shadow:0 0 0 3px #f0d58c;animation:nudge 1.4s ease-in-out 3}
+@keyframes nudge{50%{box-shadow:0 0 0 6px #f6e3a8}}
+/* λεξιλόγιο */
+.term{border-bottom:1px dotted var(--accent);cursor:help}
+.term:focus-visible{outline:2px solid #9cc3ff}
+.pop{position:fixed;z-index:80;max-width:280px;background:#2C3E50;color:#fff;font-size:13px;line-height:1.45;padding:7px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+/* Γιατί; */
+.why{margin-top:6px;border-top:1px dashed #b7e0c6;padding-top:6px}
+.why .q{font-weight:700;margin-bottom:4px}
+.why button{display:block;width:100%;text-align:left;margin:3px 0;white-space:normal}
+.why button.right{background:#dff3e6;border-color:var(--ok)}
+.why button.wrong{background:#fde8e4;border-color:var(--err)}
+.feedback.tall{max-height:190px}
+/* Δείξε μου */
+.demo-hl{outline:3px solid #e3a008 !important;outline-offset:-3px;background:#fff3cd !important}
+.demo-el{outline:3px solid #e3a008 !important;outline-offset:2px;border-radius:4px}
+.ghost{position:fixed;z-index:70;background:#fffbe8;border:2px solid #e3a008;font-family:Consolas,"Courier New",monospace;font-size:14px;padding:2px 6px;white-space:nowrap;border-radius:3px;pointer-events:none}
+.keycap{position:fixed;z-index:72;left:50%;transform:translateX(-50%);background:#fff;border:2px solid #555;border-bottom-width:4px;border-radius:7px;padding:4px 14px;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+.say{position:fixed;z-index:72;left:50%;transform:translateX(-50%);background:#2C3E50;color:#fff;border-radius:16px;padding:5px 14px;font-size:13px;pointer-events:none;max-width:90vw;text-align:center}
+/* ξενάγηση */
+.tour{position:fixed;z-index:90;background:#fff;border:2px solid var(--accent);border-radius:8px;padding:10px 12px;max-width:300px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13.5px;line-height:1.45}
+.tour .tb{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.tour-hl{outline:3px solid #e3a008 !important;outline-offset:2px}
+/* μενού Αα */
+.a11y{position:absolute;right:8px;top:44px;z-index:60;background:#fff;border:1px solid #c5ccd6;border-radius:8px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);width:250px;font-size:13.5px}
+.a11y h4{margin:0 0 6px;font-size:14px;color:var(--blue)}
+.a11y label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}
+.a11y input{width:18px;height:18px}
+.a11y .x{position:absolute;top:4px;right:6px;border:none;background:transparent;font-size:16px}
+/* Μεγάλα γράμματα */
+html.a11y-big body{font-size:16px}
+html.a11y-big .task-text,html.a11y-big .msg{font-size:15.5px}
+html.a11y-big .task-title{font-size:17px}
+html.a11y-big .grid th,html.a11y-big .grid td{font-size:15px;height:27px}
+html.a11y-big .cellinput,html.a11y-big #fx,html.a11y-big .namebox{font-size:15px}
+html.a11y-big .gridwrap{max-height:290px}
+/* Δυσλεξία: διαστήματα, χωρίς πλάγια */
+html.a11y-dys .task-text,html.a11y-dys .msg,html.a11y-dys .pop,html.a11y-dys .why{letter-spacing:.04em;word-spacing:.16em;line-height:1.75}
+html.a11y-dys i,html.a11y-dys em{font-style:normal}
+html.a11y-dys .task-text{max-width:62ch}
+/* Υψηλή αντίθεση */
+html.a11y-hc body,html.a11y-hc #app,html.a11y-hc .task,html.a11y-hc .excel,html.a11y-hc .grid td,html.a11y-hc .ribbon,html.a11y-hc .status,html.a11y-hc .fbar,
+html.a11y-hc #fx,html.a11y-hc .namebox,html.a11y-hc .msg,html.a11y-hc .modal,html.a11y-hc .modal .mh,html.a11y-hc .travel,html.a11y-hc button,html.a11y-hc .touchkeys,
+html.a11y-hc .a11y,html.a11y-hc .tour,html.a11y-hc .cellinput,html.a11y-hc .evbox{background:#000 !important;color:#ff0 !important;border-color:#fff !important}
+html.a11y-hc .grid th{background:#222 !important;color:#fff !important;border-color:#fff !important}
+html.a11y-hc .grid td{border-color:#999 !important}
+html.a11y-hc .grid td.selected{outline:3px solid #0ff !important}
+html.a11y-hc .grid td.inrange{background:#003b3b !important}
+html.a11y-hc .grid td.fl{background:#332b00 !important}
+html.a11y-hc .tabs{background:#000 !important}
+html.a11y-hc .tab{color:#fff !important}
+html.a11y-hc .tab.active{background:#ff0 !important;color:#000 !important}
+html.a11y-hc code{background:#333 !important;color:#fff !important}
+html.a11y-hc .rel{background:#a35a00 !important;color:#fff !important}
+html.a11y-hc .abs{background:#1d4f91 !important;color:#fff !important}
+html.a11y-hc button.primary{background:#ff0 !important;color:#000 !important}
+html.a11y-hc .term{border-bottom-color:#0ff}
+html.a11y-hc .task-label,html.a11y-hc .task-title{color:#fff !important}
+@media (forced-colors: active){
+  .grid td.selected{outline:3px solid Highlight}
+  .grid td,.grid th{border:1px solid CanvasText}
+  .handle{forced-color-adjust:none;background:Highlight}
+  .msg{border:2px solid CanvasText}
+}
+/* Κινητό: μεγάλο πεδίο γραψίματος (και όχι αυτόματο ζουμ του iPhone) */
+@media (pointer:coarse){
+  .cellinput,#fx,.namebox{font-size:16px !important}
+  .cellinput{min-width:170px;height:34px !important;top:-6px !important;box-shadow:0 3px 10px rgba(0,0,0,.25);border:2px solid var(--xl) !important}
+}
+/* Λιγότερη κίνηση */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+.xm{position:fixed;z-index:90;background:#fff;border:1px solid #c5ccd6;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.2);padding:4px;min-width:230px;font-size:13px}
+.xm button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;border:none;background:none;border-radius:4px;padding:5px 10px;margin:0;font:inherit;color:inherit;cursor:pointer}
+.xm button:hover:not(:disabled),.xm button:focus{background:#e6f0ea;outline:none}
+.xm button:disabled{color:#9aa3ad;cursor:default}
+.xm .k{color:#6b7682;font-size:12px}
+.xm hr{border:none;border-top:1px solid #e3e3e3;margin:3px 2px}
+</style>
+<style id="asep-mob">
+#asepMob{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:8px;background:rgba(7,29,79,.92);font-family:system-ui,"Segoe UI",sans-serif}
+#asepMob .c{background:#fff;color:#071d4f;border-radius:12px;padding:12px 14px;max-width:420px;width:100%;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);max-height:100%;overflow:auto}
+#asepMob h2{font-size:16px;margin:0 0 4px}
+#asepMob p{font-size:13px;margin:0 0 10px;line-height:1.35}
+#asepMob .go{display:block;width:100%;min-height:48px;border:0;border-radius:10px;background:#006eff;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#asepMob .stay{margin-top:8px;background:none;border:0;color:#07377c;text-decoration:underline;font-size:13px;min-height:32px;cursor:pointer}
+#asepMob button:focus-visible{outline:3px solid #42d9ff;outline-offset:2px}
+@media (max-height:220px){#asepMob .c{padding:8px 10px}#asepMob h2{font-size:14px}#asepMob p{display:none}#asepMob .go{min-height:40px;font-size:15px}#asepMob .stay{margin-top:4px}}
+#asepRot{position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#071d4f;color:#fff;border-radius:12px;padding:10px 12px;font:14px/1.35 system-ui,"Segoe UI",sans-serif;display:flex;gap:8px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#asepRot span{flex:1}
+#asepRot button{min-height:40px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font-size:14px;padding:0 10px;cursor:pointer}
+#asepRot button.b{background:#fff;color:#071d4f}
+#asepRot button:focus-visible{outline:3px solid #42d9ff;outline-offset:2px}
+</style><style id="asep-mx">
+html.mxfs,html.mxfs body{background:#fff}
+html.mxfs #app{max-width:none}
+#mxFs{white-space:nowrap}
+</style></head>
+<body>
+<div id="app">
+  <section class="task" aria-live="polite">
+    <div class="task-top">
+      <span class="task-label" id="taskLabel">Αποστολή 1 από 5</span>
+      <span class="task-title" id="taskTitle"></span>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="task-top" style="align-items:flex-start">
+      <div class="task-text" id="taskText"></div>
+      <div class="task-actions">
+        <button id="hintBtn" type="button">💡 Υπόδειξη</button>
+        <button id="nextBtn" type="button" class="primary hidden">Συνέχεια ➜</button>
+        <button id="demoBtn" type="button" class="hidden">▶ Δείξε μου</button>
+        <button id="resetBtn" type="button" title="Από την αρχή" aria-label="Από την αρχή">↺</button>
+        <button id="a11yBtn" type="button" title="Εμφάνιση και προσβασιμότητα" aria-label="Εμφάνιση και προσβασιμότητα" aria-haspopup="dialog" aria-expanded="false">Αα</button>
+      </div>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </section>
+  <div class="a11y hidden" id="a11yPanel" role="dialog" aria-label="Εμφάνιση και προσβασιμότητα">
+    <button type="button" class="x" aria-label="Κλείσιμο">✕</button>
+    <h4>Εμφάνιση</h4>
+    <label><input type="checkbox" id="a11y-big"> Μεγάλα γράμματα</label>
+    <label><input type="checkbox" id="a11y-hc"> Υψηλή αντίθεση</label>
+    <label><input type="checkbox" id="a11y-dys"> Άνετη ανάγνωση (δυσλεξία)</label>
+    <label><input type="checkbox" id="a11y-line"> Γραμμή ανάγνωσης</label>
+    <div style="font-size:12px;color:#666;margin-top:4px">Οι επιλογές κρατιούνται σε όλες τις ασκήσεις.</div>
+  </div>
+
+  <div class="excel" id="excel">
+    <div class="titlebar"><span>4.9_Vathmologies.xlsx - Excel</span><span>Εξάσκηση</span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="ribbon" id="ribbon"></div>
+    <div class="fbar">
+      <input class="namebox" id="namebox" aria-label="Πλαίσιο ονόματος" spellcheck="false">
+      <div class="fxbtns"><span>✕</span><span>✓</span><span id="fxIns" role="button" tabindex="0" title="Εισαγωγή συνάρτησης" style="cursor:pointer"><i>fx</i></span></div>
+      <div class="fxwrap">
+        <div class="fxov" id="fxov"></div>
+        <input id="fx" aria-label="Γραμμή τύπων" spellcheck="false" autocomplete="off">
+      </div>
+    </div>
+    <div class="touchkeys" id="touchkeys" aria-label="Πλήκτρα για οθόνη αφής">
+      <button type="button" data-k="ShiftLatch" aria-pressed="false" title="Πάτα το και μετά πάτα το τελευταίο κελί της περιοχής">⇧ Επιλογή</button><button type="button" data-k="F2">F2</button><button type="button" data-k="F4">F4 ($)</button><button type="button" data-k="Tab">Tab ⇥</button><button type="button" data-k="Enter">Enter ↵</button><button type="button" data-k="Escape">Esc</button><button type="button" data-k="Delete">Delete</button><button type="button" data-k="d" data-ctrl="1">Ctrl+D</button><button type="button" data-k="z" data-ctrl="1">↶ Ctrl+Z</button><button type="button" data-k="Home" data-ctrl="1">Ctrl+Home</button>
+    </div>
+    <div class="gridwrap" id="gridwrap"><table class="grid" id="grid"></table></div>
+    <div class="sheets"><span class="sheettab">Φύλλο1</span><span style="color:#888">+</span></div>
+    <div class="status"><span id="mode">Έτοιμο</span><span class="errinfo" id="errinfo" aria-live="polite"></span><span><span id="cnt"></span>&nbsp;&nbsp;100%</span></div>
+  </div>
+
+  <div class="travel hidden" id="travel"></div>
+</div>
+
+<div class="modal-bg hidden" id="evalModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <div class="mh"><span id="evTitle">Αξιολόγηση τύπου</span><button type="button" id="evX" aria-label="Κλείσιμο">✕</button></div>
+    <div class="mb">
+      <div style="font-size:12px;color:#555;margin-bottom:4px">Αναφορά: <span id="evRef"></span></div>
+      <div style="font-size:12px;color:#555;margin-bottom:4px">Αξιολόγηση:</div>
+      <div class="evbox" id="evBox"></div>
+      <div style="font-size:12px;color:#666;margin-top:6px">Το κομμάτι με την κίτρινη γραμμή υπολογίζεται στο επόμενο βήμα.</div>
+      <div class="evhist" id="evHist"></div>
+    </div>
+    <div class="mf"><button type="button" class="primary" id="evStep">Αξιολόγηση</button><button type="button" id="evClose">Κλείσιμο</button></div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="errModal">
+  <div class="modal" role="alertdialog" aria-modal="true">
+    <div class="mh"><span>Microsoft Excel</span></div>
+    <div class="mb" id="errBody"></div>
+    <div class="mf"><button type="button" class="primary" id="errOk">Εντάξει</button></div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="doneModal">
+  <div class="modal done" role="dialog" aria-modal="true">
+    <div class="mh"><span>Ολοκλήρωση</span></div>
+    <div class="mb" id="doneBody"></div>
+    <div class="mf" style="justify-content:center"><button type="button" class="primary" id="doneClose">Κλείσιμο</button><button type="button" id="doneAgain">↺ Ξανά από την αρχή</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Συντομεύσεις Ctrl με ελληνικό πληκτρολόγιο: το Ctrl+ζ λειτουργεί ως Ctrl+Z κ.λπ. (βάση: e.code) */
+window.addEventListener("keydown",e=>{
+  if(e._latin||!(e.ctrlKey||e.metaKey)||e.altKey) return;
+  const m=/^Key([A-Z])$/.exec(e.code||""); if(!m||/^[a-z]$/i.test(e.key)) return;
+  const L=e.shiftKey?m[1]:m[1].toLowerCase();
+  const ev=new KeyboardEvent("keydown",{key:L,code:e.code,ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey,bubbles:true,cancelable:true});
+  ev._latin=true;
+  if(!e.target.dispatchEvent(ev)){ e.preventDefault(); e.stopImmediatePropagation(); }
+},true);
+/* ===================== Ρυθμίσεις φύλλου ===================== */
+const COLS = ["A","B","C","D","E","F","G"];
+const NROWS = 15;
+const COLW = {A:150,B:62,C:62,D:76,E:96,F:72,G:72};
+const INITIAL = { A1:"Ονοματεπώνυμο",B1:"Word",C1:"Excel",D1:"Διαδίκτυο",E1:"Πόλη" };
+[["Παπαδοπούλου Μαρία",82,74,90,"Αθήνα"],["Γεωργίου Νίκος",45,38,60,"Θεσσαλονίκη"],["Κωνσταντίνου Ελένη",91,88,95,"Αθήνα"],["Δημητρίου Γιώργος",56,49,71,"Λάρισα"],
+ ["Αθανασίου Σοφία",67,72,58,"Πάτρα"],["Ιωάννου Κώστας",73,null,80,"Αθήνα"],["Νικολάου Άννα",38,42,51,"Ηράκλειο"],["Βασιλείου Πέτρος",88,93,77,"Θεσσαλονίκη"],
+ ["Χριστοδούλου Δέσποινα",59,61,66,"Αθήνα"],["Μιχαηλίδης Αντώνης",47,55,43,"Βόλος"],["Σταματίου Ειρήνη",76,69,84,"Πάτρα"],["Αλεξίου Θανάσης",64,58,49,"Λάρισα"]]
+ .forEach((x,i)=>{ const r=i+2; ["A","B","C","D","E"].forEach((c,j)=>{ if(x[j]!==null) INITIAL[c+r]=x[j]; }); });
+const BOLD_ROW1 = true;
+
+/* ===================== Κατάσταση ===================== */
+let cells = {};
+let sel = {c:1,r:1};
+let editing = null;            // {addr, text, origin:'cell'|'bar'}
+let showFormulas = false;
+let activeTab = "Κεντρική";
+let undoStack = [];
+let clipboard = null;          // {addr, raw}
+let evalSeen = {};             // διευθύνσεις που ανοίχτηκαν στην «Αξιολόγηση τύπου»
+
+/* ===================== Βοηθητικά διευθύνσεων ===================== */
+const colNum = s => { let n=0; for(const ch of s.toUpperCase()) n = n*26 + (ch.charCodeAt(0)-64); return n; };
+const colStr = n => { let s=""; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26);} return s; };
+const addrOf = (c,r) => colStr(c)+r;
+const parseAddr = a => { const m=/^\$?([A-Z]+)\$?(\d+)$/i.exec(a); return m?{c:colNum(m[1]),r:+m[2]}:null; };
+
+/* ===================== Αριθμοί ελληνικά ===================== */
+function fmtNum(n){
+  if(!isFinite(n)) return "#ΑΡΙΘ!";
+  const v = parseFloat(n.toPrecision(12));
+  let s = String(v);
+  if(/e/i.test(s)) s = v.toExponential(4);
+  return s.replace(".", ",");
+}
+function fmtVal(v){
+  if(v===null||v===undefined||v==="") return "";
+  if(typeof v==="number") return fmtNum(v);
+  if(typeof v==="boolean") return v?"ΑΛΗΘΕΣ":"ΨΕΥΔΕΣ";
+  if(typeof v==="object"&&v.err) return v.err;
+  return String(v);
+}
+const isErr = v => v && typeof v==="object" && v.err;
+
+/* ===================== Λεκτική ανάλυση ===================== */
+const GREEK_LOOKALIKE = /[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧαβεζηικμνορτυχ]/;
+function ParseError(kind,msg){ this.kind=kind; this.msg=msg; }
+function tokenize(s){
+  const t=[]; let i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(ch===" "){i++;continue;}
+    if(/[0-9]/.test(ch)){
+      let m=/^\d+(,\d+)?/.exec(s.slice(i)); let tok=m[0];
+      if(s[i+tok.length]==="." && /\d/.test(s[i+tok.length+1]||"")) throw new ParseError("dot");
+      t.push({k:"num",v:parseFloat(tok.replace(",","."))}); i+=tok.length; continue;
+    }
+    if(ch==="#"){ const m=/^#(ΑΝΑΦ!|REF!|ΔΙΑΙΡ\/0!|DIV\/0!|ΤΙΜΗ!|VALUE!|ΟΝΟΜΑ\?|NAME\?|ΑΡΙΘ!|Δ\/Υ)/.exec(s.slice(i)); if(m){ const EN={"#REF!":"#ΑΝΑΦ!","#DIV/0!":"#ΔΙΑΙΡ/0!","#VALUE!":"#ΤΙΜΗ!","#NAME?":"#ΟΝΟΜΑ?"}; t.push({k:"err",v:EN[m[0]]||m[0]}); i+=m[0].length; continue; } }
+    if(ch==='"'){ const j=s.indexOf('"',i+1); if(j<0) throw new ParseError("quote"); t.push({k:"str",v:s.slice(i+1,j)}); i=j+1; continue; }
+    if(ch==="«"||ch==="»"||ch==="“"||ch==="”") throw new ParseError("guillemets");
+    if(ch==="$"||/[A-Za-zΑ-Ωα-ωΆ-ώ_]/.test(ch)){
+      let m=/^\$?[A-Za-z]{1,3}\$?\d+/.exec(s.slice(i));
+      if(m && !/[A-Za-z(]/.test(s[i+m[0].length]||"")){ t.push({k:"ref",v:m[0].toUpperCase()}); i+=m[0].length; continue; }
+      m=/^\$?[A-Za-zΑ-Ωα-ωΆ-ώ_.]+\$?\d*/.exec(s.slice(i)); const w=m[0];
+      if(GREEK_LOOKALIKE.test(w) && /\d/.test(w) && /^\$?[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧαβεζηικμνορτυχA-Za-z]{1,3}\$?\d+$/.test(w)) throw new ParseError("greek");
+      let j=i+w.length; while(s[j]===" ") j++;
+      if(s[j]==="(") t.push({k:"fn",v:w.toUpperCase()});
+      else t.push({k:"name",v:w});
+      i+=w.length; continue;
+    }
+    if(ch==="<"&&(s[i+1]===">"||s[i+1]==="=")){t.push({k:"op",v:ch+s[i+1]});i+=2;continue;}
+    if(ch===">"&&s[i+1]==="="){t.push({k:"op",v:">="});i+=2;continue;}
+    if("+-*/^%()=<>;:&".includes(ch)){t.push({k:"op",v:ch});i++;continue;}
+    if(ch===",") throw new ParseError("comma");
+    if(ch===".") throw new ParseError("dot");
+    throw new ParseError("generic");
+  }
+  return t;
+}
+/* ===================== Συντακτική ανάλυση ===================== */
+function parseFormula(src){
+  const toks=tokenize(src); let p=0;
+  const peek=()=>toks[p], next=()=>toks[p++];
+  const isOp=v=>peek()&&peek().k==="op"&&peek().v===v;
+  function expect(v){ if(!isOp(v)) throw new ParseError("generic"); p++; }
+  function comparison(){ let l=additive();
+    while(peek()&&peek().k==="op"&&["=","<>","<=",">=","<",">"].includes(peek().v)){ const op=next().v; l={t:"bin",op,l,r:additive()}; } return l; }
+  function additive(){ let l=term();
+    while(peek()&&peek().k==="op"&&(peek().v==="+"||peek().v==="-"||peek().v==="&")){ const op=next().v; l={t:"bin",op,l,r:term()}; } return l; }
+  function term(){ let l=power();
+    while(peek()&&peek().k==="op"&&(peek().v==="*"||peek().v==="/")){ const op=next().v; l={t:"bin",op,l,r:power()}; } return l; }
+  function power(){ let l=unary();
+    while(isOp("^")){ next(); l={t:"bin",op:"^",l,r:unary()}; } return l; }
+  function unary(){ if(isOp("-")){next(); return {t:"neg",e:unary()};} if(isOp("+")){next(); return unary();} return postfix(); }
+  function postfix(){ let e=primary(); while(isOp("%")){ next(); e={t:"pct",e}; } return e; }
+  function primary(){
+    const tk=next(); if(!tk) throw new ParseError("generic");
+    if(tk.k==="num") return {t:"lit",v:tk.v};
+    if(tk.k==="str") return {t:"lit",v:tk.v};
+    if(tk.k==="ref"){ if(isOp(":")){ next(); const b=next(); if(!b||b.k!=="ref") throw new ParseError("generic"); return {t:"range",a:tk.v,b:b.v}; } return {t:"ref",a:tk.v}; }
+    if(tk.k==="name") return {t:"name",v:tk.v};
+    if(tk.k==="err") return {t:"err",v:tk.v};
+    if(tk.k==="fn"){ expect("("); const args=[]; const arg=()=>{ const q=peek(); if(q&&q.k==="op"&&["=","<>","<=",">=","<",">"].includes(q.v)) throw new ParseError("critop"); return comparison(); };
+      if(!isOp(")")){ args.push(arg()); while(isOp(";")){ next(); args.push(arg()); } } expect(")"); return {t:"fn",name:tk.v,args}; }
+    if(tk.k==="op"&&tk.v==="("){ const e=comparison(); expect(")"); return {t:"paren",e}; }
+    throw new ParseError("generic");
+  }
+  const ast=comparison(); if(p<toks.length) throw new ParseError("generic"); return ast;
+}
+/* ===================== Υπολογισμός ===================== */
+let visiting = new Set();
+function cellValue(addr){
+  const raw=cells[addr];
+  if(raw===undefined||raw==="") return null;
+  if(typeof raw==="number") return raw;
+  if(typeof raw==="string"&&raw[0]==="="){
+    if(visiting.has(addr)) return {err:"#ΚΥΚΛΙΚΗ!"};
+    visiting.add(addr);
+    let v; try{ v=evalNode(parseFormula(raw.slice(1))); }catch(e){ v={err:"#ΟΝΟΜΑ?"}; }
+    visiting.delete(addr); return v;
+  }
+  return raw;
+}
+function refVal(a){ const p=parseAddr(a); if(!p||p.r<1||p.c<1||p.r>NROWS||p.c>COLS.length) return {err:"#ΑΝΑΦ!"}; return cellValue(addrOf(p.c,p.r)); }
+function rangeVals(a,b){ const p=parseAddr(a),q=parseAddr(b); const out=[];
+  for(let r=Math.min(p.r,q.r);r<=Math.max(p.r,q.r);r++) for(let c=Math.min(p.c,q.c);c<=Math.max(p.c,q.c);c++) out.push(cellValue(addrOf(c,r))); return out; }
+function toNum(v){ if(v===null) return 0; if(typeof v==="number") return v; if(typeof v==="boolean") return v?1:0; if(isErr(v)) return v;
+  return {err:"#ΤΙΜΗ!"}; }
+function compute(op,a,b){
+  if(op==="&") return fmtVal(a)+fmtVal(b);
+  if(["=","<>","<",">","<=",">="].includes(op)){
+    const x=(typeof a==="string")?a.toLowerCase():(a===null?0:a), y=(typeof b==="string")?b.toLowerCase():(b===null?0:b);
+    switch(op){case "=":return x===y;case "<>":return x!==y;case "<":return x<y;case ">":return x>y;case "<=":return x<=y;case ">=":return x>=y;}
+  }
+  const x=toNum(a), y=toNum(b); if(isErr(x)) return x; if(isErr(y)) return y;
+  switch(op){case "+":return x+y;case "-":return x-y;case "*":return x*y;case "/":return y===0?{err:"#ΔΙΑΙΡ/0!"}:x/y;case "^":return Math.pow(x,y);}
+}
+function flatArgs(args){ const out=[]; for(const a of args){ if(a.t==="range") out.push(...rangeVals(a.a,a.b)); else out.push(evalNode(a)); } return out; }
+function critMatch(v,crit){
+  let m=/^(<>|<=|>=|=|<|>)?(.*)$/.exec(String(crit)); let op=m[1]||"=", rhs=m[2];
+  const rn=parseFloat(rhs.replace(",","."));
+  if(!isNaN(rn)&&/^-?\d+([.,]\d+)?$/.test(rhs.trim())){ if(typeof v!=="number") return op==="<>"; return compute(op,v,rn); }
+  return compute(op,typeof v==="string"?v:fmtVal(v),rhs);
+}
+function callFn(name,args){
+  const F={
+    SUM:()=>{let s=0; for(const v of flatArgs(args)){ if(isErr(v)) return v; if(typeof v==="number") s+=v;} return s;},
+    AVERAGE:()=>{let s=0,n=0; for(const v of flatArgs(args)){ if(isErr(v)) return v; if(typeof v==="number"){s+=v;n++;}} return n?s/n:{err:"#ΔΙΑΙΡ/0!"};},
+    MIN:()=>{const a=flatArgs(args).filter(v=>typeof v==="number"); return a.length?Math.min(...a):0;},
+    MAX:()=>{const a=flatArgs(args).filter(v=>typeof v==="number"); return a.length?Math.max(...a):0;},
+    COUNT:()=>flatArgs(args).filter(v=>typeof v==="number").length,
+    COUNTA:()=>flatArgs(args).filter(v=>v!==null&&v!=="").length,
+    ROUND:()=>{ const x=toNum(evalNode(args[0])), d=toNum(evalNode(args[1]||{t:"lit",v:0})); if(isErr(x)) return x; const f=Math.pow(10,d); return Math.round(x*f+ (x>=0?1e-9:-1e-9))/f; },
+    IF:()=>{ const c=evalNode(args[0]); if(isErr(c)) return c; const truthy=(typeof c==="number")?c!==0:!!c; return evalNode(truthy?args[1]:(args[2]||{t:"lit",v:false})); },
+    COUNTIF:()=>{ const vals=args[0].t==="range"?rangeVals(args[0].a,args[0].b):[evalNode(args[0])]; const cr=evalNode(args[1]); return vals.filter(v=>critMatch(v,cr)).length; },
+    SUMIF:()=>{ const vals=rangeVals(args[0].a,args[0].b); const cr=evalNode(args[1]); const sums=args[2]?rangeVals(args[2].a,args[2].b):vals; let s=0; vals.forEach((v,i)=>{ if(critMatch(v,cr)&&typeof sums[i]==="number") s+=sums[i]; }); return s; }
+  };
+  if(!F[name]) return {err:"#ΟΝΟΜΑ?"};
+  return F[name]();
+}
+function evalNode(n){
+  switch(n.t){
+    case "lit": return n.v;
+    case "ref": return refVal(n.a);
+    case "range": return {err:"#ΤΙΜΗ!"};
+    case "name": return {err:"#ΟΝΟΜΑ?"};
+    case "err": return {err:n.v};
+    case "paren": return evalNode(n.e);
+    case "neg": { const x=toNum(evalNode(n.e)); return isErr(x)?x:-x; }
+    case "pct": { const x=toNum(evalNode(n.e)); return isErr(x)?x:x/100; }
+    case "bin": { const a=evalNode(n.l); if(isErr(a)) return a; const b=evalNode(n.r); if(isErr(b)) return b; return compute(n.op,a,b); }
+    case "fn": return callFn(n.name,n.args);
+  }
+}
+/* ===================== Αξιολόγηση τύπου βήμα-βήμα ===================== */
+const isLit = n => n.t==="lit";
+function reducible(n){ return !isLit(n) && n.t!=="range"; }
+function findNext(n){
+  switch(n.t){
+    case "ref": case "name": return n;
+    case "paren": return reducible(n.e)?findNext(n.e):n;
+    case "neg": case "pct": return reducible(n.e)?findNext(n.e):n;
+    case "bin": if(reducible(n.l)) return findNext(n.l); if(reducible(n.r)) return findNext(n.r); return n;
+    case "fn": for(const a of n.args) if(reducible(a)) return findNext(a); return n;
+  }
+  return null;
+}
+function reduceAt(n,target){
+  if(n===target){
+    if(n.t==="paren") return n.e;
+    return {t:"lit",v:evalNode(n)};
+  }
+  switch(n.t){
+    case "paren": case "neg": case "pct": return Object.assign({},n,{e:reduceAt(n.e,target)});
+    case "bin": return Object.assign({},n,{l:reduceAt(n.l,target),r:reduceAt(n.r,target)});
+    case "fn": return Object.assign({},n,{args:n.args.map(a=>reduceAt(a,target))});
+  }
+  return n;
+}
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function litStr(v){ if(typeof v==="string") return '"'+v+'"'; return fmtVal(v===null?0:v); }
+function toStr(n,target){
+  let s;
+  switch(n.t){
+    case "lit": s=esc(litStr(n.v)); break;
+    case "ref": s=esc(n.a); break;
+    case "range": s=esc(n.a+":"+n.b); break;
+    case "name": s=esc(n.v); break;
+    case "err": s=esc(n.v); break;
+    case "paren": s="("+toStr(n.e,target)+")"; break;
+    case "neg": s="-"+toStr(n.e,target); break;
+    case "pct": s=toStr(n.e,target)+"%"; break;
+    case "bin": s=toStr(n.l,target)+esc(n.op)+toStr(n.r,target); break;
+    case "fn": s=esc(n.name)+"("+n.args.map(a=>toStr(a,target)).join(";")+")"; break;
+  }
+  return (n===target)?"<u>"+s+"</u>":s;
+}
+
+/* ===================== Αντιγραφή τύπου με προσαρμογή ===================== */
+function adjustFormula(f,dr,dc){
+  const parts=f.split('"');
+  for(let i=0;i<parts.length;i+=2){
+    parts[i]=parts[i].replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(A-Z])/g,(m,ac,c,ar,r)=>{
+      let cn=colNum(c), rn=+r; if(!ac) cn+=dc; if(!ar) rn+=dr;
+      if(cn<1||rn<1) return "#ΑΝΑΦ!";
+      return ac+colStr(cn)+ar+rn;
+    });
+  }
+  return parts.join('"');
+}
+function normalizeFormula(f){
+  const parts=f.split('"');
+  for(let i=0;i<parts.length;i+=2) parts[i]=parts[i].replace(/\$?[a-z]{1,3}\$?\d+/gi,m=>m.toUpperCase()).replace(/[a-z]+(?=\s*\()/gi,m=>m.toUpperCase());
+  return parts.join('"');
+}
+function refsOf(f){ const out=[]; if(typeof f!=="string"||f[0]!=="=") return out;
+  const parts=f.split('"'); for(let i=0;i<parts.length;i+=2){ const re=/(\$?[A-Z]{1,3}\$?\d+)(?::(\$?[A-Z]{1,3}\$?\d+))?/gi; let m; while((m=re.exec(parts[i]))){ out.push(m[0].toUpperCase()); } } return out; }
+
+/* ===================== Απόδοση πλέγματος ===================== */
+const grid=document.getElementById("grid");
+const fx=document.getElementById("fx"), fxov=document.getElementById("fxov");
+const namebox=document.getElementById("namebox"), modeEl=document.getElementById("mode");
+const REF_COLORS=["#2f6fd1","#c0392b","#7b3fb3","#1e8a4b","#d4740a","#1a7f9c"];
+let tdMap={};
+
+function buildGrid(){
+  let h='<colgroup><col style="width:36px">'+COLS.map(c=>`<col style="width:${COLW[c]}px">`).join("")+'</colgroup>';
+  h+='<thead><tr><th class="corner rowh"></th>'+COLS.map((c,i)=>`<th data-col="${i+1}">${c}</th>`).join("")+'</tr></thead><tbody>';
+  for(let r=1;r<=NROWS;r++){ h+=`<tr><th class="rowh" data-row="${r}">${r}</th>`+COLS.map((c,i)=>`<td data-c="${i+1}" data-r="${r}"></td>`).join("")+"</tr>"; }
+  grid.innerHTML=h+"</tbody>";
+  tdMap={}; grid.querySelectorAll("td").forEach(td=>{ tdMap[addrOf(+td.dataset.c,+td.dataset.r)]=td; });
+}
+function renderCell(addr){
+  const td=tdMap[addr]; if(!td) return;
+  if(editing&&editing.addr===addr) return;
+  const raw=cells[addr]; const v=cellValue(addr);
+  td.className="";
+  let txt;
+  if(showFormulas && typeof raw==="string" && raw[0]==="="){ txt=raw; }
+  else txt=fmtVal(v);
+  if(!(showFormulas&&typeof raw==="string"&&raw[0]==="=")){
+    if(typeof v==="number") td.classList.add("num");
+    else if(isErr(v)) td.classList.add("errv");
+  }
+  if(BOLD_ROW1 && addr.endsWith("1") && parseAddr(addr).r===1) td.classList.add("bold");
+  td.textContent=txt;
+}
+function renderAll(){
+  Object.keys(tdMap).forEach(renderCell);
+  markSelection();
+}
+function markSelection(){
+  grid.querySelectorAll("td.selected").forEach(t=>t.classList.remove("selected"));
+  grid.querySelectorAll(".handle").forEach(h=>h.remove());
+  grid.querySelectorAll("th.sel").forEach(t=>t.classList.remove("sel"));
+  const a=addrOf(sel.c,sel.r), td=tdMap[a];
+  if(td){ td.classList.add("selected"); if(!editing){ const h=document.createElement("div"); h.className="handle"; h.title="Λαβή συμπλήρωσης"; td.appendChild(h); h.addEventListener("pointerdown",startFill); h.addEventListener("dblclick",e=>{e.stopPropagation(); autoFill();}); } }
+  const ch=grid.querySelector(`th[data-col="${sel.c}"]`), rh=grid.querySelector(`th[data-row="${sel.r}"]`);
+  if(ch) ch.classList.add("sel"); if(rh) rh.classList.add("sel");
+  namebox.value=a;
+  if(!editing){ const raw=cells[a]; fx.value = raw===undefined?"":(typeof raw==="number"?fmtNum(raw):raw); }
+  paintRefs();
+}
+function paintRefs(){
+  grid.querySelectorAll("td").forEach(t=>{ t.style.boxShadow=""; });
+  const text = editing?editing.text:fx.value;
+  const isF = typeof text==="string" && text[0]==="=";
+  fx.classList.toggle("colored", !!(editing&&isF));
+  if(!(editing&&isF)){ fxov.innerHTML=""; return; }
+  const refs=refsOf(text); const colorOf={}; let k=0;
+  refs.forEach(r=>{ if(!(r in colorOf)) colorOf[r]=REF_COLORS[(k++)%REF_COLORS.length]; });
+  Object.entries(colorOf).forEach(([r,col])=>{
+    const [a,b]=r.split(":"); const p=parseAddr(a), q=parseAddr(b||a); if(!p||!q) return;
+    for(let rr=Math.min(p.r,q.r);rr<=Math.max(p.r,q.r);rr++) for(let cc=Math.min(p.c,q.c);cc<=Math.max(p.c,q.c);cc++){
+      const td=tdMap[addrOf(cc,rr)]; if(td) td.style.boxShadow=`inset 0 0 0 2px ${col}`; }
+  });
+  // χρωματισμός κειμένου στη γραμμή τύπων
+  const parts=text.split('"'); let html="";
+  parts.forEach((pt,i)=>{
+    if(i%2===1){ html+=esc('"'+pt+(i<parts.length-1?'"':"")); return; }
+    html+=esc(pt).replace(/(\$?[A-Za-z]{1,3}\$?\d+)(?::(\$?[A-Za-z]{1,3}\$?\d+))?/g,m=>{ const col=colorOf[m.toUpperCase()]||"#000"; return `<span style="color:${col}">${m}</span>`; });
+  });
+  fxov.innerHTML=html;
+}
+function setMode(){ modeEl.textContent = !editing ? "Έτοιμο" : (pointMode()? "Κατάδειξη" : "Επεξεργασία"); }
+
+/* ===================== Επεξεργασία ===================== */
+function startEdit(initial, origin){
+  const a=addrOf(sel.c,sel.r); const raw=cells[a];
+  const text = initial!==undefined ? initial : (raw===undefined?"":(typeof raw==="number"?fmtNum(raw):raw));
+  editing={addr:a,text,origin:origin||"cell"};
+  const td=tdMap[a]; td.textContent=""; grid.querySelectorAll(".handle").forEach(h=>h.remove());
+  const inp=document.createElement("input"); inp.className="cellinput"; inp.value=text; inp.spellcheck=false; inp.setAttribute("aria-label","Επεξεργασία κελιού "+a);
+  td.appendChild(inp);
+  inp.addEventListener("input",()=>{ editing.text=inp.value; fx.value=inp.value; paintRefs(); setMode(); });
+  inp.addEventListener("keydown",editKeys);
+  fx.value=text;
+  if(origin==="bar"){ fx.focus(); } else { inp.focus(); inp.setSelectionRange(text.length,text.length); }
+  paintRefs(); setMode();
+}
+function pointMode(){ return !!(editing && editing.text[0]==="=" && /[=+\-*/^(;:<>&]$/.test(editing.text)); }
+function insertRef(a){
+  editing.text+=a; const inp=tdMap[editing.addr].querySelector("input");
+  if(inp) inp.value=editing.text; fx.value=editing.text;
+  (editing.origin==="bar"?fx:inp).focus(); paintRefs(); setMode();
+}
+function cancelEdit(){ editing=null; renderAll(); setMode(); focusGrid(); }
+function commitEdit(dr,dc){
+  const a=editing.addr, t=editing.text.trim();
+  let val;
+  if(t===""){ val=undefined; }
+  else if(t[0]==="="){
+    try{ parseFormula(t.slice(1)); }
+    catch(e){ showErr(e.kind); return false; }
+    val=normalizeFormula(t);
+  }
+  else if(/^-?\d+(,\d+)?%$/.test(t)) val=parseFloat(t.replace(",",".").replace("%",""))/100;
+  else if(/^-?\d+(,\d+)?$/.test(t)) val=parseFloat(t.replace(",","."));
+  else val=t;
+  pushUndo();
+  if(val===undefined) delete cells[a]; else cells[a]=val;
+  editing=null;
+  if(typeof val==="string" && /^-?\d+\.\d+$/.test(val)) note("warn","Πρόσεξε: στο ελληνικό Excel το δεκαδικό γράφεται με <b>κόμμα</b> (π.χ. <code>1,6</code>). Με τελεία το Excel το παίρνει για κείμενο, γι' αυτό πήγε αριστερά.");
+  move(dr||0,dc||0);
+  renderAll(); setMode(); focusGrid();
+  onChange([a]);
+  return true;
+}
+function editKeys(e){
+  if(e.key==="Enter"){ e.preventDefault(); commitEdit(1,0); }
+  else if(e.key==="Tab"){ e.preventDefault(); commitEdit(0,1); }
+  else if(e.key==="Escape"){ e.preventDefault(); cancelEdit(); }
+}
+fx.addEventListener("focus",()=>{ if(!editing) startEdit(undefined,"bar"); else editing.origin="bar"; });
+fx.addEventListener("input",()=>{ if(!editing) startEdit(fx.value,"bar"); editing.text=fx.value; const inp=tdMap[editing.addr].querySelector("input"); if(inp) inp.value=fx.value; paintRefs(); setMode(); });
+fx.addEventListener("keydown",editKeys);
+namebox.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); const p=parseAddr(namebox.value.trim()); if(p&&p.c<=COLS.length&&p.r<=NROWS){ if(editing) cancelEdit(); sel=p; markSelection(); focusGrid(); } else namebox.value=addrOf(sel.c,sel.r); } });
+
+const ERRS={
+  dot:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Στο ελληνικό Excel το <b>δεκαδικό</b> γράφεται με <b>κόμμα</b> (π.χ. <code>0,9</code>), όχι με τελεία.",
+  comma:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Στο ελληνικό Excel τα ορίσματα μιας συνάρτησης χωρίζονται με <b>;</b> (ερωτηματικό), όχι με κόμμα. Π.χ. <code>=ROUND(D2;1)</code>.",
+  greek:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Φαίνεται ότι έγραψες τη διεύθυνση με <b>ελληνικούς</b> χαρακτήρες (π.χ. Β2 με ελληνικό Β). Άλλαξε το πληκτρολόγιο σε <b>αγγλικά</b> (Alt+Shift ή Win+Space) και ξαναγράψ' το.",
+  guillemets:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Μέσα σε τύπους το κείμενο μπαίνει σε απλά διπλά εισαγωγικά <code>\"</code>, όχι σε « ».",
+  quote:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Λείπει ένα εισαγωγικό <code>\"</code>.",
+  critop:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Ο <b>τελεστής</b> και ο αριθμός του κριτηρίου μπαίνουν <b>μαζί σε εισαγωγικά</b>: π.χ. <code>\">=50\"</code>, όχι <code>&gt;=50</code>.",
+  noquote:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Το <b>κείμενο</b> μέσα σε τύπο μπαίνει σε διπλά εισαγωγικά, π.χ. <code>\"Επιτυχία\"</code>. Το <code>\"</code> είναι στο πλήκτρο με τα <b>\' \"</b>, αριστερά από το Enter, με <b>Shift</b>.",
+  generic:"Υπάρχει ένα πρόβλημα σε αυτόν τον τύπο.<br><br>Έλεγξε τις παρενθέσεις και ότι ανάμεσα σε δύο κελιά ή αριθμούς υπάρχει πράξη (+ − * /)."
+};
+function showErr(kind){
+  document.getElementById("errBody").innerHTML=ERRS[kind]||ERRS.generic;
+  document.getElementById("errModal").classList.remove("hidden");
+  document.getElementById("errOk").focus();
+  if(kind==="dot"||kind==="greek"||kind==="comma"||kind==="noquote"||kind==="guillemets"||kind==="critop") attemptOnCurrent();
+}
+document.getElementById("errOk").addEventListener("click",()=>{
+  document.getElementById("errModal").classList.add("hidden");
+  if(editing){ const inp=tdMap[editing.addr].querySelector("input"); (editing.origin==="bar"?fx:inp||fx).focus(); }
+});
+
+/* ===================== Επιλογή, πλήκτρα ===================== */
+function move(dr,dc){ sel.r=Math.min(NROWS,Math.max(1,sel.r+dr)); sel.c=Math.min(COLS.length,Math.max(1,sel.c+dc)); }
+function focusGrid(){ document.getElementById("gridwrap").focus({preventScroll:true}); }
+const gridwrap=document.getElementById("gridwrap"); gridwrap.tabIndex=0; gridwrap.setAttribute("aria-label","Φύλλο εργασίας");
+grid.addEventListener("mousedown",e=>{
+  const td=e.target.closest("td"); if(!td||e.target.classList.contains("handle")) return;
+  if(e.target.classList.contains("cellinput")) return;
+  const a=addrOf(+td.dataset.c,+td.dataset.r);
+  if(editing && pointMode()){ e.preventDefault(); insertRef(a); return; }
+  if(editing){ if(!commitEdit(0,0)) { e.preventDefault(); return; } }
+  sel={c:+td.dataset.c,r:+td.dataset.r}; markSelection(); setMode();
+  e.preventDefault(); focusGrid();
+});
+grid.addEventListener("dblclick",e=>{ const td=e.target.closest("td"); if(!td||e.target.classList.contains("handle")) return; if(!editing){ sel={c:+td.dataset.c,r:+td.dataset.r}; markSelection(); startEdit(); } });
+gridwrap.addEventListener("keydown",e=>{
+  if(editing || (e.target && e.target.tagName==="INPUT")) return;   // πλήκτρα από το κελί που γράφεις: τα χειρίζεται η επεξεργασία (όχι διπλή μετακίνηση)
+  const k=e.key;
+  if((e.ctrlKey||e.metaKey)&&(k==="`"||e.code==="Backquote")){ e.preventDefault(); toggleFormulas(); return; }
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==="z"){ e.preventDefault(); undo(); return; }
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==="c"){ e.preventDefault(); const a=addrOf(sel.c,sel.r); clipboard={addr:a,raw:cells[a]}; note("info","Αντιγράφηκε το "+a+". Επίλεξε άλλο κελί και πάτα Ctrl+V."); return; }
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==="v"){ e.preventDefault(); paste(); return; }
+  if(k==="ArrowUp"){e.preventDefault();move(-1,0);markSelection();}
+  else if(k==="ArrowDown"||k==="Enter"){e.preventDefault();move(1,0);markSelection();}
+  else if(k==="ArrowLeft"){e.preventDefault();move(0,-1);markSelection();}
+  else if(k==="ArrowRight"||k==="Tab"){e.preventDefault();move(0,1);markSelection();}
+  else if(k==="F2"){e.preventDefault();startEdit();}
+  else if(k==="Delete"||k==="Backspace"){e.preventDefault(); const a=addrOf(sel.c,sel.r); if(cells[a]!==undefined){ pushUndo(); delete cells[a]; renderAll(); onChange([a]); } }
+  else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); startEdit(k); }
+});
+function paste(){
+  if(!clipboard) return; const a=addrOf(sel.c,sel.r); const s=parseAddr(clipboard.addr);
+  pushUndo(); let raw=clipboard.raw;
+  if(typeof raw==="string"&&raw[0]==="=") raw=adjustFormula(raw,sel.r-s.r,sel.c-s.c);
+  if(raw===undefined) delete cells[a]; else cells[a]=raw;
+  renderAll(); onChange([a]);
+}
+function pushUndo(){ undoStack.push(JSON.stringify(cells)); if(undoStack.length>50) undoStack.shift(); }
+function undo(){ if(!undoStack.length) return; cells=JSON.parse(undoStack.pop()); renderAll(); onChange([]); }
+
+/* ===================== Λαβή συμπλήρωσης ===================== */
+let fill=null;
+function startFill(e){
+  e.preventDefault(); e.stopPropagation();
+  if(editing) return;
+  fill={from:{...sel},to:{...sel}};
+  e.target.setPointerCapture(e.pointerId);
+  e.target.addEventListener("pointermove",moveFill);
+  e.target.addEventListener("pointerup",endFill,{once:true});
+}
+function moveFill(e){
+  const el=document.elementFromPoint(e.clientX,e.clientY); const td=el&&el.closest&&el.closest("td"); if(!td) return;
+  const c=+td.dataset.c, r=+td.dataset.r;
+  if(Math.abs(r-fill.from.r)>=Math.abs(c-fill.from.c)) fill.to={c:fill.from.c,r}; else fill.to={c,r:fill.from.r};
+  grid.querySelectorAll("td.filltarget").forEach(t=>t.classList.remove("filltarget"));
+  fillTargets().forEach(a=>tdMap[a].classList.add("filltarget"));
+}
+function fillTargets(){
+  const out=[]; const f=fill.from,t=fill.to;
+  if(t.r!==f.r){ const s=Math.sign(t.r-f.r); for(let r=f.r+s; s>0?r<=t.r:r>=t.r; r+=s) out.push(addrOf(f.c,r)); }
+  else if(t.c!==f.c){ const s=Math.sign(t.c-f.c); for(let c=f.c+s; s>0?c<=t.c:c>=t.c; c+=s) out.push(addrOf(c,f.r)); }
+  return out;
+}
+function endFill(e){
+  e.target.removeEventListener("pointermove",moveFill);
+  grid.querySelectorAll("td.filltarget").forEach(t=>t.classList.remove("filltarget"));
+  const targets=fillTargets(); if(!targets.length){ fill=null; return; }
+  doFill(addrOf(fill.from.c,fill.from.r),targets); fill=null;
+}
+function autoFill(){
+  const src=addrOf(sel.c,sel.r); let last=sel.r;
+  const neighbour = sel.c>1 ? sel.c-1 : sel.c+1;
+  while(last<NROWS && cells[addrOf(neighbour,last+1)]!==undefined) last++;
+  if(last===sel.r) return;
+  const targets=[]; for(let r=sel.r+1;r<=last;r++) targets.push(addrOf(sel.c,r));
+  doFill(src,targets);
+}
+function doFill(src,targets){
+  const raw=cells[src]; const s=parseAddr(src);
+  pushUndo();
+  const rows=[];
+  targets.forEach(a=>{ const p=parseAddr(a); let v=raw;
+    if(typeof raw==="string"&&raw[0]==="=") v=adjustFormula(raw,p.r-s.r,p.c-s.c);
+    if(v===undefined) delete cells[a]; else cells[a]=v; rows.push([a,v]); });
+  const last=parseAddr(targets[targets.length-1]); sel={c:last.c,r:last.r};
+  renderAll();
+  if(typeof raw==="string"&&raw[0]==="=") showTravel(src,raw,rows);
+  targets.forEach((a,i)=>setTimeout(()=>{ const td=tdMap[a]; if(td){ td.classList.remove("flash"); void td.offsetWidth; td.classList.add("flash"); } },120*i));
+  onChange([src,...targets],"fill");
+}
+function colorizeFormula(f,orig){
+  // σημαίνει: πορτοκαλί = σχετική αναφορά (άλλαξε), μπλε = απόλυτη ($, έμεινε ίδια)
+  return esc(f).replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)/g,(m,ac,c,ar,r)=>{
+    if(ac&&ar) return `<span class="abs" title="Απόλυτη αναφορά">🔒${m}</span>`;
+    return `<span class="rel" title="Σχετική αναφορά">${m}</span>`;
+  });
+}
+function showTravel(src,raw,rows){
+  const box=document.getElementById("travel");
+  const hasAbs=/\$[A-Z]+\$\d+/.test(raw);
+  let h=`<button type="button" class="tclose" aria-label="Κλείσιμο" onclick="this.parentNode.classList.add('hidden')">✕</button><h3>Πώς «ταξίδεψε» ο τύπος</h3><div class="row show"><span class="addr">${src}</span><span>${colorizeFormula(raw)}</span><span style="color:#888;font-family:inherit">← αρχικός</span></div>`;
+  rows.forEach(([a,v])=>{ h+=`<div class="row"><span class="addr">${a}</span><span>${colorizeFormula(String(v))}</span></div>`; });
+  h+=`<div class="legend"><span class="rel">B2</span> σχετική αναφορά: αλλάζει μαζί με τη γραμμή. `+(hasAbs?`<span class="abs">🔒$B$1</span> απόλυτη αναφορά: μένει ίδια.`:`Γι' αυτό κάθε γραμμή υπολογίζει τα δικά της κελιά.`)+`</div>`;
+  box.innerHTML=h; box.classList.remove("hidden");
+  box.querySelectorAll(".row:not(.show)").forEach((r,i)=>setTimeout(()=>r.classList.add("show"),140*(i+1)));
+}
+
+/* ===================== Κορδέλα ===================== */
+const TABS=["Αρχείο","Κεντρική","Εισαγωγή","Διάταξη σελίδας","Τύποι","Δεδομένα","Αναθεώρηση","Προβολή"];
+function buildTabs(){
+  const t=document.getElementById("tabs");
+  t.innerHTML=TABS.map(n=>`<button type="button" class="tab${n===activeTab?" active":""}" data-tab="${n}">${n}</button>`).join("");
+  t.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{ activeTab=b.dataset.tab; buildTabs(); buildRibbon(); }));
+}
+function buildRibbon(){
+  const r=document.getElementById("ribbon");
+  if(activeTab==="Κεντρική"){
+    r.innerHTML=`<div class="rgroup"><div class="rbtns"><button class="rbtn" disabled>Επικόλληση</button></div><div class="rname">Πρόχειρο</div></div>
+    <div class="rgroup"><div class="rbtns"><button class="rbtn" disabled><b>B</b></button><button class="rbtn" disabled><i>I</i></button><button class="rbtn" disabled><u>U</u></button></div><div class="rname">Γραμματοσειρά</div></div>
+    <div class="rgroup"><div class="rbtns"><button class="rbtn" disabled>≡</button></div><div class="rname">Στοίχιση</div></div>
+    <div class="rgroup"><div class="rbtns"><button class="rbtn" disabled>Γενική</button></div><div class="rname">Αριθμός</div></div>
+    <div class="rgroup"><div class="rbtns"><button type="button" class="rbtn" data-as="go" title="Αυτόματη άθροιση (Alt+=)">Σ Αυτόματη άθροιση</button><button type="button" class="rbtn" data-as="menu" aria-haspopup="menu" aria-label="Άλλες συναρτήσεις αυτόματης άθροισης" title="Άλλες συναρτήσεις">▾</button></div><div class="rname">Επεξεργασία</div></div>`;
+  } else if(activeTab==="Τύποι"){
+    r.innerHTML=`<div class="rgroup"><div class="rbtns"><button type="button" class="rbtn" data-as="go" title="Αυτόματη άθροιση (Alt+=)">Σ Αυτόματη άθροιση</button><button type="button" class="rbtn" data-as="menu" aria-haspopup="menu" aria-label="Άλλες συναρτήσεις αυτόματης άθροισης">▾</button></div><div class="rname">Βιβλιοθήκη συναρτήσεων</div></div>
+    <div class="rgroup"><div class="rbtns"><button type="button" class="rbtn${showFormulas?" on":""}" id="rbShow">Εμφάνιση τύπων</button><button type="button" class="rbtn" id="rbEval">Αξιολόγηση τύπου</button></div><div class="rname">Έλεγχος τύπων</div></div>`;
+    document.getElementById("rbShow").addEventListener("click",toggleFormulas);
+    document.getElementById("rbEval").addEventListener("click",openEval);
+  } else {
+    r.innerHTML=`<span class="rnote">Η καρτέλα «${activeTab}» δεν χρειάζεται σε αυτή την άσκηση.</span>`;
+  }
+}
+function toggleFormulas(){ showFormulas=!showFormulas; buildRibbon(); renderAll(); onChange([],"showf"); }
+
+/* ===================== Αξιολόγηση τύπου (παράθυρο) ===================== */
+let evState=null;
+function openEval(){
+  if(editing && !commitEdit(0,0)) return;
+  const a=addrOf(sel.c,sel.r), raw=cells[a];
+  const m=document.getElementById("evalModal");
+  document.getElementById("evRef").textContent="Φύλλο1!$"+colStr(sel.c)+"$"+sel.r;
+  if(!(typeof raw==="string"&&raw[0]==="=")){
+    document.getElementById("evBox").innerHTML="Το κελί "+a+" δεν περιέχει τύπο. Επίλεξε ένα κελί με τύπο (π.χ. G3) και ξαναπάτα «Αξιολόγηση τύπου».";
+    document.getElementById("evHist").innerHTML=""; document.getElementById("evStep").classList.add("hidden");
+  } else {
+    let ast; try{ ast=parseFormula(raw.slice(1)); }catch(e){ return; }
+    evState={addr:a,ast,hist:[]};
+    document.getElementById("evStep").classList.remove("hidden");
+    document.getElementById("evStep").textContent="Αξιολόγηση";
+    drawEval();
+    evalSeen[a]=true; onChange([],"eval");
+  }
+  m.classList.remove("hidden"); document.getElementById("evStep").focus();
+}
+function drawEval(){
+  const box=document.getElementById("evBox");
+  if(isLit(evState.ast)){ box.innerHTML="<b>"+esc(litStr(evState.ast.v))+"</b>"; document.getElementById("evStep").textContent="Επανεκκίνηση"; }
+  else { const t=findNext(evState.ast); box.innerHTML="="+toStr(evState.ast,t); document.getElementById("evStep").textContent="Αξιολόγηση"; }
+  document.getElementById("evHist").innerHTML=evState.hist.map((h,i)=>`${i+1}. ${h}`).join("<br>");
+}
+document.getElementById("evStep").addEventListener("click",()=>{
+  if(!evState) return;
+  if(isLit(evState.ast)){ evState.ast=parseFormula(cells[evState.addr].slice(1)); evState.hist=[]; drawEval(); return; }
+  const t=findNext(evState.ast);
+  evState.hist.push("="+toStr(evState.ast,null));
+  evState.ast=reduceAt(evState.ast,t);
+  if(evState.ast.t==="paren") evState.ast=evState.ast;
+  drawEval();
+});
+const closeEval=()=>{ document.getElementById("evalModal").classList.add("hidden"); focusGrid(); };
+document.getElementById("evClose").addEventListener("click",closeEval);
+document.getElementById("evX").addEventListener("click",closeEval);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!document.getElementById("evalModal").classList.contains("hidden")) closeEval(); } });
+
+/* ===================== Αποστολές ===================== */
+const close = (a,b) => typeof a==="number" && Math.abs(a-b)<1e-9;
+const num = a => { const v=cellValue(a); return typeof v==="number"?v:NaN; };
+const isF = a => typeof cells[a]==="string" && cells[a][0]==="=";
+const hasRefs = (a,list) => { const r=refsOf(cells[a]).map(x=>x.replace(/\$/g,"")); return list.every(x=>r.includes(x)); };
+const R = [2,3,4,5,6,7,8,9,10,11,12,13];
+const f = a => (cells[a]||"").replace(/\s/g,"").toUpperCase();
+const sumOK = r => isF("F"+r) && f("F"+r)===`=SUM(B${r}:D${r})` && close(num("F"+r), [num("B"+r),num("C"+r),num("D"+r)].filter(x=>!isNaN(x)).reduce((s,x)=>s+x,0)||0);
+const avgOK = r => isF("G"+r) && f("G"+r)===`=AVERAGE(B${r}:D${r})`;
+const rowDiag = (a,col) => { const r=parseAddr(a).r, x=f(a);
+  if(typeof cells[a]==="number") return "Έγραψες τον αριθμό με το χέρι. Αν αλλάξει ένας βαθμός, δεν θα ενημερωθεί. Γράψε τη συνάρτηση.";
+  if(!isF(a)) return null;
+  if(new RegExp(`^=(SUM|AVERAGE)\\(B${r};D${r}\\)$`).test(x)) return `Με <code>;</code> παίρνεις <b>μόνο</b> το <code>B${r}</code> και το <code>D${r}</code>. Για «από B έως D» βάλε <b>άνω-κάτω τελεία</b>: <code>B${r}:D${r}</code>.`;
+  if(col==="F" && new RegExp(`^=B${r}\\+C${r}\\+D${r}$`).test(x)) return "Σωστό αποτέλεσμα, αλλά εδώ εξασκείς τη συνάρτηση: γράψε <code>=SUM(B"+r+":D"+r+")</code>.";
+  if(col==="G" && /\/3$/.test(x)) return r===7||R.every(k=>isF("G"+k)) ? "Το <b>/3</b> δίνει λάθος στη γραμμή 7: ο Κώστας δεν έδωσε Excel, άρα έχει 2 βαθμούς, όχι 3. Η <b>AVERAGE</b> το ξέρει μόνη της: <code>=AVERAGE(B2:D2)</code>." : "Μοιάζει σωστό, αλλά δεν είναι ασφαλές: αν λείπει ένας βαθμός, το /3 κάνει λάθος. Χρησιμοποίησε <code>=AVERAGE(B2:D2)</code>.";
+  if(col==="G" && /^=SUM/.test(x)) return "Το SUM δίνει το <b>σύνολο</b>. Για μέσο όρο η συνάρτηση είναι <b>AVERAGE</b>.";
+  if(col==="F" && /^=AVERAGE/.test(x)) return "Η AVERAGE δίνει μέσο όρο. Για το σύνολο η συνάρτηση είναι <b>SUM</b>.";
+  if(r!==2 && refsOf(cells[a]).every(z=>/\D2$/.test(z.replace(/\$/g,"")))) return `Το <code>${a}</code> δείχνει ακόμα τη γραμμή 2. Μην βάζεις $ εδώ: αντίγραψε τον τύπο του ${col}2 με τη λαβή.`;
+  return null; };
+
+const TASKS=[
+ { title:"Σύνολο κάθε υποψηφίου", demo:[{cell:"F2"},{type:"=SUM(B2:D2)",cell:"F2",say:"Από B2 έως D2"},{key:"Enter"},{sweep:["F2","F13"],say:"Σύρε τη λαβή ως το F13"}],
+   text:"Στο <code>F2</code> γράψε το σύνολο της Μαρίας με τη συνάρτηση <code>=SUM(B2:D2)</code> και αντίγραψέ το ως το <code>F13</code>.",
+   check:()=>R.every(sumOK), key:["F2"], zone:/^F([2-9]|1[0-3])$/,
+   diagnose(a){ if(!/^F([2-9]|1[0-3])$/.test(a)) return null; const d=rowDiag(a,"F"); if(d) return d;
+     if(a==="F2" && sumOK(2)) return "Σωστά! Τώρα σύρε τη λαβή του <code>F2</code> ως το <code>F13</code> (ή επίλεξε F2:F13 και πάτα Ctrl+D)."; return null; },
+   hints:["Μια συνάρτηση γράφεται: <code>=</code> όνομα, παρένθεση, περιοχή, παρένθεση.","Το <code>:</code> σημαίνει «από … έως»: <code>B2:D2</code> = B2, C2 και D2.","Στο <code>F2</code> γράψε <code>=SUM(B2:D2)</code> και Enter.","Πιάσε το πράσινο τετραγωνάκι κάτω δεξιά στο F2 και σύρε ως το F13. Η λίστα κυλάει μόνη της."],
+   tip:"Όταν γράφεις <code>=SU</code>, το Excel προτείνει τις συναρτήσεις. Με <b>Tab</b> διαλέγεις χωρίς ορθογραφικά.",
+   onDone:"Κάθε γραμμή αθροίζει τους δικούς της βαθμούς." },
+ { title:"Μέσος όρος", demo:[{cell:"G2"},{type:"=AVERAGE(B2:D2)",cell:"G2"},{key:"Enter"},{sweep:["G2","G13"],say:"Σύρε ως το G13"}],
+   text:"Στο <code>G2</code> βγάλε τον μέσο όρο της Μαρίας με <code>=AVERAGE(B2:D2)</code> και αντίγραψέ τον ως το <code>G13</code>.",
+   check:()=>R.every(avgOK), key:["G2"], zone:/^G([2-9]|1[0-3])$/,
+   diagnose(a){ if(!/^G([2-9]|1[0-3])$/.test(a)) return null; const d=rowDiag(a,"G"); if(d) return d;
+     if(a==="G2" && avgOK(2)) return "Σωστά! Αντίγραψέ τον τώρα ως το <code>G13</code>."; return null; },
+   hints:["Ο μέσος όρος έχει δική του συνάρτηση: <b>AVERAGE</b>.","Η περιοχή είναι ίδια με το σύνολο: <code>B2:D2</code>.","Στο <code>G2</code> γράψε <code>=AVERAGE(B2:D2)</code> και Enter.","Σύρε τη λαβή του G2 ως το G13."],
+   tip:"Από <b>Σ ▾</b> (δίπλα στην Αυτόματη άθροιση) διαλέγεις και «Μέσος όρος».",
+   onDone:"Πρόσεξε το <code>G7</code>: βγήκε 76,5. Πάμε να δούμε γιατί." },
+ { title:"Το κενό κελί", demo:[{cell:"C7",say:"Το C7 είναι κενό"},{cell:"G7",say:"Κλικ στο G7"}],
+   why:{q:"Γιατί ο μέσος όρος του Κώστα είναι 76,5 και όχι 51;",opts:["Η AVERAGE αγνοεί το κενό C7 και διαιρεί με το 2","Η AVERAGE μετράει το κενό σαν 0","Είναι λάθος του Excel"],ok:0,exp:"(73 + 80) / 2 = 76,5. Το <b>κενό</b> κελί δεν μετράει. Αν στο C7 υπήρχε <b>0</b>, θα μετρούσε: (73 + 0 + 80) / 3 = 51."},
+   text:"Ο Κώστας (γραμμή 7) δεν έδωσε Excel: το <code>C7</code> είναι κενό. Κάνε κλικ στο <code>G7</code> και κοίτα από ποιους βαθμούς βγήκε ο μέσος όρος.",
+   check:()=>sel.c===7 && sel.r===7 && !editing && avgOK(7), key:[], selTask:true,
+   hints:["Το G7 είναι στη στήλη G, γραμμή 7.","Η Γραμμή τύπων δείχνει <code>=AVERAGE(B7:D7)</code>: τρία κελιά, αλλά το ένα κενό.","73 και 80: πόσος είναι ο μέσος όρος τους;","Κάνε κλικ στο G7."],
+   tip:"Κενό ≠ 0. Αν γράψεις 0 σε κελί, η AVERAGE το μετράει και ο μέσος όρος πέφτει.",
+   onDone:"Η AVERAGE πήρε μόνο το 73 και το 80." },
+ { title:"Αυτόματη άθροιση", demo:[{cell:"B14",say:"Κλικ στο B14"},{el:'[data-as="go"]',say:"Κεντρική → Σ Αυτόματη άθροιση"},{say:"Έλεγξε: =SUM(B2:B13)"},{key:"Enter"}],
+   text:"Επίλεξε το <code>B14</code> και πάτα <b>Σ Αυτόματη άθροιση</b> (Κεντρική). Έλεγξε ότι γράφει <code>=SUM(B2:B13)</code> και πάτα Enter.",
+   check:()=>isF("B14") && f("B14")==="=SUM(B2:B13)", key:["B14"], zone:/^B14$/,
+   diagnose(a){ if(a!=="B14") return null; if(typeof cells.B14==="number") return "Έγραψες το σύνολο με το χέρι. Πάτα <b>Σ Αυτόματη άθροιση</b> για να γραφτεί ο τύπος.";
+     if(isF("B14") && /^=SUM\(/.test(f("B14"))) return "Η περιοχή πρέπει να είναι <code>B2:B13</code>: όλοι οι βαθμοί στο Word, χωρίς τον τίτλο."; return null; },
+   hints:["Το <b>Σ</b> είναι στην καρτέλα <b>Κεντρική</b>, δεξιά.","Πρώτα κλικ στο <code>B14</code>, μετά στο Σ.","Το Excel μαντεύει την περιοχή και τη δείχνει μέσα στην παρένθεση. Εδώ μαντεύει σωστά: B2:B13.","Πάτα Enter για να κρατήσεις τον τύπο. Συντόμευση: <b>Alt+=</b>."],
+   tip:"Συντόμευση για την Αυτόματη άθροιση: <b>Alt+=</b>.",
+   onDone:"Το Excel βρήκε μόνο του τους αριθμούς πάνω από το κελί." },
+ { title:"Έλεγξε την περιοχή", demo:[{cell:"B15"},{el:'[data-as="menu"]',say:"Σ ▾ → Μέσος όρος"},{say:"Πρότεινε B2:B14: μέσα και το σύνολο!"},{type:"=AVERAGE(B2:B13)",cell:"B15",say:"Διόρθωσε σε B2:B13"},{key:"Enter"}],
+   why:{q:"Γιατί εδώ η Αυτόματη άθροιση πρότεινε λάθος περιοχή;",opts:["Μέσα στους αριθμούς από πάνω ήταν και το σύνολο του B14","Γιατί η AVERAGE δεν δουλεύει με Σ","Γιατί η στήλη B έχει κενό κελί"],ok:0,exp:"Το Excel παίρνει όλους τους αριθμούς πάνω από το κελί, χωρίς να ξέρει ότι το B14 είναι σύνολο. Γι' αυτό ελέγχεις πάντα την περιοχή πριν πατήσεις Enter."},
+   text:"Στο <code>B15</code> βγάλε τον <b>μέσο όρο όλων στο Word</b>. Μπορείς από <b>Σ ▾ → Μέσος όρος</b>, αλλά <b>έλεγξε την περιοχή</b> πριν πατήσεις Enter.",
+   check:()=>isF("B15") && f("B15")==="=AVERAGE(B2:B13)", key:["B15"], zone:/^B15$/,
+   diagnose(a){ if(a!=="B15") return null; const x=f("B15");
+     if(/^=AVERAGE\(B2:B14\)$/.test(x)) return "Μέσα στην περιοχή μπήκε και το <b>σύνολο</b> του <code>B14</code>, γι' αυτό ο μέσος όρος βγήκε τεράστιος. Διόρθωσε σε <code>=AVERAGE(B2:B13)</code>.";
+     if(/^=SUM\(/.test(x)) return "Αυτό είναι άθροισμα. Ζητείται <b>μέσος όρος</b>: AVERAGE.";
+     if(typeof cells.B15==="number") return "Έγραψες τον αριθμό με το χέρι. Γράψε τη συνάρτηση <code>=AVERAGE(B2:B13)</code>.";
+     if(/^=AVERAGE\(/.test(x)) return "Η περιοχή πρέπει να είναι <code>B2:B13</code>: μόνο οι βαθμοί, όχι ο τίτλος ούτε το σύνολο."; return null; },
+   hints:["Πάτα το βελάκι <b>▾</b> δίπλα στο Σ και διάλεξε «Μέσος όρος».","Κοίτα την παρένθεση: ποια κελιά πήρε το Excel;","Πήρε και το <code>B14</code>, που είναι σύνολο, όχι βαθμός.","Γράψε <code>=AVERAGE(B2:B13)</code> στο B15 και Enter."],
+   tip:"Μπορείς να διορθώσεις την περιοχή και με το ποντίκι: όσο είναι ανοιχτός ο τύπος, σύρε πάνω στα σωστά κελιά.",
+   onDone:"Αυτό είναι το «δεύτερο λάθος» της σελίδας 5: Αυτόματη άθροιση χωρίς έλεγχο της περιοχής." }
+];
+
+let cur=0, results=[], attempts=0, hintLevel=0, waitingNext=false;
+
+function renderTask(){
+  const T=TASKS[cur];
+  document.getElementById("taskLabel").textContent=`Αποστολή ${cur+1} από ${TASKS.length}`;
+  document.getElementById("taskTitle").textContent=T.title;
+  document.getElementById("taskText").innerHTML=T.text;
+  document.getElementById("dots").innerHTML=TASKS.map((_,i)=>{
+    let c="dot"; if(i<cur) c+= results[i]&&results[i].star?" star":" done"; else if(i===cur) c+=" cur"; return `<span class="${c}" title="Αποστολή ${i+1}"></span>`; }).join("");
+  document.getElementById("hintBtn").classList.toggle("hidden",waitingNext);
+  document.getElementById("nextBtn").classList.toggle("hidden",!waitingNext);
+}
+function note(kind,html,title){
+  const fb=document.getElementById("feedback");
+  const d=document.createElement("div"); d.className="msg "+kind; d.innerHTML=(title?`<div class="mt">${title}</div>`:"")+html;
+  fb.innerHTML=""; fb.appendChild(d);
+}
+function showHint(auto){
+  const T=TASKS[cur]; if(hintLevel>=T.hints.length) { note("hint",T.hints[T.hints.length-1],"Υπόδειξη "+T.hints.length+" από "+T.hints.length); return; }
+  hintLevel++;
+  while(T.skip && T.skip[hintLevel-1] && T.skip[hintLevel-1]() && hintLevel<T.hints.length) hintLevel++;
+  note("hint",T.hints[hintLevel-1],(auto?"Μια βοήθεια — ":"")+"Υπόδειξη "+hintLevel+" από "+T.hints.length);
+}
+function attemptOnCurrent(){ if(waitingNext) return; attempts++; }
+function onChange(changed,why){
+  if(waitingNext) return;
+  const T=TASKS[cur];
+  if(T.check()){ completeTask(); return; }
+  for(const a of changed){
+    const d=T.diagnose&&T.diagnose(a,why);
+    if(d){
+      const soft=/^Τέλεια|^Σωστ/.test(d.replace(/<[^>]+>/g,""));
+      if(!soft){ attempts++; logMistake(d); }
+      note(soft?"ok":"warn",d);
+      if(!soft && attempts>hintLevel && attempts>=2){ const at=cur; setTimeout(()=>{ if(cur===at && !waitingNext) showHint(true); },900); }
+      return;
+    }
+  }
+  // Πληκτρολόγηση εκτός αποστολής: να μην περνά απαρατήρητη
+  if(!why && changed.length===1 && /^[A-Z]{1,3}\d+$/.test(changed[0])){
+    const a=changed[0]; const inZone = T.zone ? T.zone.test(a) : (T.key||[]).includes(a);
+    if(!inZone) strayNote(a);
+  }
+}
+function prevVal(a){ const top=undoStack[undoStack.length-1]; if(!top) return undefined; try{ const o=JSON.parse(top); return (o.c||o)[a]; }catch(_){ return undefined; } }
+function showV(a,v){ if(v===undefined) return ""; if(typeof v==="string") return v; const td=tdMap[a]; return (td && cells[a]===v && td.textContent) ? td.textContent : fmtNum(v); }
+function strayNote(a){
+  const T=TASKS[cur], now=cells[a], old=prevVal(a);
+  const where = (T.key&&T.key.length) ? ` Η αποστολή ζητά να δουλέψεις στο <code>${T.key[0]}</code>${T.key.length>1?" και στα διπλανά του":""}.` : "";
+  let msg;
+  if(old!==undefined && now===undefined) msg=`Έσβησες το «${esc(showV(a,old))}» από το <code>${a}</code>. Αυτό το κελί δεν χρειάζεται σε αυτή την αποστολή.${where} Αν έγινε κατά λάθος, πάτα <b>Ctrl+Z</b>.`;
+  else if(old!==undefined && old===now){ const sh=showV(a,now); msg=`Ξαναέγραψες την ίδια τιμή στο <code>${a}</code>${typeof now==="number"&&sh!==fmtNum(now)?` (τώρα φαίνεται «${esc(sh)}»)`:""}. Αυτό το κελί δεν χρειάζεται σε αυτή την αποστολή.${where} Αν έγινε κατά λάθος, πάτα <b>Ctrl+Z</b>.`; }
+  else if(old!==undefined) msg=`Το <code>${a}</code> είχε «${esc(showV(a,old))}» και τώρα γράφει «${esc(showV(a,now))}». Αυτό το κελί δεν αλλάζει σε αυτή την αποστολή.${where} Πάτα <b>Ctrl+Z</b> για να επανέλθει.`;
+  else if(now!==undefined) msg=`Έγραψες «${esc(showV(a,now))}» στο <code>${a}</code>, αλλά η αποστολή δεν ζητά κάτι εκεί.${where} Αν έγινε κατά λάθος, πάτα <b>Ctrl+Z</b>.`;
+  else return;
+  note("warn",msg,"Πρόσεξε");
+}
+function completeTask(){
+  const T=TASKS[cur]; const star=(hintLevel===0&&attempts===0);
+  results[cur]={star,hints:hintLevel,attempts};
+  let html=(T.onDone?T.onDone+"<br>":"");
+  if(star) html+=`⭐ <b>Χωρίς καμία βοήθεια!</b><br><span>💡 Ήξερες; ${T.tip}</span>`;
+  else html+="Τα κατάφερες! Μπορείς να συνεχίσεις.";
+  note("ok",html,"Σωστά!");
+  waitingNext=true; renderTask(); document.getElementById("nextBtn").focus();
+}
+document.getElementById("hintBtn").addEventListener("click",()=>showHint(false));
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  waitingNext=false; attempts=0; hintLevel=0; document.getElementById("travel").classList.add("hidden");
+  if(cur<TASKS.length-1){ cur++; renderTask(); document.getElementById("feedback").innerHTML=""; if(TASKS[cur].check()) completeTask(); focusGrid(); }
+  else finish();
+});
+function finish(){
+  const stars=results.filter(r=>r&&r.star).length;
+  document.getElementById("doneBody").innerHTML=`<div class="big">🎉</div><h2 style="margin:6px 0;color:#2C3E50">Ολοκλήρωσες την άσκηση!</h2>
+    <p>Αποστολές χωρίς καμία βοήθεια: <b>${stars} από ${TASKS.length}</b> ${"⭐".repeat(stars)}</p>
+    <p style="color:#555">Μπορείς να συνεχίσεις το μάθημα. Αν θέλεις, ξαναδοκίμασε για να τα καταφέρεις όλα χωρίς υποδείξεις.</p>`;
+  document.getElementById("doneModal").classList.remove("hidden");
+  try{ window.parent.postMessage({type:"asep-sim",lesson:"4.9",completed:true,stars,total:TASKS.length},"*"); }catch(e){}
+}
+document.getElementById("doneClose").addEventListener("click",()=>document.getElementById("doneModal").classList.add("hidden"));
+document.getElementById("doneAgain").addEventListener("click",()=>{ document.getElementById("doneModal").classList.add("hidden"); resetAll(); });
+document.getElementById("resetBtn").addEventListener("click",()=>{ if(confirmReset()) resetAll(); });
+function confirmReset(){ return true; }
+
+function resetAll(){
+  cells=JSON.parse(JSON.stringify(INITIAL)); sel={c:6,r:2}; usedAutoSum=false; document.getElementById("gridwrap").scrollTo(0,0); editing=null; showFormulas=false; undoStack=[]; evalSeen={};
+  cur=0; results=[]; attempts=0; hintLevel=0; waitingNext=false; activeTab="Κεντρική";
+  document.getElementById("travel").classList.add("hidden"); document.getElementById("feedback").innerHTML="";
+  buildTabs(); buildRibbon(); renderAll(); renderTask(); setMode();
+  note("info","Οι συναρτήσεις γράφονται: <code>=ΟΝΟΜΑ(περιοχή)</code>. Το <b>:</b> σημαίνει «από … έως», το <b>;</b> χωρίζει ορίσματα.");
+}
+
+/* ===================== Επέκταση βάσης (κοινή για όλες τις προσομοιώσεις) ===================== */
+const LESSON = (document.title.split(" ")[0]||"sim");
+const LS = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(_){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(_){} }
+};
+const QS = new URLSearchParams(location.search);
+
+/* ---------- Περιοχές (σύρσιμο, Shift+κλικ, Shift+βελάκια) ---------- */
+let rangeEnd=null, dragSel=false, usedCtrlHome=false, usedCtrlD=false;
+let shiftLatch=false;
+function setShiftLatch(v){ shiftLatch=v; const b=document.querySelector('#touchkeys button[data-k="ShiftLatch"]'); if(b){ b.classList.toggle("on",v); b.setAttribute("aria-pressed",v?"true":"false"); } }
+function rangeBounds(){ const b=rangeEnd||sel; return {c1:Math.min(sel.c,b.c),c2:Math.max(sel.c,b.c),r1:Math.min(sel.r,b.r),r2:Math.max(sel.r,b.r)}; }
+grid.addEventListener("mousedown",e=>{
+  const td=e.target.closest("td"); if(!td||editing||e.target.classList.contains("handle")||e.target.closest(".rz")) return;
+  const np={c:+td.dataset.c,r:+td.dataset.r};
+  if(e.shiftKey||shiftLatch){ e.preventDefault(); e.stopImmediatePropagation(); rangeEnd=(np.c===sel.c&&np.r===sel.r)?null:np; setShiftLatch(false); markSelection(); focusGrid(); onChange(["R"],"range"); return; }
+  rangeEnd=null; dragSel=true;
+},true);
+grid.addEventListener("mouseover",e=>{ if(!dragSel||editing) return; const td=e.target.closest("td"); if(!td) return;
+  const np={c:+td.dataset.c,r:+td.dataset.r}; const ne=(np.c===sel.c&&np.r===sel.r)?null:np;
+  if(JSON.stringify(ne)!==JSON.stringify(rangeEnd)){ rangeEnd=ne; markSelection(); } });
+document.addEventListener("mouseup",()=>{ if(dragSel){ dragSel=false; if(rangeEnd) onChange(["R"],"range"); } });
+
+/* ---------- Αντιγραφή προς τα κάτω χωρίς σύρσιμο (Ctrl+D) ---------- */
+function fillDown(){
+  let c1,c2,r1,r2;
+  if(rangeEnd){ ({c1,c2,r1,r2}=rangeBounds()); } else { c1=c2=sel.c; r1=sel.r-1; r2=sel.r; }
+  if(r1<1||r2<=r1) { note("info","Για <b>Ctrl+D</b>: επίλεξε πρώτα το κελί με τον τύπο και τα κελιά από κάτω (π.χ. με <b>Shift+↓</b>)."); return; }
+  usedCtrlD=true; const keep={sel:{...sel},re:rangeEnd?{...rangeEnd}:null};
+  for(let c=c1;c<=c2;c++){ const t=[]; for(let r=r1+1;r<=r2;r++) t.push(addrOf(c,r)); doFill(addrOf(c,r1),t); }
+  sel=keep.sel; rangeEnd=keep.re; markSelection();
+}
+
+/* ---------- Πληκτρολόγιο: προτεραιότητα πριν από το βασικό χειρισμό ---------- */
+gridwrap.addEventListener("keydown",e=>{
+  if(editing || (e.target && e.target.tagName==="INPUT")) return;
+  const k=e.key, ctrl=e.ctrlKey||e.metaKey;
+  if(k==="Home"){ e.preventDefault(); e.stopImmediatePropagation(); rangeEnd=null; if(ctrl){ sel={c:1,r:1}; usedCtrlHome=true; } else sel.c=1; markSelection(); onChange([],"key"); return; }
+  if(ctrl && (k==="d"||k==="D"||k==="δ"||k==="Δ")){ e.preventDefault(); e.stopImmediatePropagation(); fillDown(); return; }
+  if(e.shiftKey && k.startsWith("Arrow")){ e.preventDefault(); e.stopImmediatePropagation();
+    const b=rangeEnd||{c:sel.c,r:sel.r}; const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+    const ne={c:Math.min(COLS.length,Math.max(1,b.c+d[1])),r:Math.min(NROWS,Math.max(1,b.r+d[0]))};
+    rangeEnd=(ne.c===sel.c&&ne.r===sel.r)?null:ne; markSelection(); onChange(["R"],"range"); return; }
+  if((k==="Delete"||k==="Backspace") && rangeEnd){ e.preventDefault(); e.stopImmediatePropagation();
+    const {c1,c2,r1,r2}=rangeBounds(); pushUndo(); for(let r=r1;r<=r2;r++) for(let c=c1;c<=c2;c++) delete cells[addrOf(c,r)]; renderAll(); onChange(["DR"],"delrange"); return; }
+  if(k.startsWith("Arrow")||k==="Enter"||k==="Tab") rangeEnd=null;
+},true);
+// F6: εναλλαγή ανάμεσα σε φύλλο και πλαίσιο αποστολής (όπως στο Excel)
+document.addEventListener("keydown",e=>{
+  if(e.key!=="F6") return; e.preventDefault();
+  if(document.getElementById("gridwrap").contains(document.activeElement) || document.activeElement===document.getElementById("gridwrap")){
+    const b=[...document.querySelectorAll(".task-actions button")].find(x=>!x.classList.contains("hidden")); if(b) b.focus();
+  } else focusGrid();
+},true);
+
+/* ---------- Επισήμανση επιλογής, Κελί εστίασης, εξήγηση σφαλμάτων ---------- */
+const ERR_INFO={"#ΤΙΜΗ!":"ο τύπος κάνει πράξη με κείμενο","#ΔΙΑΙΡ/0!":"διαίρεση με το μηδέν ή με κενό κελί","#ΟΝΟΜΑ?":"το Excel δεν αναγνωρίζει ένα όνομα (λάθος συνάρτηση ή κείμενο χωρίς εισαγωγικά)",
+  "#ΑΝΑΦ!":"ο τύπος δείχνει σε κελί που δεν υπάρχει πια","#ΑΡΙΘ!":"μη έγκυρος αριθμός","#####":"η στήλη είναι στενή για τον αριθμό· φάρδυνέ τη (δεν χάθηκε τίποτα)","#CIRC!":"ο τύπος δείχνει στον εαυτό του (κυκλική αναφορά)"};
+const _markSelection = markSelection;
+markSelection = function(){
+  _markSelection();
+  grid.querySelectorAll("td.inrange,td.fl").forEach(t=>t.classList.remove("inrange","fl"));
+  let cnt="";
+  if(rangeEnd){ const {c1,c2,r1,r2}=rangeBounds(); let n=0;
+    for(let r=r1;r<=r2;r++) for(let c=c1;c<=c2;c++){ const t=tdMap[addrOf(c,r)]; if(t) t.classList.add("inrange"); if(cells[addrOf(c,r)]!==undefined) n++; }
+    for(let c=c1;c<=c2;c++){ const h=grid.querySelector(`th[data-col="${c}"]`); if(h) h.classList.add("sel"); }
+    for(let r=r1;r<=r2;r++){ const h=grid.querySelector(`th[data-row="${r}"]`); if(h) h.classList.add("sel"); }
+    grid.querySelectorAll(".handle").forEach(h=>h.remove());
+    if(n>1) cnt="Πλήθος: "+n;
+  }
+  const cn=document.getElementById("cnt"); if(cn) cn.textContent=cnt;
+  if(document.documentElement.classList.contains("a11y-line") && !rangeEnd){
+    for(let c=1;c<=COLS.length;c++){ const t=tdMap[addrOf(c,sel.r)]; if(t) t.classList.add("fl"); }
+    for(let r=1;r<=NROWS;r++){ const t=tdMap[addrOf(sel.c,r)]; if(t) t.classList.add("fl"); }
+  }
+  const td=tdMap[addrOf(sel.c,sel.r)]; if(td){ try{ td.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(_){} }
+  const ei=document.getElementById("errinfo");
+  if(ei){ const txt=td&&!editing?td.textContent:""; ei.textContent = ERR_INFO[txt] ? `⚠ ${txt}: ${ERR_INFO[txt]}` : ""; }
+};
+
+/* ---------- «Τα λάθη σου» ---------- */
+let MIST={};
+const MCAT=[
+  [/πάνω<\/b> στα|πρώτα κάνε <b>εισαγωγή/i,"insert","Γράψιμο πάνω σε δεδομένα αντί για εισαγωγή στήλης","Πρώτα Εισαγωγή (δεξί κλικ στο γράμμα της στήλης) και μετά γράφεις τον τίτλο."],
+  [/έμεινε <b>κενή|έμεινε κενή/i,"delrow","Delete αντί για Διαγραφή γραμμής","Το Delete σβήνει μόνο το περιεχόμενο. Για να φύγει η γραμμή: δεξί κλικ στον αριθμό της → Διαγραφή."],
+  [/Σταθεροποίησες την πρώτη/i,"freeze","Λάθος σταθεροποίηση (στήλη αντί για γραμμή)","Για τους τίτλους: Προβολή → Σταθεροποίηση παραθύρων → Σταθεροποίηση πρώτης γραμμής."],
+  [/λέγεται ακριβώς/i,"sheetname","Λάθος όνομα φύλλου","Γράψε το όνομα του φύλλου ακριβώς, με τους τόνους."],
+  [/όχι στη σωστή θέση|Διαγράφηκε άλλη γραμμή|περισσότερο απ/i,"struct","Εισαγωγή ή διαγραφή σε λάθος θέση","Η νέα στήλη μπαίνει αριστερά από την επιλεγμένη. Έλεγξε τι έχεις επιλέξει πριν πατήσεις."],
+  [/τελεία/i,"dot","Τελεία αντί για κόμμα στα δεκαδικά","Στο ελληνικό Excel γράφεις 3,50 και όχι 3.50."],
+  [/ελληνικ(ό|ά|ο)\s*(γράμμα|πληκτρολόγιο|«)/i,"greek","Ελληνικά γράμματα σε διεύθυνση ή συνάρτηση","Πριν γράψεις τύπο, άλλαξε σε EN (Alt+Shift)."],
+  [/εισαγωγικ/i,"quote","Λάθος εισαγωγικά","Στους τύπους βάζεις \" και όχι « »."],
+  [/όχι τον αριθμό|έγραψες <b>αριθμούς|χρησιμοποίησε (το κελί|κελιά)|μη γράφεις το 24%|γράψε μόνο τον αριθμό/i,"const","Αριθμοί μέσα στον τύπο αντί για κελιά","Γράφε κελιά (π.χ. B2) για να ενημερώνεται ο τύπος μόνος του."],
+  [/\$/,"dollar","Λάθος χρήση του $","Το $B$1 κλειδώνει και στήλη και γραμμή. Πάτα F4 πάνω στην αναφορά."],
+  [/Tab<\/b>, όχι Enter/i,"tab","Enter αντί για Tab","Με Tab πας δεξιά, με Enter κάτω."],
+  [/πρώτα τον αριθμό/i,"rev","Διεύθυνση ανάποδα (π.χ. 20H)","Πρώτα το γράμμα της στήλης, μετά ο αριθμός."],
+  [/λείπει το <code>=<\/code>/i,"eq","Τύπος χωρίς =","Κάθε τύπος ξεκινά με =."],
+  [/χάθηκε το|γράφεις πάνω/i,"overwrite","Γράψιμο πάνω σε κελί αντί για διόρθωση","Για να διορθώσεις χωρίς να σβήσεις, πάτα F2."],
+  [/ημερομηνία/i,"date","Ημερομηνία που δεν αναγνωρίστηκε","Γράφε ημέρα/μήνας/έτος με κάθετο: 2/10/2026."],
+  [/10%/,"pct","Λάθος υπολογισμός ποσοστού","Το 10% του D2 είναι D2*10%."],
+  [/λάθος γραμμή|λάθος στήλη|ψάξε τη στήλη/i,"cell","Μπέρδεμα στήλης και γραμμής","Στήλη = το γράμμα πάνω, γραμμή = ο αριθμός αριστερά."],
+  [/πολλαπλασίασες|πρόσθεσες/i,"op","Λάθος πράξη","Ξαναδιάβασε τι ζητά η αποστολή: πρόσθεση ή πολλαπλασιασμός;"],
+  [/με τόνο/i,"accent","Λέξη χωρίς τόνο (π.χ. μήνας)","Το Excel αναγνωρίζει μήνες και ημέρες μόνο γραμμένους σωστά, με τόνο."],
+  [/έναν μόνο αριθμό|δεύτερο αριθμό|βγήκε βήμα \+1/i,"step","Σειρά με έναν αριθμό αντί για δύο","Για σειρά με βήμα γράψε δύο αριθμούς (π.χ. 5 και 10), επίλεξέ τους και μετά σύρε."],
+  [/μόνο<\/b> το επώνυμο|δεν βρήκε το μοτίβο|δεν βρήκε μοτίβο/i,"flash","Λάθος παράδειγμα στη Γρήγορη συμπλήρωση","Γράψε ακριβώς αυτό που θέλεις να βγει για την πρώτη γραμμή και μετά Ctrl+E."]
+];
+function addMist(k,label,tip){ (MIST[k]=MIST[k]||{n:0,label,tip}).n++; }
+function logMistake(html){ const t=String(html);
+  for(const [re,k,label,tip] of MCAT) if(re.test(t)){ addMist(k,label,tip); return; }
+  addMist("other","Άλλα λάθη στις αποστολές","Ξαναδιάβασε προσεκτικά τι ζητά κάθε αποστολή.");
+}
+const _strayNote = strayNote;
+strayNote = function(a){ _strayNote(a); addMist("stray","Γράψιμο σε κελί εκτός αποστολής","Πριν γράψεις, κοίτα το Πλαίσιο ονόματος: είσαι στο σωστό κελί;"); };
+const _showErr = showErr;
+showErr = function(kind){ _showErr(kind);
+  const m={dot:["dot","Τελεία αντί για κόμμα στα δεκαδικά","Στο ελληνικό Excel γράφεις 3,50 και όχι 3.50."],
+    comma:["comma","Κόμμα αντί για ; στις συναρτήσεις","Στο ελληνικό Excel τα ορίσματα χωρίζονται με ;"],
+    greek:["greek","Ελληνικά γράμματα σε διεύθυνση ή συνάρτηση","Πριν γράψεις τύπο, άλλαξε σε EN (Alt+Shift)."],
+    guillemets:["quote","Λάθος εισαγωγικά","Στους τύπους βάζεις \" και όχι « »."],quote:["quote","Λάθος εισαγωγικά","Στους τύπους βάζεις \" και όχι « »."],critop:["critop","Τελεστής κριτηρίου έξω από τα εισαγωγικά","Στις COUNTIF/SUMIF το κριτήριο με τελεστή μπαίνει ολόκληρο σε εισαγωγικά: \">100\"."],noquote:["quote","Κείμενο χωρίς εισαγωγικά σε τύπο","Το κείμενο σε τύπο μπαίνει σε \"…\" (Shift + το πλήκτρο αριστερά από το Enter)."]}[kind];
+  if(m) addMist(...m);
+};
+const _finish = finish;
+finish = function(){
+  _finish();
+  const items=Object.values(MIST).sort((a,b)=>b.n-a.n);
+  const box=document.createElement("div"); box.style.cssText="text-align:left;margin-top:8px;border-top:1px solid #eee;padding-top:8px";
+  box.innerHTML = items.length
+    ? `<b>Τα λάθη σου, για να τα προσέξεις στην εξέταση:</b><ul style="margin:6px 0 0 18px;padding:0">`+items.map(x=>`<li style="margin:3px 0">${x.label}${x.n>1?` (${x.n} φορές)`:""}${/[.;;!?]$/.test(x.label)?"":"."} <span style="color:#555">${x.tip}</span></li>`).join("")+"</ul>"
+    : `<b>Δεν έκανες κανένα από τα συνηθισμένα λάθη. Μπράβο!</b>`;
+  document.getElementById("doneBody").appendChild(box);
+  try{ window.parent.postMessage({type:"asep-sim-mistakes",lesson:LESSON,mistakes:MIST},"*"); }catch(_){}
+  LS.del("asepSim:"+LESSON);
+};
+
+/* ---------- «Πάμε από εκεί που έμεινα» ---------- */
+function saveProgress(){
+  if(cur<=0||cur>=TASKS.length) return;
+  LS.set("asepSim:"+LESSON,{cur,results,cells,mist:MIST,extra:(typeof saveExtra==="function"?saveExtra():null),t:Date.now()});
+}
+document.getElementById("nextBtn").addEventListener("click",()=>saveProgress());
+function clearProgress(){ LS.del("asepSim:"+LESSON); MIST={}; }
+document.getElementById("resetBtn").addEventListener("click",clearProgress);
+document.getElementById("doneAgain").addEventListener("click",clearProgress);
+function restoreProgress(){
+  const s=LS.get("asepSim:"+LESSON); if(!s||!s.cur||s.cur>=TASKS.length) return;
+  if(Date.now()-(s.t||0) > 1000*60*60*24*60) { LS.del("asepSim:"+LESSON); return; }
+  cells=s.cells; results=s.results||[]; cur=s.cur; MIST=s.mist||{}; undoStack=[];
+  if(s.extra && typeof loadExtra==="function") loadExtra(s.extra);
+  attempts=0; hintLevel=0; waitingNext=false;
+  renderAll(); renderTask();
+  note("info",`Συνεχίζεις από εκεί που έμεινες: <b>αποστολή ${cur+1}</b>. <button type="button" id="restartBtn" style="margin-left:6px">Ξεκίνα από την αρχή</button>`);
+  const rb=document.getElementById("restartBtn"); if(rb) rb.addEventListener("click",()=>{ clearProgress(); resetAll(); });
+}
+
+/* ---------- Ήπια βοήθεια μετά από αδράνεια ---------- */
+let lastAct=Date.now(); const nudged={};
+["keydown","pointerdown"].forEach(ev=>document.addEventListener(ev,()=>{ lastAct=Date.now(); unNudge(); },true));
+function unNudge(){ const h=document.getElementById("hintBtn"); if(h.classList.contains("nudge")){ h.classList.remove("nudge"); h.textContent="💡 Υπόδειξη"; } }
+setInterval(()=>{ if(waitingNext||nudged[cur]) return; if(Date.now()-lastAct>90000){ nudged[cur]=true; const h=document.getElementById("hintBtn"); h.classList.add("nudge"); h.textContent="💡 Χρειάζεσαι βοήθεια;"; } },5000);
+
+/* ---------- Λεξιλόγιο ---------- */
+const GLOSS=[
+  ["λαβή συμπλήρωσης","Το μικρό πράσινο τετράγωνο κάτω δεξιά στο επιλεγμένο κελί. Το σέρνεις για να αντιγράψεις τον τύπο (ή πατάς Ctrl+D)."],
+  ["απόλυτη αναφορά","Αναφορά με $ (π.χ. $B$1). Μένει ίδια όπου κι αν αντιγράψεις τον τύπο."],
+  ["σχετική αναφορά","Αναφορά χωρίς $ (π.χ. B4). Αλλάζει μαζί με τη γραμμή ή τη στήλη όταν αντιγράφεις τον τύπο."],
+  ["Πλαίσιο ονόματος","Το κουτί πάνω αριστερά που γράφει τη διεύθυνση του ενεργού κελιού. Γράφεις μέσα του μια διεύθυνση για να πας εκεί."],
+  ["Γραμμή τύπων","Η γραμμή δίπλα στο fx. Δείχνει τι έχει πραγματικά το κελί: τον τύπο και όχι μόνο το αποτέλεσμα."],
+  ["Γραμμή κατάστασης","Η γκρι γραμμή στο κάτω μέρος του Excel. Δείχνει κατάσταση, πλήθος κελιών και ζουμ."],
+  ["ενεργό κελί","Το κελί με το πράσινο περίγραμμα. Εκεί πηγαίνει ό,τι πληκτρολογήσεις."],
+  ["περιοχή","Ομάδα συνεχόμενων κελιών, π.χ. A1:C4 (από το A1 έως το C4)."],
+  ["Αξιολόγηση τύπου","Εργαλείο στην καρτέλα «Τύποι». Υπολογίζει τον τύπο βήμα-βήμα για να δεις τη σειρά των πράξεων."],
+  ["σειρά των πράξεων","Πρώτα οι παρενθέσεις, μετά πολλαπλασιασμός/διαίρεση, μετά πρόσθεση/αφαίρεση."],
+  ["κορδέλα","Η ζώνη στο πάνω μέρος με τις καρτέλες (Κεντρική, Τύποι…) και τα κουμπιά."]
+];
+function glossify(root){
+  if(!root) return; const used=new Set();
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("code,.term,button,.mt")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(const n of nodes){
+    for(const [term,def] of GLOSS){
+      if(used.has(term)) continue;
+      const re=new RegExp("(^|[^Α-Ωα-ωάέήίόύώϊϋΐΰA-Za-z])("+term.replace(/ /g,"\\s+")+")(?![Α-Ωα-ωάέήίόύώϊϋΐΰA-Za-z])","i");
+      const m=re.exec(n.nodeValue); if(!m) continue;
+      const start=m.index+m[1].length, end=start+m[2].length;
+      const after=n.splitText(start); after.splitText(end-start);
+      const sp=document.createElement("span"); sp.className="term"; sp.tabIndex=0; sp.setAttribute("role","button"); sp.dataset.def=def; sp.textContent=after.nodeValue;
+      sp.setAttribute("aria-label",after.nodeValue+": "+def);
+      after.parentNode.replaceChild(sp,after); used.add(term); break;
+    }
+  }
+}
+let popEl=null;
+function hidePop(){ if(popEl){ popEl.remove(); popEl=null; } }
+function showPop(t){ hidePop(); popEl=document.createElement("div"); popEl.className="pop"; popEl.setAttribute("role","tooltip"); popEl.textContent=t.dataset.def; document.body.appendChild(popEl);
+  const r=t.getBoundingClientRect(); const w=popEl.offsetWidth; popEl.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left))+"px"; popEl.style.top=(r.bottom+6)+"px"; }
+document.addEventListener("click",e=>{ const t=e.target.closest(".term"); if(t){ e.preventDefault(); popEl&&popEl._t===t?hidePop():(showPop(t),popEl._t=t); } else hidePop(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") hidePop(); const t=e.target.closest&&e.target.closest(".term"); if(t&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); showPop(t); } });
+document.addEventListener("focusin",e=>{ if(e.target.classList&&e.target.classList.contains("term")) showPop(e.target); });
+
+/* ---------- Εικονίδια ενεργειών στο κείμενο της αποστολής ---------- */
+const ICONS=[[/(Κάνε κλικ|κάνε κλικ)/,"🖱️"],[/(Γράψε|γράψε)/,"⌨️"],[/(Σύρε|σύρε)/,"✋"],[/(Πάτα|πάτα)/,"⌨️"]];
+function iconify(root){
+  const done=new Set();
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("code")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(const n of nodes) for(const [re,ic] of ICONS){ if(done.has(ic)) continue; const m=re.exec(n.nodeValue); if(!m) continue;
+    const before=n.splitText(m.index); const s=document.createElement("span"); s.setAttribute("aria-hidden","true"); s.textContent=ic+" ";
+    before.parentNode.insertBefore(s,before); done.add(ic); break; }
+}
+
+/* ---------- renderTask / note / showHint: λεξιλόγιο, εικονίδια, Δείξε μου ---------- */
+const _renderTask = renderTask;
+renderTask = function(){ _renderTask(); const tt=document.getElementById("taskText"); iconify(tt); glossify(tt);
+  const db=document.getElementById("demoBtn"); if(db) db.classList.toggle("hidden", waitingNext || !(TASKS[cur].demo && hintLevel>=TASKS[cur].hints.length));
+  const h=document.getElementById("hintBtn"); if(!h.classList.contains("nudge")) h.textContent="💡 Υπόδειξη";
+  document.getElementById("feedback").classList.remove("tall"); };
+const _note = note;
+note = function(kind,html,title){ _note(kind,html,title); const fb=document.getElementById("feedback"); if(kind==="hint"||kind==="warn") glossify(fb); };
+const _showHint = showHint;
+showHint = function(auto){ _showHint(auto); const T=TASKS[cur]; const db=document.getElementById("demoBtn");
+  if(db && T.demo && hintLevel>=T.hints.length) db.classList.remove("hidden"); };
+
+/* ---------- «Γιατί;» μετά από επιλεγμένη αποστολή ---------- */
+const _completeTask = completeTask;
+completeTask = function(){
+  const T=TASKS[cur]; _completeTask();
+  if(!T.why) return;
+  const fb=document.getElementById("feedback"); fb.classList.add("tall");
+  const order=T.why.opts.map((o,i)=>i).sort(()=>Math.random()-.5);
+  const d=document.createElement("div"); d.className="why";
+  d.innerHTML=`<div class="q">🤔 Γιατί; ${T.why.q}</div>`+order.map(i=>`<button type="button" data-i="${i}">${T.why.opts[i]}</button>`).join("")+`<div class="wa" aria-live="polite"></div>`;
+  fb.querySelector(".msg").appendChild(d);
+  d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const ok=+b.dataset.i===T.why.ok; d.querySelectorAll("button").forEach(x=>{ x.disabled=true; if(+x.dataset.i===T.why.ok) x.classList.add("right"); });
+    if(!ok){ b.classList.add("wrong"); addMist("why-"+cur,"Η ερώτηση «Γιατί;»: "+T.why.q,T.why.exp); }
+    d.querySelector(".wa").innerHTML=(ok?"✓ <b>Σωστά.</b> ":"✗ <b>Όχι ακριβώς.</b> ")+T.why.exp;
+  }));
+};
+
+/* ---------- «Δείξε μου» ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let demoRunning=false;
+function cellRect(a){ const td=tdMap[a]; if(!td) return null; try{ td.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(_){} return td.getBoundingClientRect(); }
+function sayBox(text){ let s=document.querySelector(".say"); if(!text){ if(s) s.remove(); return; } if(!s){ s=document.createElement("div"); s.className="say"; document.body.appendChild(s); }
+  const ex=document.getElementById("excel").getBoundingClientRect(); s.style.top=Math.max(6,ex.top-34)+"px"; s.textContent=text; }
+async function runDemo(steps){
+  if(demoRunning) return; demoRunning=true; const db=document.getElementById("demoBtn"); db.disabled=true;
+  const clean=()=>{ document.querySelectorAll(".demo-hl").forEach(x=>x.classList.remove("demo-hl")); document.querySelectorAll(".demo-el").forEach(x=>x.classList.remove("demo-el")); document.querySelectorAll(".ghost,.keycap").forEach(x=>x.remove()); };
+  try{
+    for(const st of steps){
+      clean(); sayBox(st.say||"");
+      if(st.cell){ const td=tdMap[st.cell]; cellRect(st.cell); if(td) td.classList.add("demo-hl"); await sleep(900); }
+      if(st.type){ const r=cellRect(st.at||st.cell||addrOf(sel.c,sel.r)); const g=document.createElement("div"); g.className="ghost"; document.body.appendChild(g);
+        if(r){ g.style.left=r.left+"px"; g.style.top=(r.top-2)+"px"; }
+        if(RM){ g.textContent=st.type; await sleep(1200); } else { const base=st.from||""; for(let i=base.length;i<=st.type.length;i++){ g.textContent=st.type.slice(0,i)||" "; await sleep(85); } await sleep(500); } }
+      if(st.box){ const el=document.querySelector(st.box); const r=el.getBoundingClientRect(); const g=document.createElement("div"); g.className="ghost"; document.body.appendChild(g); g.style.left=r.left+"px"; g.style.top=r.top+"px";
+        for(let i=0;i<=st.text.length;i++){ g.textContent=st.text.slice(0,i)||" "; await sleep(RM?0:110); } await sleep(700); }
+      if(st.key){ const k=document.createElement("div"); k.className="keycap"; k.textContent=st.key; document.body.appendChild(k);
+        const ex=document.getElementById("excel").getBoundingClientRect(); k.style.top=(ex.top+ex.height/2-20)+"px"; await sleep(1000); }
+      if(st.sweep){ const a=parseAddr(st.sweep[0]), b=parseAddr(st.sweep[1]); const dr=Math.sign(b.r-a.r), dc=Math.sign(b.c-a.c); let p={...a};
+        while(true){ const ad=addrOf(p.c,p.r); cellRect(ad); if(tdMap[ad]) tdMap[ad].classList.add("demo-hl"); await sleep(RM?60:200); if(p.r===b.r&&p.c===b.c) break; p.r+=dr; p.c+=dc; } await sleep(600); }
+      if(st.range){ const a=parseAddr(st.range[0]), b=parseAddr(st.range[1]);
+        for(let r=a.r;r<=b.r;r++){ for(let c=a.c;c<=b.c;c++){ const t=tdMap[addrOf(c,r)]; if(t) t.classList.add("demo-hl"); } await sleep(RM?50:220); } await sleep(700); }
+      if(st.el){ const el=document.querySelector(st.el); if(el){ el.classList.add("demo-el"); try{ el.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(_){} } await sleep(1300); }
+      if(!st.cell&&!st.type&&!st.box&&!st.key&&!st.sweep&&!st.range&&!st.el) await sleep(1400);
+    }
+  } finally { clean(); sayBox(""); demoRunning=false; db.disabled=false;
+    note("hint","Τώρα κάνε το εσύ, όπως το είδες. Μπορείς να ξαναπατήσεις «▶ Δείξε μου» όσες φορές θέλεις.","Η σειρά σου"); focusGrid(); }
+}
+document.getElementById("demoBtn").addEventListener("click",()=>{ const T=TASKS[cur]; if(T.demo) runDemo(T.demo); });
+
+/* ---------- Μενού «Αα» ---------- */
+const A11Y_KEYS=["big","hc","dys","line"];
+function applyA11y(o){ A11Y_KEYS.forEach(k=>document.documentElement.classList.toggle("a11y-"+k,!!o[k])); markSelection(); }
+let a11y = LS.get("asepA11y") || { hc: matchMedia("(prefers-contrast: more)").matches };
+applyA11y(a11y);
+A11Y_KEYS.forEach(k=>{ const cb=document.getElementById("a11y-"+k); cb.checked=!!a11y[k]; cb.addEventListener("change",()=>{ a11y[k]=cb.checked; LS.set("asepA11y",a11y); applyA11y(a11y); }); });
+const a11yBtn=document.getElementById("a11yBtn"), a11yPanel=document.getElementById("a11yPanel");
+function a11yToggle(open){ a11yPanel.classList.toggle("hidden",!open); a11yBtn.setAttribute("aria-expanded",open?"true":"false"); if(open) a11yPanel.querySelector("input").focus(); }
+a11yBtn.addEventListener("click",()=>a11yToggle(a11yPanel.classList.contains("hidden")));
+a11yPanel.querySelector(".x").addEventListener("click",()=>{ a11yToggle(false); a11yBtn.focus(); });
+a11yPanel.addEventListener("keydown",e=>{ if(e.key==="Escape"){ a11yToggle(false); a11yBtn.focus(); } });
+
+/* ---------- Ξενάγηση πρώτης φοράς ---------- */
+function runTour(){
+  if(LS.get("asepTour") || QS.has("notour")) return;
+  const steps=[[".task","Εδώ είναι η <b>αποστολή</b>: τι πρέπει να κάνεις. Οι τελείες δείχνουν πόσες αποστολές έχεις."],
+    ["#excel","Εδώ δουλεύεις, όπως στο <b>Excel</b>. Κλικ σε κελί και γράψε."],
+    ["#hintBtn","Αν κολλήσεις, πάτα <b>💡 Υπόδειξη</b>. Με το <b>Αα</b> μεγαλώνεις τα γράμματα ή αλλάζεις χρώματα."]];
+  let i=0; const box=document.createElement("div"); box.className="tour"; box.setAttribute("role","dialog"); box.setAttribute("aria-label","Ξενάγηση"); document.body.appendChild(box);
+  const end=()=>{ document.querySelectorAll(".tour-hl").forEach(x=>x.classList.remove("tour-hl")); box.remove(); LS.set("asepTour",1); focusGrid(); };
+  const show=()=>{ document.querySelectorAll(".tour-hl").forEach(x=>x.classList.remove("tour-hl"));
+    const [sel_,txt]=steps[i]; const el=document.querySelector(sel_); el.classList.add("tour-hl"); const r=el.getBoundingClientRect();
+    box.innerHTML=`<div>${txt}</div><div class="tb"><button type="button" class="sk">Παράλειψη</button><button type="button" class="primary nx">${i<steps.length-1?"Επόμενο ➜":"Ξεκινάμε!"}</button></div>`;
+    const top = sel_==="#excel" ? Math.min(r.top+40, innerHeight-140) : Math.min(r.bottom+8, innerHeight-140);
+    box.style.top=Math.max(6,top)+"px"; box.style.left=Math.max(6,Math.min(innerWidth-310,r.left+10))+"px";
+    box.querySelector(".sk").onclick=end; box.querySelector(".nx").onclick=()=>{ i++; i<steps.length?show():end(); }; box.querySelector(".nx").focus(); };
+  show();
+}
+setTimeout(()=>{ restoreProgress(); runTour(); },0);
+
+/* ===================== 4.9: Αυτόματη άθροιση (Σ) — Κεντρική → Επεξεργασία και Τύποι ===================== */
+let usedAutoSum=false, asEl=null;
+const AS_FN=[["SUM","Άθροισμα"],["AVERAGE","Μέσος όρος"],["COUNT","Καταμέτρηση αριθμών"],["MAX","Μέγ."],["MIN","Ελάχ."]];
+function asHide(){ if(asEl){ asEl.remove(); asEl=null; } }
+function guessRange(){ const c=sel.c, r=sel.r; const isNum=(cc,rr)=>typeof cellValue(addrOf(cc,rr))==="number";
+  let k=r-1; while(k>=1 && isNum(c,k)) k--; if(k<r-1) return addrOf(c,k+1)+":"+addrOf(c,r-1);
+  k=c-1; while(k>=1 && isNum(k,r)) k--; if(k<c-1) return addrOf(k+1,r)+":"+addrOf(c-1,r);
+  return ""; }
+function autoSum(fn){ asHide(); if(editing) commitEdit(0,0); if(rangeEnd){ rangeEnd=null; markSelection(); }
+  usedAutoSum=true; startEdit("="+(fn||"SUM")+"("+guessRange()+")");
+  const inp=tdMap[addrOf(sel.c,sel.r)].querySelector("input"); if(inp){ const t=inp.value; const s=t.indexOf("(")+1, e=t.length-1; try{ inp.setSelectionRange(s,e); }catch(_){} } }
+function asMenu(anchor){ asHide(); asEl=document.createElement("div"); asEl.className="xm"; asEl.setAttribute("role","menu"); asEl.setAttribute("aria-label","Αυτόματη άθροιση");
+  AS_FN.forEach(([fn,l])=>{ const b=document.createElement("button"); b.type="button"; b.setAttribute("role","menuitem"); b.innerHTML=`<span>${l}</span>`; b.addEventListener("click",ev=>{ ev.stopPropagation(); autoSum(fn); }); asEl.appendChild(b); });
+  asEl.appendChild(document.createElement("hr"));
+  const m=document.createElement("button"); m.type="button"; m.setAttribute("role","menuitem"); m.innerHTML="<span>Άλλες συναρτήσεις...</span>"; m.addEventListener("click",ev=>{ ev.stopPropagation(); asHide(); openInsFn(); }); asEl.appendChild(m);
+  document.body.appendChild(asEl); const r=anchor.getBoundingClientRect(), w=asEl.offsetWidth, h=asEl.offsetHeight;
+  asEl.style.left=Math.max(4,Math.min(innerWidth-w-4,r.left))+"px"; asEl.style.top=Math.max(4,Math.min(innerHeight-h-4,r.bottom+2))+"px";
+  const f=asEl.querySelector("button:not(:disabled)"); if(f) f.focus();
+  asEl.addEventListener("keydown",e=>{ const bs=[...asEl.querySelectorAll("button:not(:disabled)")], i=bs.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"){ e.preventDefault(); bs[(i+1)%bs.length].focus(); } else if(e.key==="ArrowUp"){ e.preventDefault(); bs[(i-1+bs.length)%bs.length].focus(); }
+    else if(e.key==="Escape"||e.key==="Tab"){ e.preventDefault(); asHide(); anchor.focus(); } }); }
+document.addEventListener("mousedown",e=>{ if(asEl && !asEl.contains(e.target)) asHide(); },true);
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-as]"); if(!b) return; e.stopPropagation(); if(b.dataset.as==="go") autoSum("SUM"); else asMenu(b); });
+// Alt+= (όπως στο Excel)
+gridwrap.addEventListener("keydown",e=>{ if(editing) return; if(e.altKey && !e.ctrlKey && (e.code==="Equal"||e.key==="=")){ e.preventDefault(); e.stopImmediatePropagation(); autoSum("SUM"); } },true);
+// Αυτόματη κύλιση όταν σέρνεις τη λαβή κοντά στην άκρη
+document.addEventListener("pointermove",e=>{ if(!fill) return; const gw=document.getElementById("gridwrap"), r=gw.getBoundingClientRect();
+  if(e.clientY>r.bottom-24) gw.scrollTop+=14; else if(e.clientY<r.top+28) gw.scrollTop-=14; },true);
+
+/* Εισαγωγή συνάρτησης (Άλλες συναρτήσεις... · κουμπί fx) */
+const FNLIST=[["SUM","SUM(αριθμός1;αριθμός2;...)","Προσθέτει όλους τους αριθμούς σε μια περιοχή κελιών."],["AVERAGE","AVERAGE(αριθμός1;αριθμός2;...)","Επιστρέφει τον μέσο όρο των ορισμάτων. Τα κενά κελιά δεν μετρούν."],
+ ["IF","IF(λογικός_έλεγχος;τιμή_αν_true;τιμή_αν_false)","Ελέγχει αν ισχύει μια συνθήκη και επιστρέφει μία τιμή αν ισχύει και άλλη αν δεν ισχύει."],["HYPERLINK","HYPERLINK(θέση_σύνδεσης;φιλικό_όνομα)","Δημιουργεί συντόμευση που ανοίγει ένα έγγραφο ή μια ιστοσελίδα."],
+ ["COUNT","COUNT(τιμή1;τιμή2;...)","Μετρά πόσα κελιά μιας περιοχής περιέχουν αριθμούς."],["MAX","MAX(αριθμός1;αριθμός2;...)","Επιστρέφει τη μεγαλύτερη τιμή ενός συνόλου τιμών."],["SIN","SIN(αριθμός)","Επιστρέφει το ημίτονο μιας γωνίας."]];
+function openInsFn(){ if(editing) commitEdit(0,0); if(document.querySelector(".ifn-back")) return;
+  const back=document.createElement("div"); back.className="ifn-back"; back.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:95;display:flex;align-items:center;justify-content:center";
+  back.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="ifnT" style="background:#fff;border:1px solid #9aa3ad;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);width:min(440px,96vw);font-size:13px;color:#222">
+   <h2 style="font-size:14px;font-weight:600;margin:0;padding:8px 12px;border-bottom:1px solid #e3e3e3;display:flex;justify-content:space-between"><span id="ifnT">Εισαγωγή συνάρτησης</span><button type="button" class="ix" aria-label="Κλείσιμο" style="border:none;background:none;font-size:16px;cursor:pointer">✕</button></h2>
+   <div style="padding:10px 12px"><label style="display:block;margin-bottom:6px">Αναζήτηση συνάρτησης:<br><input class="iq" style="width:100%;font:inherit;padding:3px 5px" placeholder="Πληκτρολογήστε μια σύντομη περιγραφή"></label>
+   <label style="display:block;margin-bottom:6px">Ή επιλογή κατηγορίας: <select disabled title="Δεν χρειάζεται σε αυτή την άσκηση"><option>Πιο πρόσφατη χρήση</option></select></label>
+   <div>Επιλογή συνάρτησης:</div><select class="il" size="6" style="width:100%;font:inherit">${FNLIST.map((x,i)=>`<option value="${i}" ${i?"":"selected"}>${x[0]}</option>`).join("")}</select>
+   <div class="id" style="margin-top:6px;min-height:36px"></div></div>
+   <div style="display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid #e3e3e3"><button type="button" class="io" style="min-width:80px;padding:5px 10px;font:inherit;border:1px solid #1a5fb4;border-radius:4px;background:#f3f3f3;cursor:pointer">OK</button><button type="button" class="ic" style="min-width:80px;padding:5px 10px;font:inherit;border:1px solid #9aa3ad;border-radius:4px;background:#f3f3f3;cursor:pointer">Άκυρο</button></div></div>`;
+  document.body.appendChild(back); const L=back.querySelector(".il"), D=back.querySelector(".id");
+  const show=()=>{ const x=FNLIST[+L.value]||FNLIST[0]; D.innerHTML=`<b>${x[1]}</b><br>${x[2]}`; }; L.addEventListener("change",show); show();
+  back.querySelector(".iq").addEventListener("input",e=>{ const q=e.target.value.trim().toLowerCase(); const i=FNLIST.findIndex(x=>x[0].toLowerCase().startsWith(q)||x[2].toLowerCase().includes(q)); if(q&&i>=0){ L.value=String(i); show(); } });
+  const close=()=>{ back.remove(); window.removeEventListener("keydown",onKey,true); };
+  const ok=()=>{ const fn=FNLIST[+L.value][0]; close(); startEdit("="+fn+"("); note("info",`Γράψε τώρα την περιοχή (π.χ. <code>B2:D2</code>), κλείσε την παρένθεση και πάτα Enter.`); };
+  const onKey=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); focusGrid(); } else if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){ e.preventDefault(); e.stopImmediatePropagation(); ok(); } else if(!back.contains(e.target)) e.stopImmediatePropagation(); };
+  window.addEventListener("keydown",onKey,true);
+  back.querySelector(".ix").onclick=()=>{ close(); focusGrid(); }; back.querySelector(".ic").onclick=()=>{ close(); focusGrid(); }; back.querySelector(".io").onclick=ok; L.addEventListener("dblclick",ok);
+  L.focus(); }
+
+document.getElementById("fxIns").addEventListener("click",()=>openInsFn());
+document.getElementById("fxIns").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openInsFn(); } });
+// Αποστολές που ολοκληρώνονται με απλή επιλογή κελιού
+const _ms48=markSelection; markSelection=function(){ _ms48(); try{ if(!editing && !waitingNext && TASKS[cur] && TASKS[cur].selTask) onChange([],"sel"); }catch(_){} };
+
+/* ===================== Πλήκτρα αφής (μόνο κινητό/tablet) ===================== */
+document.querySelectorAll("#touchkeys button").forEach(b=>{
+  b.addEventListener("pointerdown",e=>e.preventDefault());   // να μη χαθεί η εστίαση/ο κέρσορας
+  b.addEventListener("click",e=>{ e.preventDefault();
+    if(b.dataset.k==="ShiftLatch"){ setShiftLatch(!shiftLatch); return; }
+    const key=b.dataset.k, ctrl=!!b.dataset.ctrl;
+    let target;
+    if(editing){ const inp=tdMap[editing.addr]&&tdMap[editing.addr].querySelector("input"); target=(editing.origin==="bar"?fx:(inp||fx)); }
+    else target=document.getElementById("gridwrap");
+    target.dispatchEvent(new KeyboardEvent("keydown",{key,ctrlKey:ctrl,bubbles:true,cancelable:true}));
+  });
+});
+/* σε οθόνη αφής: πάτημα στο ήδη επιλεγμένο κελί = αρχίζεις να γράφεις (ανοίγει το πληκτρολόγιο) */
+grid.addEventListener("pointerdown",e=>{ if(e.pointerType!=="touch"||editing) return; const td=e.target.closest("td"); if(!td||e.target.classList.contains("handle")) return;
+  if(+td.dataset.c===sel.c && +td.dataset.r===sel.r){ e.preventDefault(); setTimeout(()=>{ if(!editing) startEdit(); },0); } });
+buildGrid(); resetAll();
+// έκθεση για αυτόματο έλεγχο
+window.__sim={get cells(){return cells;},cellValue,parseFormula,adjustFormula,TASKS,get cur(){return cur;},toStr,findNext,reduceAt};
+/* ===================== Δεξί κλικ σε κελί: το μενού του Excel ===================== */
+(function(){
+  let el=null; const hide=()=>{ if(el){ el.remove(); el=null; } };
+  const NA="Δεν χρειάζεται σε αυτή την άσκηση";
+  const H=(typeof CELL_MENU==="object"&&CELL_MENU)||{};
+  function clearContents(){ const {c1,c2,r1,r2}=rangeBounds(); const L=[]; for(let r=r1;r<=r2;r++) for(let c=c1;c<=c2;c++){ const a=addrOf(c,r); if(cells[a]!==undefined) L.push(a); }
+    if(!L.length) return; pushUndo(); L.forEach(a=>delete cells[a]); renderAll(); onChange(rangeEnd?["DR"]:[L[0]], rangeEnd?"delrange":undefined); }
+  function items(){ const a=addrOf(sel.c,sel.r);
+    return [
+      {l:"Αποκοπή",k:"Ctrl+X",f:()=>{ clipboard={addr:a,raw:cells[a],cut:true}; note("info","Αποκόπηκε το "+a+". Επίλεξε άλλο κελί και πάτα Ctrl+V."); }},
+      {l:"Αντιγραφή",k:"Ctrl+C",f:()=>{ clipboard={addr:a,raw:cells[a]}; note("info","Αντιγράφηκε το "+a+". Επίλεξε άλλο κελί και πάτα Ctrl+V."); }},
+      {l:"Επικόλληση",k:"Ctrl+V",f:()=>paste(),d:!clipboard},
+      {l:"Ειδική επικόλληση…",d:1},
+      {sep:1},
+      {l:"Εισαγωγή…",f:H.insert,d:!H.insert},
+      {l:"Διαγραφή…",f:H.del,d:!H.del},
+      {l:"Απαλοιφή περιεχομένων",f:clearContents},
+      {sep:1},
+      {l:"Γρήγορη ανάλυση",d:1},{l:"Φίλτρο ▸",d:1},{l:"Ταξινόμηση ▸",d:1},
+      {sep:1},
+      {l:"Εισαγωγή σχολίου",d:1},
+      {l:"Μορφοποίηση κελιών…",k:"Ctrl+1",f:H.format||basicFmt},
+      {l:"Επιλογή από αναπτυσσόμενη λίστα…",d:1},{l:"Ορισμός ονόματος…",d:1},
+      {sep:1},{l:"Σύνδεση",d:1}
+    ]; }
+  function show(x,y){ hide(); if(editing) commitEdit(0,0); el=document.createElement("div"); el.className="xm"; el.setAttribute("role","menu"); el.setAttribute("aria-label","Μενού κελιού");
+    items().forEach(it=>{ if(it.sep){ el.appendChild(document.createElement("hr")); return; }
+      const b=document.createElement("button"); b.type="button"; b.setAttribute("role","menuitem"); b.innerHTML=`<span>${it.l}</span>${it.k?`<span class="k">${it.k}</span>`:""}`;
+      if(it.d){ b.disabled=true; b.title=NA; } else b.addEventListener("click",ev=>{ ev.stopPropagation(); hide(); it.f(); focusGrid(); });
+      el.appendChild(b); });
+    document.body.appendChild(el); const w=el.offsetWidth,h=el.offsetHeight;
+    el.style.left=Math.max(4,Math.min(innerWidth-w-4,x))+"px"; el.style.top=Math.max(4,Math.min(innerHeight-h-4,y))+"px";
+    const f=el.querySelector("button:not(:disabled)"); if(f) f.focus();
+    el.addEventListener("keydown",e=>{ const bs=[...el.querySelectorAll("button:not(:disabled)")], i=bs.indexOf(document.activeElement);
+      if(e.key==="ArrowDown"){ e.preventDefault(); bs[(i+1)%bs.length].focus(); } else if(e.key==="ArrowUp"){ e.preventDefault(); bs[(i-1+bs.length)%bs.length].focus(); }
+      else if(e.key==="Escape"||e.key==="Tab"){ e.preventDefault(); hide(); focusGrid(); } }); }
+  // Δεξί κλικ μέσα στην επιλεγμένη περιοχή: η περιοχή μένει (όπως στο Excel)
+  window.addEventListener("mousedown",e=>{ if(e.button!==2||!grid.contains(e.target)) return; const td=e.target.closest("td"); if(!td) return;
+    const c=+td.dataset.c, r=+td.dataset.r, b=rangeBounds();
+    if(c>=b.c1&&c<=b.c2&&r>=b.r1&&r<=b.r2){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
+  grid.addEventListener("contextmenu",e=>{ const td=e.target.closest("td"); if(!td) return; e.preventDefault(); show(e.clientX,e.clientY); });
+  /* Ctrl+1: «Μορφοποίηση κελιών». Όπου η άσκηση δεν έχει μορφοποίηση, το παράθυρο ανοίγει όπως στο Excel, αλλά μόνο για να το γνωρίσεις. */
+  function basicFmt(){ if(document.querySelector(".bfd-back")) return;
+    const st=document.getElementById("bfdCss"); if(!st){ const c=document.createElement("style"); c.id="bfdCss"; c.textContent=`
+.bfd-back{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:95;display:flex;align-items:center;justify-content:center}
+.bfd{background:#fff;border:1px solid #9aa3ad;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);width:min(520px,96vw);font-size:13px;color:#222}
+.bfd h2{font-size:14px;font-weight:600;margin:0;padding:8px 12px;border-bottom:1px solid #e3e3e3;display:flex;justify-content:space-between}
+.bfd .bt{display:flex;flex-wrap:wrap;gap:2px;padding:8px 10px 0;border-bottom:1px solid #c5ccd6}
+.bfd .bt span{padding:5px 9px;border:1px solid transparent;border-bottom:none;border-radius:4px 4px 0 0;color:#6b7682}
+.bfd .bt span.on{border-color:#c5ccd6;background:#fff;margin-bottom:-1px;font-weight:600;color:#222}
+.bfd .bb{display:flex;gap:12px;padding:10px 12px}
+.bfd ul{list-style:none;margin:0;padding:0;width:140px;height:170px;overflow:auto;border:1px solid #9aa3ad}
+.bfd li{padding:2px 6px;color:#6b7682}.bfd li.on{background:#1a5fb4;color:#fff}
+.bfd .bf{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid #e3e3e3}
+.bfd .bf button{min-width:80px;padding:5px 10px;font:inherit;border:1px solid #9aa3ad;border-radius:4px;background:#f3f3f3;cursor:pointer}`; document.head.appendChild(c); }
+    const v=cellValue(addrOf(sel.c,sel.r));
+    const back=document.createElement("div"); back.className="bfd-back";
+    back.innerHTML=`<div class="bfd" role="dialog" aria-modal="true" aria-labelledby="bfdT"><h2><span id="bfdT">Μορφοποίηση κελιών</span><button type="button" class="bx" aria-label="Κλείσιμο" style="border:none;background:none;font-size:16px;cursor:pointer">✕</button></h2>
+      <div class="bt"><span class="on">Αριθμός</span><span>Στοίχιση</span><span>Γραμματοσειρά</span><span>Περίγραμμα</span><span>Γέμισμα</span><span>Προστασία</span></div>
+      <div class="bb"><div><div style="margin-bottom:3px">Κατηγορία:</div><ul>${["Γενική","Αριθμός","Νομισματική","Λογιστική","Ημερομηνία","Ώρα","Ποσοστό","Κλάσμα","Επιστημονική","Κείμενο","Ειδική","Προσαρμογή"].map((x,i)=>`<li class="${i?"":"on"}">${x}</li>`).join("")}</ul></div>
+      <div style="flex:1"><div style="border:1px solid #d5dce3;border-radius:4px;padding:4px 8px;margin-bottom:8px"><div style="font-size:12px;color:#555">Δείγμα</div><div>${v===undefined||v===null||v===""?"&nbsp;":esc(typeof v==="number"?fmtNum(v):String(v))}</div></div>
+      <p style="margin:0 0 6px">Από εδώ αλλάζεις πώς <b>φαίνεται</b> ένα κελί (νόμισμα, ποσοστό, ημερομηνία, περιγράμματα, χρώμα).</p>
+      <p style="margin:0;color:#6b7682">Σε αυτή την άσκηση δεν χρειάζεται. Τη μορφοποίηση την εξασκείς στο μάθημα <b>4.6</b>.</p></div></div>
+      <div class="bf"><button type="button" class="bo">OK</button><button type="button" class="bc">Άκυρο</button></div></div>`;
+    document.body.appendChild(back);
+    const close=()=>{ back.remove(); window.removeEventListener("keydown",onKey,true); focusGrid(); };
+    const onKey=e=>{ if(e.key==="Escape"||e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if(!back.contains(e.target)) e.stopImmediatePropagation(); };
+    window.addEventListener("keydown",onKey,true);
+    back.querySelector(".bx").onclick=close; back.querySelector(".bo").onclick=close; back.querySelector(".bc").onclick=close;
+    back.addEventListener("mousedown",e=>{ if(e.target===back) close(); }); back.querySelector(".bo").focus(); }
+  document.getElementById("gridwrap").addEventListener("keydown",e=>{ if(editing) return; if((e.ctrlKey||e.metaKey) && !e.shiftKey && e.code==="Digit1"){ e.preventDefault(); hide(); (H.format||basicFmt)(); } });
+  document.addEventListener("keydown",e=>{ if(editing) return; if((e.key==="F10"&&e.shiftKey)||e.key==="ContextMenu"){ const t=tdMap[addrOf(sel.c,sel.r)]; if(!t||!document.getElementById("gridwrap").contains(document.activeElement)&&document.activeElement!==document.getElementById("gridwrap")) return; e.preventDefault(); const r=t.getBoundingClientRect(); show(r.left+r.width/2,r.bottom); } });
+  document.addEventListener("mousedown",e=>{ if(el&&!e.target.closest(".xm")) hide(); },true);
+  // Ctrl+X και επικόλληση μετά από αποκοπή
+  document.addEventListener("keydown",e=>{ if(e.defaultPrevented||editing||!(e.ctrlKey||e.metaKey)||(e.key||"").toLowerCase()!=="x") return; if(!document.getElementById("gridwrap").contains(document.activeElement)&&document.activeElement!==document.getElementById("gridwrap")) return;
+    e.preventDefault(); const a=addrOf(sel.c,sel.r); clipboard={addr:a,raw:cells[a],cut:true}; note("info","Αποκόπηκε το "+a+". Επίλεξε άλλο κελί και πάτα Ctrl+V."); });
+  const _p=paste; paste=function(){ const cb=clipboard; if(!(cb&&cb.cut)) return _p();
+    const dst=addrOf(sel.c,sel.r); clipboard=null; if(cb.addr===dst) return; pushUndo();   // η αποκοπή μετακινεί τον τύπο όπως είναι (χωρίς αλλαγή αναφορών)
+    if(cb.raw===undefined) delete cells[dst]; else cells[dst]=cb.raw; delete cells[cb.addr]; renderAll(); onChange([dst]); };
+})();
+/* Ctrl+Y: Ακύρωση αναίρεσης σε όλες τις προσομοιώσεις (όσες δεν έχουν δική τους, π.χ. 4.3) */
+if(typeof redo!=="function"){
+  let RS=[], stackRef=undoStack, inRedo=false;
+  const _pu=pushUndo, _un=undo;
+  const fresh=()=>{ if(stackRef!==undoStack){ RS=[]; stackRef=undoStack; } };
+  pushUndo=function(){ fresh(); _pu.apply(this,arguments); if(!inRedo) RS=[]; stackRef=undoStack; };
+  undo=function(){ fresh(); if(!undoStack.length) return; inRedo=true; _pu(); inRedo=false; const cur=undoStack.pop(); _un(); RS.push(cur); stackRef=undoStack; };
+  const genRedo=()=>{ fresh(); if(!RS.length) return; const s=RS.pop(); inRedo=true; _pu(); undoStack.push(s); _un(); inRedo=false; stackRef=undoStack; };
+  document.addEventListener("keydown",e=>{
+    if(e.defaultPrevented||editing||!(e.ctrlKey||e.metaKey)||e.altKey||(e.key||"").toLowerCase()!=="y") return;
+    e.preventDefault(); genRedo(); });
+}
+})();
+</script>
+<script id="asep-mob-js">(function(){
+var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+var coarse=false;try{coarse=matchMedia("(pointer: coarse)").matches}catch(e){}
+function small(){return (coarse&&window.innerWidth<700)||(screen.width||9999)<600}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+var KEY="asepMobStay:"+location.pathname;
+function live(t){var l=document.getElementById("live");if(l)l.textContent=t}
+if(inFrame){
+ if(!small()||ss(KEY)==="1")return;
+ var prev=document.activeElement;
+ var d=document.createElement("div");d.id="asepMob";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","asepMobT");
+ d.innerHTML='<div class="c"><h2 id="asepMobT">Η προσομοίωση θέλει μεγαλύτερη οθόνη</h2><p>Σε κινητό ανοίξτε τη σε όλη την οθόνη και γυρίστε το κινητό οριζόντια. Η πρόοδός σας δεν χάνεται.</p><button type="button" class="go">▶ Άνοιγμα σε όλη την οθόνη</button><button type="button" class="stay">Συνέχεια εδώ</button></div>';
+ document.body.appendChild(d);
+ var go=d.querySelector(".go"),stay=d.querySelector(".stay");
+ function close(){d.remove();ss(KEY,"1");if(prev&&prev.focus)try{prev.focus()}catch(e){}}
+ go.onclick=function(){var u=location.href.split("#")[0];u+=(u.indexOf("?")<0?"?":"&")+"mob=1";var w=null;try{w=window.open(u,"_blank")}catch(e){}
+  if(!w){d.querySelector("p").style.display="block";d.querySelector("p").textContent="Ο browser δεν άνοιξε νέα καρτέλα. Ανοίξτε το μάθημα σε υπολογιστή ή tablet, ή επιτρέψτε τα αναδυόμενα παράθυρα.";}};
+ stay.onclick=close;
+ d.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();close()}
+  if(e.key==="Tab"){var f=[go,stay];var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();stay.focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();go.focus()}}});
+ setTimeout(function(){go.focus()},50);
+ live("Η προσομοίωση θέλει μεγαλύτερη οθόνη. Πατήστε Άνοιγμα σε όλη την οθόνη.");
+}else{
+ if(!(coarse||window.innerWidth<700))return;
+ var fromCourse=/[?&]mob=1/.test(location.search)||!!window.opener;
+ var bar=null;
+ function portrait(){return window.innerHeight>window.innerWidth}
+ function show(){
+  if(bar||!portrait()||ss("asepRotOff")==="1")return;
+  bar=document.createElement("div");bar.id="asepRot";bar.setAttribute("role","status");
+  bar.innerHTML='<span>Γυρίστε το κινητό οριζόντια για να φαίνεται καλύτερα η προσομοίωση.</span>'+(fromCourse?'<button type="button" class="b">← Μάθημα</button>':'')+'<button type="button" aria-label="Κλείσιμο υπόδειξης">✕</button>';
+  document.body.appendChild(bar);
+  var bs=bar.querySelectorAll("button");
+  if(fromCourse)bs[0].onclick=function(){try{window.close()}catch(e){}setTimeout(function(){bar.querySelector("span").textContent="Κλείστε αυτή την καρτέλα για να γυρίσετε στο μάθημα."},300)};
+  bs[bs.length-1].onclick=function(){ss("asepRotOff","1");hide()};
+ }
+ function hide(){if(bar){bar.remove();bar=null}}
+ function upd(){if(portrait())show();else hide()}
+ upd();window.addEventListener("resize",upd);window.addEventListener("orientationchange",function(){setTimeout(upd,200)});
+}
+})();</script><script id="asep-mx-js">(function(){
+var acts=document.querySelector(".task-actions"),gw=document.getElementById("gridwrap");if(!acts||!gw)return;
+var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+var coarse=false;try{coarse=matchMedia("(pointer: coarse)").matches}catch(e){}
+var root=document.documentElement,origMax=null;
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+var can=!!((root.requestFullscreen||root.webkitRequestFullscreen)&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+var standaloneMob=!inFrame&&(coarse||window.innerWidth<700);
+function grow(){if(origMax===null)origMax=gw.style.maxHeight||"";var top=gw.getBoundingClientRect().top;var h=window.innerHeight-top-34;gw.style.maxHeight=Math.max(160,Math.floor(h))+"px"}
+function shrink(){if(origMax!==null)gw.style.maxHeight=origMax}
+function live(t){var l=document.getElementById("live")||document.getElementById("feedback");if(l&&l.id==="live"){l.textContent="";setTimeout(function(){l.textContent=t},30)}}
+var b=null;
+if(can||inFrame){
+ b=document.createElement("button");b.type="button";b.id="mxFs";b.setAttribute("aria-pressed","false");b.title="Πλήρης οθόνη · έξοδος με Esc";b.textContent="⛶ Πλήρης οθόνη";
+ acts.appendChild(b);
+ b.addEventListener("click",function(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  if(can){var r=(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(r&&r.catch)r.catch(openTab)}else openTab();
+ });
+}
+function openTab(){var u=location.href.split("#")[0];u+=(u.indexOf("?")<0?"?":"&")+"mob=1";var w=null;try{w=window.open(u,"_blank")}catch(e){}
+ if(!w){var f=document.getElementById("feedback");if(f)f.textContent="Ο browser δεν επέτρεψε πλήρη οθόνη ή νέα καρτέλα. Πατήστε F11 για πλήρη οθόνη του browser."}}
+function onFs(){var on=!!fsEl();root.classList.toggle("mxfs",on);if(b){b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"✕ Έξοδος":"⛶ Πλήρης οθόνη"}
+ if(on||standaloneMob)setTimeout(grow,60);else shrink()}
+document.addEventListener("fullscreenchange",onFs);document.addEventListener("webkitfullscreenchange",onFs);
+window.addEventListener("resize",function(){if(fsEl()||standaloneMob)grow()});
+if(standaloneMob)setTimeout(grow,200);
+})();</script></body>
+</html>
