@@ -104,6 +104,9 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 12px;text-wrap:b
 .course p{margin:0 0 12px;color:#33434c}
 .course p b{color:var(--ink)}
 .tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0}
+.case-link{margin:18px 0 0 !important;font-weight:700}
+.case-link a{text-decoration:none;color:var(--coral)}
+.case-link a:hover{text-decoration:underline}
 .tools li{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px}
 @media (max-width:860px){.course{grid-template-columns:1fr}.course:nth-child(even) .shot{order:0}}
 
@@ -117,6 +120,36 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 12px;text-wrap:b
 .code-note{background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 20px;font-size:15px;color:#33434c}
 .code-note ol{margin:6px 0 0;padding-left:20px}
 @media (max-width:860px){.duo{grid-template-columns:1fr}}
+
+/* services */
+.services{background:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.svc li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.svc h3{font-size:18px;margin:0 0 6px;color:var(--teal)}
+.svc p{margin:0;font-size:15px;color:#33434c}
+@media (max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* work together */
+.work-together{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.work-together h3{font-size:20px;margin:0 0 14px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{position:relative;padding:0 0 18px 52px;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}
+.flow b{display:block;font-size:17px}
+.flow span{color:#33434c;font-size:15px}
+.side-cards{display:grid;gap:14px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.mini h3{font-size:17px;margin:0 0 8px;color:var(--teal)}
+.mini p{margin:0;font-size:15px;color:#33434c}
+.mini ul{margin:0;padding-left:18px;font-size:15px;color:#33434c}
+@media (max-width:860px){.work-together{grid-template-columns:1fr}}
+/* faq */
+.narrow{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq details p{margin:0 0 14px;color:#33434c}
 
 /* approach */
 .approach{background:var(--teal);color:#e9f5f2}
@@ -151,6 +184,7 @@ footer .intro{color:#c9d6dc}
 .links-row a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #3a4b55;color:#fff;text-decoration:none;font-weight:600}
 .links-row a:hover{border-color:#ffc2ad}
 .links-row a.main{background:var(--coral);border-color:var(--coral)}
+.free{display:inline-block;margin:0 0 18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid #3a4b55;color:#fff;font-weight:600;font-size:15px}
 .fine{margin-top:44px;font-size:14px;color:#8fa2ab;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -163,8 +197,10 @@ footer .intro{color:#c9d6dc}
     <a class="brand" href="#top"><span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span><i>.</i></a>
     <nav class="links" aria-label="Menu">
       <a href="#work"><span lang="el">Δουλειά</span><span lang="en">Work</span></a>
+      <a href="#services"><span lang="el">Υπηρεσίες</span><span lang="en">Services</span></a>
       <a href="#approach"><span lang="el">Πώς δουλεύω</span><span lang="en">Approach</span></a>
       <a href="#about"><span lang="el">Σχετικά</span><span lang="en">About</span></a>
+      <a href="#faq"><span lang="el">FAQ</span><span lang="en">FAQ</span></a>
       <a href="#contact"><span lang="el">Επικοινωνία</span><span lang="en">Contact</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Γλώσσα / Language">
@@ -184,6 +220,7 @@ footer .intro{color:#c9d6dc}
       <div class="cta">
         <a class="btn primary" href="#work"><span lang="el">Δείτε τη δουλειά μου</span><span lang="en">See my work</span></a>
         <a class="btn ghost" href="#contact"><span lang="el">Ας μιλήσουμε</span><span lang="en">Let’s talk</span></a>
+        <a class="btn ghost" lang="el" href="cv/Andreas_Voulgaris_CV_GR.pdf" download>Βιογραφικό (PDF)</a><a class="btn ghost" lang="en" href="cv/Andreas_Voulgaris_CV_EN.pdf" download>CV (PDF)</a>
       </div>
     </div>
     <div class="stack" aria-hidden="true">
@@ -217,6 +254,7 @@ footer .intro{color:#c9d6dc}
           <p><span lang="el"><b>Τι έφτιαξα:</b> ασύγχρονο μάθημα για Word, Excel και Internet-Outlook, με διαδραστικές προσομοιώσεις Excel και τεστ εξάσκησης βασισμένα στην ύλη της ΚΥΑ 33198/Κ6/2023.</span><span lang="en"><b>What I made:</b> a self-paced course on Word, Excel and Internet-Outlook, with interactive Excel simulations and practice tests based on the official Greek syllabus (JMD 33198/K6/2023).</span></p>
           <p><span lang="el"><b>Τι κερδίζει ο εκπαιδευόμενος:</b> δοκιμάζει χωρίς φόβο λάθους, σε μικρές ενότητες που χωράνε στη μέρα του.</span><span lang="en"><b>What the learner gains:</b> they can try things without fear of mistakes, in short units that fit into their day.</span></p>
           <ul class="tools"><li>Mindsmith</li><li>AI</li><li>Instructional design</li></ul>
+          <p class="case-link"><a href="case-basic-skills.html"><span lang="el">Δες πώς το έφτιαξα →</span><span lang="en">See how I made it →</span></a> &nbsp;·&nbsp; <a href="demo/"><span lang="el">Δοκίμασέ το ▶</span><span lang="en">Try it ▶</span></a></p>
         </div>
       </article>
 
@@ -274,6 +312,54 @@ footer .intro{color:#c9d6dc}
   </div>
 </section>
 
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="kicker"><span lang="el">Υπηρεσίες</span><span lang="en">Services</span></p>
+    <h2><span lang="el">Τι μπορώ να αναλάβω</span><span lang="en">What I can take on</span></h2>
+    <p class="intro"><span lang="el">Από ένα έτοιμο PowerPoint μέχρι ένα ολοκληρωμένο μάθημα στο LMS σας.</span><span lang="en">From a ready-made PowerPoint to a complete course in your LMS.</span></p>
+    <ul class="svc">
+      <li><h3><span lang="el">Μετατροπή υλικού σε ψηφιακή μορφή</span><span lang="en">Turning existing material into eLearning</span></h3><p><span lang="el">PowerPoint, PDF και έντυπα σε μαθήματα έτοιμα για LMS (SCORM / xAPI).</span><span lang="en">PowerPoint, PDF and print material into LMS-ready courses (SCORM / xAPI).</span></p></li>
+      <li><h3><span lang="el">Σχεδιασμός & σενάριο</span><span lang="en">Design & scripting</span></h3><p><span lang="el">Storyboard, ροή μαθήματος και κείμενα αφήγησης.</span><span lang="en">Storyboards, course flow and narration scripts.</span></p></li>
+      <li><h3><span lang="el">Ψηφιακά συγγράμματα</span><span lang="en">Digital learning materials</span></h3><p><span lang="el">Συγγραφή υλικού, και για προγράμματα voucher της ΔΥΠΑ σύμφωνα με τις προδιαγραφές.</span><span lang="en">Writing course materials, including for ΔΥΠΑ voucher training programmes, to their specifications.</span></p></li>
+      <li><h3><span lang="el">Ήχος & βίντεο</span><span lang="en">Audio & video</span></h3><p><span lang="el">Αφήγηση συγχρονισμένη με τις διαφάνειες, επεξεργασία ήχου, εκπαιδευτικά βίντεο, φωνή με AI.</span><span lang="en">Narration synced to slides, audio editing, training videos, AI voice.</span></p></li>
+      <li><h3><span lang="el">Προσβασιμότητα</span><span lang="en">Accessibility</span></h3><p><span lang="el">Εναλλακτικό κείμενο, υπότιτλοι, πλοήγηση με πληκτρολόγιο, έλεγχος με αναγνώστη οθόνης (WCAG).</span><span lang="en">Alt text, captions, keyboard navigation, screen-reader checks (WCAG).</span></p></li>
+      <li><h3><span lang="el">Αξιολόγηση</span><span lang="en">Assessment</span></h3><p><span lang="el">Κουίζ, τεστ και τράπεζες ερωτήσεων.</span><span lang="en">Quizzes, tests and question banks.</span></p></li>
+      <li><h3><span lang="el">Microlearning & gamification</span><span lang="en">Microlearning & gamification</span></h3><p><span lang="el">Σύντομες ενότητες, προσομοιώσεις και badges.</span><span lang="en">Short units, simulations and badges.</span></p></li>
+      <li><h3><span lang="el">Μετάφραση & τοπικοποίηση</span><span lang="en">Translation & localisation</span></h3><p><span lang="el">Μετάφραση, υπότιτλοι και προσαρμογή στο κοινό.</span><span lang="en">Translation, subtitles and adapting content to the audience.</span></p></li>
+      <li><h3><span lang="el">LMS & ποιοτικός έλεγχος</span><span lang="en">LMS & quality checks</span></h3><p><span lang="el">Ανέβασμα και δοκιμή σε συσκευές και browsers, μεταφορά περιεχομένου.</span><span lang="en">Upload and testing across devices and browsers, content migration.</span></p></li>
+      <li><h3><span lang="el">Ενημέρωση υλικού</span><span lang="en">Keeping content current</span></h3><p><span lang="el">Συντήρηση μαθημάτων ώστε να μένουν επίκαιρα.</span><span lang="en">Maintaining courses so they stay up to date.</span></p></li>
+      <li><h3><span lang="el">Συμβουλευτική</span><span lang="en">Consulting</span></h3><p><span lang="el">Ανάλυση αναγκών, στρατηγική μάθησης, επιλογή εργαλείων και πλατφόρμας.</span><span lang="en">Needs analysis, learning strategy, choosing tools and platforms.</span></p></li>
+      <li><h3><span lang="el">Με τη βοήθεια του AI</span><span lang="en">AI-assisted production</span></h3><p><span lang="el">Ταχύτερη μετατροπή υλικού και πρώτα προσχέδια.</span><span lang="en">Faster conversion and first drafts.</span></p></li>
+    </ul>
+    <div class="work-together">
+      <div>
+        <h3><span lang="el">Πώς δουλεύουμε μαζί</span><span lang="en">How we work together</span></h3>
+        <ol class="flow">
+        <li><b><span lang="el">Μου στέλνετε το υλικό</span><span lang="en">You send me your material</span></b><span><span lang="el">PowerPoint, κείμενα, προδιαγραφές ή απλώς μια ιδέα.</span><span lang="en">PowerPoint, documents, specifications or just an idea.</span></span></li>
+        <li><b><span lang="el">Συμφωνούμε στόχους και προσφορά</span><span lang="en">We agree goals and a quote</span></b><span><span lang="el">Ποιος θα μάθει, τι πρέπει να μπορεί να κάνει, χρονοδιάγραμμα και κόστος.</span><span lang="en">Who will learn, what they should be able to do, timeline and cost.</span></span></li>
+        <li><b><span lang="el">Πρώτο δείγμα</span><span lang="en">A first sample</span></b><span><span lang="el">Μια ενότητα για να δείτε το ύφος και τη ροή πριν προχωρήσουμε.</span><span lang="en">One unit so you can see the style and flow before we go further.</span></span></li>
+        <li><b><span lang="el">Ολοκλήρωση και διορθώσεις</span><span lang="en">Build and revisions</span></b><span><span lang="el">Φτιάχνω το υπόλοιπο μάθημα και περνάμε τις διορθώσεις σας.</span><span lang="en">I build the rest of the course and we go through your revisions.</span></span></li>
+        <li><b><span lang="el">Παράδοση στο LMS</span><span lang="en">Delivery to your LMS</span></b><span><span lang="el">Ανεβαίνει, δοκιμάζεται και σας παραδίδω όλα τα αρχεία.</span><span lang="en">It's uploaded, tested, and you get all the files.</span></span></li>
+        </ol>
+      </div>
+      <div class="side-cards">
+        <div class="mini">
+          <h3><span lang="el">Τι παραδίδω</span><span lang="en">What you get</span></h3>
+          <ul><li><span lang="el">Πακέτο SCORM 1.2 / 2004 ή xAPI, έτοιμο για το LMS σας</span><span lang="en">SCORM 1.2 / 2004 or xAPI package, ready for your LMS</span></li><li><span lang="el">Τα αρχεία πηγής (π.χ. PowerPoint / iSpring, Storyline)</span><span lang="en">Source files (e.g. PowerPoint / iSpring, Storyline)</span></li><li><span lang="el">Σενάριο και κείμενα αφήγησης</span><span lang="en">Script and narration text</span></li><li><span lang="el">Αρχεία ήχου και, όπου χρειάζεται, υπότιτλοι</span><span lang="en">Audio files and, where needed, captions</span></li><li><span lang="el">Τεστ και τράπεζες ερωτήσεων</span><span lang="en">Quizzes and question banks</span></li></ul>
+        </div>
+        <div class="mini">
+          <h3><span lang="el">Χρέωση</span><span lang="en">Pricing</span></h3>
+          <p><span lang="el">Ανά έργο, ανάλογα με τον όγκο και τη διαδραστικότητα. Ζητήστε προσφορά χωρίς δέσμευση.</span><span lang="en">Per project, depending on scope and interactivity. Ask for a no-obligation quote.</span></p>
+        </div>
+        <div class="mini">
+          <h3><span lang="el">Εμπιστευτικότητα</span><span lang="en">Confidentiality</span></h3>
+          <p><span lang="el">Δεν δημοσιεύω υλικό πελατών χωρίς άδεια. Υπογράφω συμφωνία εμπιστευτικότητας (NDA) αν χρειαστεί.</span><span lang="en">I never publish client material without permission, and I'll sign an NDA if needed.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="approach" id="approach">
   <div class="wrap">
     <p class="kicker"><span lang="el">Πώς δουλεύω</span><span lang="en">How I work</span></p>
@@ -306,6 +392,17 @@ footer .intro{color:#c9d6dc}
     </aside>
   </div>
 </section>
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <p class="kicker"><span lang="el">Συχνές ερωτήσεις</span><span lang="en">FAQ</span></p>
+    <h2><span lang="el">Πριν ξεκινήσουμε</span><span lang="en">Before we start</span></h2>
+      <details><summary><span lang="el">Πόσο χρόνο χρειάζεται ένα μάθημα;</span><span lang="en">How long does a course take?</span></summary><p><span lang="el">Εξαρτάται από τον όγκο του υλικού και το πόση διαδραστικότητα θέλετε. Με την προσφορά σας δίνω και χρονοδιάγραμμα.</span><span lang="en">It depends on the amount of material and how much interactivity you want. I include a timeline with the quote.</span></p></details>
+      <details><summary><span lang="el">Με ποια LMS δουλεύετε;</span><span lang="en">Which LMS do you work with?</span></summary><p><span lang="el">Έχω διαχειριστεί Moodle, MELo και Pixel. Τα πακέτα SCORM / xAPI λειτουργούν σε κάθε συμβατό LMS.</span><span lang="en">I've run Moodle, MELo and Pixel. SCORM / xAPI packages work in any compatible LMS.</span></p></details>
+      <details><summary><span lang="el">Δουλεύετε από απόσταση;</span><span lang="en">Do you work remotely?</span></summary><p><span lang="el">Ναι. Βρίσκομαι στην Αθήνα και συνεργάζομαι και από απόσταση.</span><span lang="en">Yes. I'm based in Athens and also work remotely.</span></p></details>
+      <details><summary><span lang="el">Εκδίδετε τιμολόγιο;</span><span lang="en">Do you issue invoices?</span></summary><p><span lang="el">Ναι, ως ελεύθερος επαγγελματίας.</span><span lang="en">Yes, as a freelancer.</span></p></details>
+      <details><summary><span lang="el">Μπορώ να δω δείγματα;</span><span lang="en">Can I see samples?</span></summary><p><span lang="el">Ναι. Πέρα από όσα βλέπετε εδώ, στέλνω δείγματα δουλειάς κατόπιν αιτήματος.</span><span lang="en">Yes. Beyond what you see here, I share work samples on request.</span></p></details>
+  </div>
+</section>
 </main>
 
 <footer id="contact">
@@ -313,10 +410,12 @@ footer .intro{color:#c9d6dc}
     <p class="kicker" style="color:#ffc2ad"><span lang="el">Επικοινωνία</span><span lang="en">Contact</span></p>
     <h2><span lang="el">Ας φτιάξουμε κάτι μαζί</span><span lang="en">Let’s make something together</span></h2>
     <p class="intro"><span lang="el">Για συνεργασίες στη δημιουργία ψηφιακών μαθημάτων, σε τεχνολογίες μάθησης, LMS και IT. Αν σχεδιάζετε ένα μάθημα ή θέλετε να κάνετε καλύτερο ένα υπάρχον, θα χαρώ να τα πούμε.</span><span lang="en">For collaborations in digital course creation, learning technologies, LMS and IT. If you’re planning a course or want to improve an existing one, I’d be glad to talk.</span></p>
+    <p class="free"><span lang="el">Συνεργάζομαι ως ελεύθερος επαγγελματίας (freelancer), με έκδοση τιμολογίου.</span><span lang="en">I work as a freelancer and issue invoices.</span></p>
     <div class="links-row">
       <a class="main" href="mailto:a1voulgaris@gmail.com">a1voulgaris@gmail.com</a>
       <a href="https://www.linkedin.com/in/andreas-voulgaris-728ab6234" rel="noopener">LinkedIn</a>
       <a href="https://github.com/andreasvou" rel="noopener">GitHub</a>
+      <a lang="el" href="cv/Andreas_Voulgaris_CV_GR.pdf" download>Βιογραφικό (PDF)</a><a lang="en" href="cv/Andreas_Voulgaris_CV_EN.pdf" download>CV (PDF)</a>
     </div>
     <div class="fine">
       <span>© 2026 <span lang="el">Ανδρέας Βούλγαρης · Αθήνα</span><span lang="en">Andreas Voulgaris · Athens</span></span>

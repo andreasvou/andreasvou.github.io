@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πώς έφτιαξα το «Βασικές δεξιότητες Η/Υ» — Ανδρέας Βούλγαρης</title>
+<meta name="description" content="Μελέτη περίπτωσης: πώς σχεδίασα ένα ασύγχρονο μάθημα Excel, Word και Internet-Outlook με προσομοιώσεις, τεστ εξάσκησης και AI βοηθό. Case study: how I designed a self-paced Excel, Word and Internet-Outlook course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f2f7f5; --mint:#e3f1ec; --ink:#16232b; --muted:#56656e;
+  --teal:#0e5a52; --teal2:#12786d; --coral:#e2603f; --line:#e2ebe8;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{font:600 14px var(--font);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
+.pill.done{background:#dff3e6;color:#1d6b3a;border-color:#c6e7d1}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--teal);font-weight:800}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.shot{margin:clamp(28px,4vw,40px) 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(14,90,82,.12)}
+figcaption{font-size:14px;color:var(--muted);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.3px}
+h2 .n{color:var(--coral);margin-right:8px}
+p{margin:0 0 14px;max-width:760px}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--teal);background:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.dec{background:var(--soft);border-radius:18px;padding:20px 22px}
+.dec h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.dec p{font-size:16px;margin:0 0 6px;color:#33434c}
+.dec p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tools li{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.tools li small{color:var(--muted)}
+ul.plain{margin:0 0 14px;padding-left:22px;max-width:760px}
+ul.plain li{margin:0 0 6px}
+.cta{background:var(--ink);color:#c9d6dc;padding:clamp(40px,6vw,64px) 0;margin-top:clamp(24px,4vw,40px)}
+.cta h2{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--coral);color:#fff}
+.btn.ghost{border:1.5px solid #3a4b55;color:#fff}
+.btn.try{background:var(--teal);color:#fff}
+.btn.try:hover{background:var(--teal2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+</style>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#work"><span lang="el">← Πίσω στο portfolio</span><span lang="en">← Back to portfolio</span></a>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker"><span lang="el">Μελέτη περίπτωσης</span><span lang="en">Case study</span></p>
+    <h1><span lang="el">Πώς έφτιαξα το «Βασικές δεξιότητες <span style="white-space:nowrap">Η/Υ</span> με τη βοήθεια του AI»</span><span lang="en">How I made “Basic Computer Skills with the help of AI”</span></h1>
+    <p class="lead"><span lang="el">Ένα ασύγχρονο μάθημα για Excel, Word και Internet-Outlook. Ο στόχος ήταν απλός: ο εκπαιδευόμενος να μάθει κάνοντας, με τον ίδιο τρόπο που θα εξεταστεί.</span><span lang="en">A self-paced course on Excel, Word and Internet-Outlook. The goal was simple: learners should learn by doing, the same way they will be examined.</span></p>
+    <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
+    <p style="margin:-8px 0 28px"><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε μια προσομοίωση</span><span lang="en">▶ Try a simulation</span></a></p>
+    <ul class="facts">
+      <li><b>3</b><span lang="el">ενότητες: Excel, Word, Internet-Outlook</span><span lang="en">units: Excel, Word, Internet-Outlook</span></li>
+      <li><b>100</b><span lang="el">ώρες, μαζί με τεστ και εργαστήρια</span><span lang="en">hours, including tests and labs</span></li>
+      <li><b>46</b><span lang="el">διαδραστικές προσομοιώσεις</span><span lang="en">interactive simulations</span></li>
+      <li><b>5</b><span lang="el">τεστ εξάσκησης ανά ενότητα</span><span lang="en">practice tests per unit</span></li>
+    </ul>
+    <figure class="shot">
+      <img src="img/excel-sim.webp" width="800" height="400" alt="Διαδραστική προσομοίωση Excel μέσα στο μάθημα / Interactive Excel simulation inside the course">
+      <figcaption><span lang="el">Προσομοίωση Excel μέσα στο μάθημα: ο εκπαιδευόμενος κάνει την ενέργεια ο ίδιος και παίρνει άμεση ανατροφοδότηση.</span><span lang="en">An Excel simulation inside the course: learners do the action themselves and get instant feedback.</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span><span lang="el">Για ποιον και ποιο πρόβλημα λύνει</span><span lang="en">Who it’s for and what problem it solves</span></h2>
+    <p><span lang="el">Για ενήλικες που χρειάζονται πιστοποίηση γνώσεων υπολογιστή για τον ΑΣΕΠ: μαθητές, φοιτητές, εργαζόμενους, ανέργους, και όποιον ξεκινά από το μηδέν.</span><span lang="en">For adults who need a computer-skills certificate for public-sector hiring in Greece (ASEP): students, employees, job seekers, and anyone starting from zero.</span></p>
+    <p><span lang="el">Η εξέταση είναι πρακτική. Δεν ρωτά θεωρία, σου ζητά να το κάνεις. Πολλοί ξέρουν τα βασικά αλλά «παγώνουν» στο Excel. Χρειάζονταν εξάσκηση στην πράξη, όχι άλλο κείμενο να διαβάσουν.</span><span lang="en">The exam is practical. It doesn’t ask about theory; it asks you to do the task. Many people know the basics but freeze in Excel. They needed hands-on practice, not more text to read.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span><span lang="el">Ύλη, στόχοι και δομή</span><span lang="en">Syllabus, goals and structure</span></h2>
+    <p><span lang="el">Η ύλη ακολουθεί το επίσημο εξεταστικό περιεχόμενο της ΚΥΑ 33198/Κ6/2023, που ακολουθούν οι φορείς πιστοποίησης. Κάθε μάθημα έχει έναν σαφή στόχο: τι θα μπορεί να κάνει ο εκπαιδευόμενος στο τέλος.</span><span lang="en">The syllabus follows the official exam content of the Greek Joint Ministerial Decision 33198/K6/2023, which certification bodies follow. Each lesson has one clear goal: what the learner will be able to do at the end.</span></p>
+    <table>
+      <thead><tr><th><span lang="el">Ενότητα</span><span lang="en">Unit</span></th><th><span lang="el">Περίπου ώρες</span><span lang="en">Approx. hours</span></th></tr></thead>
+      <tbody>
+        <tr><td>Excel <span class="muted">(21 <span lang="el">μαθήματα</span><span lang="en">lessons</span>)</span></td><td>40</td></tr>
+        <tr><td>Word <span class="muted">(16 <span lang="el">μαθήματα</span><span lang="en">lessons</span>)</span></td><td>30</td></tr>
+        <tr><td>Internet-Outlook</td><td>18</td></tr>
+      </tbody>
+    </table>
+    <p class="muted"><span lang="el">Στις 100 ώρες περιλαμβάνονται και τα τεστ εξάσκησης και τα εργαστήρια. Κάθε τεστ έχει 28 εργασίες και διαρκεί 45 λεπτά.</span><span lang="en">The 100 hours include the practice tests and labs. Each test has 28 tasks and lasts 45 minutes.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span><span lang="el">Σχεδιαστικές αποφάσεις και γιατί</span><span lang="en">Design decisions and why</span></h2>
+    <p><span lang="el">Η βασική αρχή: ο εκπαιδευόμενος μαθαίνει με τον τρόπο που θα εξεταστεί.</span><span lang="en">The core principle: learners learn the way they will be examined.</span></p>
+    <div class="decisions">
+      <div class="dec">
+        <h3><span lang="el">Ίδιες εντολές με το ελληνικό Office</span><span lang="en">The same commands as Greek Office</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> οι προσομοιώσεις ακολουθούν τις πραγματικές ελληνικές εντολές και διαδρομές του Microsoft 365.</span><span lang="en"><b>Decision:</b> simulations follow the real Greek commands and paths of Microsoft 365.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ό,τι βλέπει στο μάθημα, το ξαναβλέπει στην εξέταση.</span><span lang="en"><b>Why:</b> what they see in the course is what they see in the exam.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Δες, δοκίμασε, μόνος σου</span><span lang="en">Watch, try, do it alone</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> κάθε προσομοίωση έχει τρία βήματα: «Δες πώς γίνεται», δοκιμή με βοήθεια, και μετά χωρίς βοήθεια.</span><span lang="en"><b>Decision:</b> every simulation has three steps: watch how it’s done, try with help, then do it without help.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> η βοήθεια αποσύρεται σταδιακά, ώστε να χτίζεται αυτοπεποίθηση.</span><span lang="en"><b>Why:</b> support fades step by step, so confidence builds.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Κάθε λάθος, μια εξήγηση</span><span lang="en">Every mistake gets an explanation</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> στο λάθος, το μάθημα εξηγεί τι συνέβη (π.χ. τελεία αντί για κόμμα, ελληνικό Β αντί για λατινικό) και δείχνει το σωστό.</span><span lang="en"><b>Decision:</b> on a mistake, the course explains what happened (e.g. a full stop instead of a comma, a Greek letter instead of a Latin one) and shows the right way.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο ενήλικας δοκιμάζει χωρίς φόβο, και το λάθος γίνεται μάθηση.</span><span lang="en"><b>Why:</b> adults can try without fear, and a mistake becomes learning.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Μίνι-Excel μέσα στο μάθημα</span><span lang="en">A mini Excel inside the lesson</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> ο εκπαιδευόμενος γράφει αληθινούς τύπους, που ελέγχονται αμέσως, ακόμα και από το κινητό.</span><span lang="en"><b>Decision:</b> learners type real formulas that are checked instantly, even on a phone.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> εξάσκηση χωρίς να χρειάζεται εγκατεστημένο Office.</span><span lang="en"><b>Why:</b> practice without needing Office installed.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">AI βοηθός που δεν λύνει για σένα</span><span lang="en">An AI helper that doesn’t do it for you</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> σε κάθε μάθημα, μια σελίδα «Άσκηση με AI» δείχνει πώς να ζητάς από Copilot, ChatGPT ή Claude να σε ρωτά και να σε διορθώνει.</span><span lang="en"><b>Decision:</b> each lesson has a “Practise with AI” page showing how to ask Copilot, ChatGPT or Claude to quiz and correct you.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> το AI στηρίζει τη μάθηση, δεν την αντικαθιστά.</span><span lang="en"><b>Why:</b> AI supports learning rather than replacing it.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Τεστ σαν την εξέταση, από το σπίτι</span><span lang="en">Exam-like tests from home</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> πέντε τεστ ανά ενότητα στον browser, με χρονόμετρο, χωρίς αγορά ή εγκατάσταση Office. Στο τέλος, αναφορά λαθών και εργαστήρια.</span><span lang="en"><b>Decision:</b> five timed tests per unit in the browser, with no Office to buy or install. At the end, a report of mistakes and labs to work on them.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος ξέρει πότε είναι έτοιμος.</span><span lang="en"><b>Why:</b> learners know when they are ready.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Έλεγχος του δικού σου αρχείου</span><span lang="en">Check your own file</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> ο εκπαιδευόμενος λύνει και στο δικό του Excel ή Word και ελέγχει το αρχείο του. Το αρχείο δεν ανεβαίνει πουθενά.</span><span lang="en"><b>Decision:</b> learners can also work in their own Excel or Word and check the file. The file isn’t uploaded anywhere.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> σύνδεση με τα πραγματικά προγράμματα, με σεβασμό στην ιδιωτικότητα.</span><span lang="en"><b>Why:</b> a link to the real software, with respect for privacy.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Προσβασιμότητα και κινητό</span><span lang="en">Accessibility and mobile</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> υψηλή αντίθεση, μεγάλα γράμματα, και λειτουργία κινητού με άνοιγμα σε πλήρη οθόνη και «Προσαρμογή».</span><span lang="en"><b>Decision:</b> high contrast, large text, and a mobile mode with full-screen and “Fit to screen”.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> πολλοί ενήλικες μαθαίνουν από το κινητό, στα κενά της μέρας τους.</span><span lang="en"><b>Why:</b> many adults learn on their phone, in the gaps of their day.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
+    <ul class="tools">
+      <li>Mindsmith <small lang="el">· συγγραφή μαθήματος</small><small lang="en">· course authoring</small></li>
+      <li>HTML / JavaScript <small lang="el">· προσομοιώσεις</small><small lang="en">· simulations</small></li>
+      <li>Static SCORM <small lang="el">· λειτουργεί σε κάθε LMS</small><small lang="en">· runs in any LMS</small></li>
+      <li>Cloudflare <small lang="el">· φιλοξενία προσομοιώσεων</small><small lang="en">· simulation hosting</small></li>
+      <li>ChatGPT, Claude <small lang="el">· βοήθεια στην παραγωγή</small><small lang="en">· production support</small></li>
+      <li>Cartesia <small lang="el">· αφήγηση</small><small lang="en">· narration</small></li>
+    </ul>
+    <p class="muted" style="margin-top:16px"><span lang="el">Το μάθημα παραδίδεται ως Static SCORM, ώστε να ανεβαίνει σε πλατφόρμες που δεν δέχονται ζωντανή σύνδεση.</span><span lang="en">The course ships as static SCORM, so it can run on platforms that don’t allow a live connection.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span><span lang="el">Επόμενα βήματα</span><span lang="en">Next steps</span></h2>
+    <ul class="plain">
+      <li><span lang="el">Επέκταση σε πακέτο έξι ενοτήτων, με Windows, PowerPoint και Access, με την ίδια δομή και μέθοδο.</span><span lang="en">Expanding to a six-unit package, adding Windows, PowerPoint and Access with the same structure and method.</span></li>
+      <li><span lang="el">Πιστοποιητικό ολοκλήρωσης για όσους τελειώνουν το μάθημα.</span><span lang="en">A completion certificate for learners who finish the course.</span></li>
+    </ul>
+  </section>
+
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <h2><span lang="el">Θέλετε κάτι αντίστοιχο για τους δικούς σας εκπαιδευόμενους;</span><span lang="en">Want something similar for your learners?</span></h2>
+    <p><span lang="el">Μπορώ να σχεδιάσω και να φτιάξω ψηφιακό μάθημα ή να ψηφιοποιήσω υλικό που ήδη έχετε.</span><span lang="en">I can design and build a digital course, or digitise material you already have.</span></p>
+    <div class="row">
+      <a class="btn primary" href="index.html#contact"><span lang="el">Επικοινωνία</span><span lang="en">Get in touch</span></a>
+      <a class="btn ghost" href="index.html#work"><span lang="el">Δείτε κι άλλα μαθήματα</span><span lang="en">See more courses</span></a>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'How I made “Basic Computer Skills” — Andreas Voulgaris' : 'Πώς έφτιαξα το «Βασικές δεξιότητες Η/Υ» — Ανδρέας Βούλγαρης';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+</body>
+</html>
