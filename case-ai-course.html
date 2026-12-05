@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πώς σχεδίασα το «Εισαγωγή στη Σύγχρονη Τεχνητή Νοημοσύνη» — Ανδρέας Βούλγαρης</title>
+<meta name="description" content="Μελέτη περίπτωσης: πώς σχεδίασα ένα ασύγχρονο πρόγραμμα 12 ενοτήτων για τη σύγχρονη τεχνητή νοημοσύνη, με διαδραστικές δραστηριότητες. Case study: a 12-unit self-paced programme on modern AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f2f7f5; --mint:#e3f1ec; --ink:#16232b; --muted:#56656e;
+  --teal:#0e5a52; --teal2:#12786d; --coral:#e2603f; --line:#e2ebe8;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{font:600 14px var(--font);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
+.pill.done{background:#dff3e6;color:#1d6b3a;border-color:#c6e7d1}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--teal);font-weight:800}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.shot{margin:clamp(28px,4vw,40px) 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(14,90,82,.12)}
+figcaption{font-size:14px;color:var(--muted);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.3px}
+h2 .n{color:var(--coral);margin-right:8px}
+p{margin:0 0 14px;max-width:760px}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--teal);background:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.dec{background:var(--soft);border-radius:18px;padding:20px 22px}
+.dec h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.dec p{font-size:16px;margin:0 0 6px;color:#33434c}
+.dec p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tools li{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.tools li small{color:var(--muted)}
+ul.plain{margin:0 0 14px;padding-left:22px;max-width:760px}
+ul.plain li{margin:0 0 6px}
+.cta{background:var(--ink);color:#c9d6dc;padding:clamp(40px,6vw,64px) 0;margin-top:clamp(24px,4vw,40px)}
+.cta h2{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--coral);color:#fff}
+.btn.ghost{border:1.5px solid #3a4b55;color:#fff}
+.btn.try{background:var(--teal);color:#fff}
+.btn.try:hover{background:var(--teal2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+</style>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#work"><span lang="el">← Πίσω στο portfolio</span><span lang="en">← Back to portfolio</span></a>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker"><span lang="el">Μελέτη περίπτωσης</span><span lang="en">Case study</span></p>
+    <h1><span lang="el">Πώς σχεδίασα το «Εισαγωγή στη Σύγχρονη Τεχνητή Νοημοσύνη»</span><span lang="en">How I designed “Introduction to Modern Artificial Intelligence”</span></h1>
+    <p class="lead"><span lang="el">Ένα ασύγχρονο πρόγραμμα για ενήλικες χωρίς τεχνικό υπόβαθρο. Κάθε έννοια συνδέεται με ένα παράδειγμα και μια δραστηριότητα, ώστε ο εκπαιδευόμενος να καταλαβαίνει πώς και πότε μπορεί να χρησιμοποιήσει το AI.</span><span lang="en">A self-paced programme for adults with no technical background. Every concept is tied to an example and an activity, so learners understand how and when they can use AI.</span></p>
+    <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
+    <p style="margin:-8px 0 28px"><a class="btn try" href="demo/ai-activity.html"><span lang="el">▶ Δοκίμασε μια δραστηριότητα</span><span lang="en">▶ Try an activity</span></a></p>
+    <ul class="facts">
+      <li><b>12</b><span lang="el">ενότητες, συν το Καλωσόρισμα</span><span lang="en">units, plus a Welcome lesson</span></li>
+      <li><b>32,5</b><span lang="el">ώρες ασύγχρονης μάθησης</span><span lang="en">hours of self-paced learning</span></li>
+      <li><b>12</b><span lang="el">κόμικ με τους ίδιους ήρωες</span><span lang="en">comics with the same characters</span></li>
+      <li><b>70%</b><span lang="el">βάση στην τελική αξιολόγηση</span><span lang="en">pass mark in the final assessment</span></li>
+    </ul>
+    <figure class="shot">
+      <img src="img/ai-course.webp" width="776" height="396" alt="Αρχική σελίδα του μαθήματος Εισαγωγή στη Σύγχρονη Τεχνητή Νοημοσύνη / Course home page">
+      <figcaption><span lang="el">Η αρχική σελίδα του προγράμματος στο Mindsmith.</span><span lang="en">The programme’s home page in Mindsmith.</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span><span lang="el">Για ποιον είναι</span><span lang="en">Who it’s for</span></h2>
+    <p><span lang="el">Για ενήλικες που θέλουν να κατανοήσουν τη σύγχρονη τεχνητή νοημοσύνη και να διερευνήσουν τις εφαρμογές της, χωρίς να χρειάζονται τεχνικό υπόβαθρο: φοιτητές, εργαζόμενους, επαγγελματίες, εκπαιδευτικούς και επιχειρηματίες. Και για μεγαλύτερους σε ηλικία που θέλουν να προστατεύσουν τον εαυτό τους από απάτες με AI.</span><span lang="en">For adults who want to understand modern artificial intelligence and explore what it can do, with no technical background needed: students, employees, professionals, teachers and business owners. And for older adults who want to protect themselves from AI scams.</span></p>
+    <p class="muted"><span lang="el">Προαπαιτούμενα: βασική χρήση υπολογιστή ή κινητού. Δεν χρειάζεται εγκατάσταση ούτε προγραμματισμός.</span><span lang="en">Prerequisites: basic use of a computer or phone. No installation and no programming needed.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span><span lang="el">Μαθησιακοί στόχοι</span><span lang="en">Learning goals</span></h2>
+    <p><span lang="el">Στο τέλος του προγράμματος, ο εκπαιδευόμενος μπορεί να:</span><span lang="en">By the end of the programme, learners can:</span></p>
+    <ul class="plain">
+      <li><span lang="el">εξηγεί με απλά λόγια τι είναι η AI, πώς «μαθαίνει» και πού τη συναντά ήδη·</span><span lang="en">explain in plain words what AI is, how it “learns” and where they already meet it;</span></li>
+      <li><span lang="el">καταλαβαίνει πώς «βλέπει» και μεταφράζει η AI και πότε να μην την εμπιστεύεται·</span><span lang="en">understand how AI “sees” and translates, and when not to trust it;</span></li>
+      <li><span lang="el">γράφει σαφείς οδηγίες (prompts) και ελέγχει τις απαντήσεις που παίρνει·</span><span lang="en">write clear instructions (prompts) and check the answers they get;</span></li>
+      <li><span lang="el">χρησιμοποιεί την AI στην καθημερινότητα, στη δουλειά και στη δημιουργία περιεχομένου·</span><span lang="en">use AI in daily life, at work and to create content;</span></li>
+      <li><span lang="el">φτιάχνει έναν απλό βοηθό και έναν αυτοματισμό χωρίς προγραμματισμό·</span><span lang="en">build a simple assistant and an automation without programming;</span></li>
+      <li><span lang="el">προστατεύει τα δεδομένα του και αναγνωρίζει deepfakes και απάτες με AI·</span><span lang="en">protect their data and recognise deepfakes and AI scams;</span></li>
+      <li><span lang="el">ολοκληρώνει μια πραγματική δουλειά με AI και αποφασίζει ο ίδιος για το αποτέλεσμα.</span><span lang="en">complete a real task with AI and make the final decision themselves.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span><span lang="el">Η δομή των 12 ενοτήτων</span><span lang="en">The 12-unit structure</span></h2>
+    <p><span lang="el">Το πρόγραμμα ξεκινά με ένα Καλωσόρισμα: γνωριμία με τους ήρωες, το Γλωσσάρι AI και μια σφραγισμένη πρόβλεψη που ανοίγει στο τέλος. Κάθε ενότητα κλείνει με κουίζ 10 ερωτήσεων, με όσες προσπάθειες θέλει ο εκπαιδευόμενος.</span><span lang="en">The programme opens with a Welcome lesson: meeting the characters, the AI Glossary and a sealed prediction that opens at the end. Each unit ends with a 10-question quiz, with as many attempts as the learner wants.</span></p>
+    <table>
+      <thead><tr><th><span lang="el">Ενότητα</span><span lang="en">Unit</span></th><th><span lang="el">Ώρες</span><span lang="en">Hours</span></th><th><span lang="el">Ενδεικτική δραστηριότητα</span><span lang="en">Sample activity</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="el">1. Εισαγωγή στην Τεχνητή Νοημοσύνη</span><span lang="en">1. Introduction to Artificial Intelligence</span></td><td>2</td><td><span lang="el">Μηχανή του χρόνου · Πιάσε την παραίσθηση</span><span lang="en">Time machine · Catch the hallucination</span></td></tr>
+        <tr><td><span lang="el">2. Μηχανική Μάθηση και Παραγωγική AI</span><span lang="en">2. Machine Learning and Generative AI</span></td><td>2</td><td><span lang="el">Εκπαίδευσε το φίλτρο · Η επόμενη λέξη</span><span lang="en">Train the filter · The next word</span></td></tr>
+        <tr><td><span lang="el">3. Υπολογιστική Όραση και Έξυπνη Μετάφραση</span><span lang="en">3. Computer Vision and Smart Translation</span></td><td>2</td><td><span lang="el">Μετάφραση με και χωρίς πλαίσιο</span><span lang="en">Translation with and without context</span></td></tr>
+        <tr><td><span lang="el">4. AI Chatbots και Ψηφιακοί Βοηθοί</span><span lang="en">4. AI Chatbots and Digital Assistants</span></td><td>4</td><td><span lang="el">Η μνήμη του chatbot</span><span lang="en">The chatbot’s memory</span></td></tr>
+        <tr><td><span lang="el">5. Prompt Engineering: η τέχνη των καλών οδηγιών</span><span lang="en">5. Prompt Engineering: the art of good instructions</span></td><td>4</td><td><span lang="el">Δοκιμαστήριο prompt</span><span lang="en">Prompt test bench</span></td></tr>
+        <tr><td><span lang="el">6. AI στην καθημερινότητα και στην παραγωγικότητα</span><span lang="en">6. AI in daily life and productivity</span></td><td>3</td><td><span lang="el">Τι σου προτείνει το κινητό</span><span lang="en">What your phone suggests</span></td></tr>
+        <tr><td><span lang="el">7. Δημιουργία ψηφιακού περιεχομένου με AI</span><span lang="en">7. Creating digital content with AI</span></td><td>3</td><td><span lang="el">Ζωγράφισε με λέξεις</span><span lang="en">Paint with words</span></td></tr>
+        <tr><td><span lang="el">8. AI στην εκπαίδευση, στην έρευνα και στην ανάλυση πληροφοριών</span><span lang="en">8. AI in education, research and information analysis</span></td><td>2</td><td><span lang="el">Ο ελεγκτής πηγών</span><span lang="en">The source checker</span></td></tr>
+        <tr><td><span lang="el">9. Απλές εφαρμογές AI χωρίς προγραμματισμό</span><span lang="en">9. Simple AI apps without programming</span></td><td>3</td><td><span lang="el">Φτιάξε τον βοηθό σου</span><span lang="en">Build your assistant</span></td></tr>
+        <tr><td><span lang="el">10. Αυτοματισμοί με AI και έξυπνες ροές εργασίας</span><span lang="en">10. AI automation and smart workflows</span></td><td>2</td><td><span lang="el">Χτίσε τη ροή</span><span lang="en">Build the workflow</span></td></tr>
+        <tr><td><span lang="el">11. Ασφάλεια, ηθική και υπεύθυνη χρήση AI</span><span lang="en">11. Safety, ethics and responsible use of AI</span></td><td>2</td><td><span lang="el">Ύποπτο ή όχι; · Η δίκη του αλγορίθμου</span><span lang="en">Suspicious or not? · The algorithm on trial</span></td></tr>
+        <tr><td><span lang="el">12. Τελικό πρακτικό εργαστήριο και αξιολόγηση</span><span lang="en">12. Final practical workshop and assessment</span></td><td>3,5</td><td><span lang="el">Ο φάκελος της εργασίας μου, σε 4 βήματα</span><span lang="en">My project folder, in 4 steps</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted"><span lang="el">Σύνολο 32,5 ώρες. Τελική αξιολόγηση 20 ερωτήσεων, με βάση το 70%.</span><span lang="en">32.5 hours in total. Final assessment of 20 questions, pass mark 70%.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span><span lang="el">Δείγματα δραστηριοτήτων</span><span lang="en">Sample activities</span></h2>
+    <div class="decisions">
+      <div class="dec">
+        <h3><span lang="el">Πιάσε την παραίσθηση</span><span lang="en">Catch the hallucination</span></h3>
+        <p><span lang="el">Μια απάντηση chatbot ακούγεται σίγουρη αλλά κρύβει λάθη. Ο εκπαιδευόμενος σημειώνει τις ύποπτες προτάσεις, ελέγχει και βλέπει γιατί κάθε μία είναι λάθος.</span><span lang="en">A chatbot answer sounds confident but hides mistakes. Learners mark the suspicious sentences, check, and see why each one is wrong.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Η επόμενη λέξη</span><span lang="en">The next word</span></h3>
+        <p><span lang="el">Ο εκπαιδευόμενος γράφει μια πρόταση όπως ένα chatbot, μία λέξη τη φορά, και μετά βλέπει πώς αλλάζει το κείμενο με πιο «τολμηρή» ρύθμιση.</span><span lang="en">Learners write a sentence the way a chatbot does, one word at a time, then see how the text changes with a “bolder” setting.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Δοκιμαστήριο prompt</span><span lang="en">Prompt test bench</span></h3>
+        <p><span lang="el">Ο εκπαιδευόμενος γράφει prompt για ένα σενάριο και παίρνει ανατροφοδότηση για το τι λείπει, πριν το δοκιμάσει σε πραγματικό εργαλείο.</span><span lang="en">Learners write a prompt for a scenario and get feedback on what’s missing, before trying it in a real tool.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Η δίκη του αλγορίθμου</span><span lang="en">The algorithm on trial</span></h3>
+        <p><span lang="el">Ο εκπαιδευόμενος είναι ο δικαστής: διαβάζει τα πειστήρια μιας υπόθεσης και βγάζει ετυμηγορία για μια απόφαση που πήρε ένα σύστημα AI.</span><span lang="en">Learners are the judge: they read the evidence in a case and reach a verdict on a decision made by an AI system.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span><span lang="el">Ο ρόλος μου</span><span lang="en">My role</span></h2>
+    <p><span lang="el">Σχεδίασα και ανέπτυξα όλο το πρόγραμμα: εκπαιδευτικός σχεδιασμός και μαθησιακοί στόχοι, συγγραφή του περιεχομένου, ανάπτυξη των ενοτήτων και των κουίζ στο Mindsmith, οι διαδραστικές δραστηριότητες σε HTML και JavaScript, οι έλεγχοι προσβασιμότητας και το πακέτο SCORM. Στην παραγωγή χρησιμοποίησα εργαλεία AI ως βοήθεια, με δικό μου έλεγχο σε κάθε βήμα.</span><span lang="en">I designed and built the whole programme: instructional design and learning goals, writing the content, building the units and quizzes in Mindsmith, the interactive activities in HTML and JavaScript, accessibility checks and the SCORM package. I used AI tools to help with production, checking every step myself.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span><span lang="el">Σχεδιαστικές αποφάσεις και γιατί</span><span lang="en">Design decisions and why</span></h2>
+    <div class="decisions">
+      <div class="dec">
+        <h3><span lang="el">Προσομοίωση αντί για ζωντανό chatbot</span><span lang="en">A simulation instead of a live chatbot</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> δραστηριότητες όπως «Πιάσε την παραίσθηση» και «Η επόμενη λέξη» είναι προσομοιώσεις με σταθερό περιεχόμενο.</span><span lang="en"><b>Decision:</b> activities such as “Catch the hallucination” and “The next word” are simulations with fixed content.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> όλοι βλέπουν το ίδιο φαινόμενο, μπορούν να κάνουν λάθος χωρίς κόστος και βλέπουν «μέσα» στη μηχανή. Δεν χρειάζεται λογαριασμός και το πακέτο λειτουργεί σε κάθε πλατφόρμα.</span><span lang="en"><b>Why:</b> everyone sees the same thing happen, mistakes cost nothing, and learners get to see “inside” the machine. No account is needed and the package runs on any platform.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Σύγκριση απαντήσεων</span><span lang="en">Comparing answers</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> στη «Μετάφραση με και χωρίς πλαίσιο» και στο «Δοκιμαστήριο prompt» ο εκπαιδευόμενος βλέπει δίπλα δίπλα δύο εκδοχές.</span><span lang="en"><b>Decision:</b> in “Translation with and without context” and the “Prompt test bench”, learners see two versions side by side.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> η διαφορά που κάνει μια καλή οδηγία φαίνεται, δεν χρειάζεται να περιγραφεί.</span><span lang="en"><b>Why:</b> the difference a good instruction makes is visible; it doesn’t need describing.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Άσκηση εφαρμογής στο τέλος</span><span lang="en">An applied task at the end</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> στο τελικό εργαστήριο ο εκπαιδευόμενος διαλέγει μία από τρεις αποστολές και την ολοκληρώνει σε 4 βήματα: σχεδιάζω, γράφω το prompt, ελέγχω, βελτιώνω και αποφασίζω. Φτιάχνει έναν φάκελο εργασίας και τον δικό του κανόνα χρήσης AI.</span><span lang="en"><b>Decision:</b> in the final workshop, learners choose one of three missions and complete it in 4 steps: plan, write the prompt, check, improve and decide. They build a project folder and their own rule for using AI.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> η γνώση μεταφέρεται σε πραγματική δουλειά, και η τελική απόφαση μένει στον άνθρωπο.</span><span lang="en"><b>Why:</b> knowledge transfers to real work, and the final decision stays with the person.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Ο εκπαιδευόμενος ως κριτής</span><span lang="en">The learner as judge</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> στην Ενότητα 11 ο εκπαιδευόμενος αποφασίζει αν ένα μήνυμα είναι ύποπτο και δικάζει έναν αλγόριθμο.</span><span lang="en"><b>Decision:</b> in Unit 11, learners decide whether a message is suspicious and put an algorithm on trial.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> η κριτική σκέψη χτίζεται με αποφάσεις, όχι με λίστες κανόνων.</span><span lang="en"><b>Why:</b> critical thinking is built through decisions, not lists of rules.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Μια ιστορία που δένει το πρόγραμμα</span><span lang="en">A story that ties it together</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> κάθε ενότητα ανοίγει με κόμικ με τους ίδιους ήρωες, και ένα μυστήριο («Το μυστήριο του χαμένου email») δίνει μία ένδειξη σε κάθε ενότητα.</span><span lang="en"><b>Decision:</b> every unit opens with a comic featuring the same characters, and a mystery (“The case of the missing email”) gives one clue per unit.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> σε ασύγχρονο πρόγραμμα 32,5 ωρών, η συνέχεια κρατά το ενδιαφέρον και το κίνητρο.</span><span lang="en"><b>Why:</b> in a 32.5-hour self-paced programme, continuity keeps interest and motivation up.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Η μορφή ακολουθεί το θέμα</span><span lang="en">Format follows the topic</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> από την Ενότητα 3 και μετά, κάθε ενότητα έχει τη δική της μορφή: ένα ταξίδι, μια μέρα στη δουλειά, ένα εργαστήριο, μια κατασκευή βήμα βήμα.</span><span lang="en"><b>Decision:</b> from Unit 3 onwards, each unit has its own format: a trip, a day at work, a workshop, a step-by-step build.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> άλλα θέματα μαθαίνονται καλύτερα με εξερεύνηση και άλλα με κατασκευή.</span><span lang="en"><b>Why:</b> some topics are best learned by exploring, others by building.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Απλά ελληνικά και προσβασιμότητα</span><span lang="en">Plain Greek and accessibility</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> φυσική, απλή γλώσσα, Γλωσσάρι AI σε κάθε ενότητα, δραστηριότητες που δουλεύουν με πληκτρολόγιο και έχουν εναλλακτικό κείμενο.</span><span lang="en"><b>Decision:</b> natural, plain language, an AI Glossary in every unit, and activities that work with a keyboard and have alternative text.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> το πρόγραμμα απευθύνεται σε όλους, όχι μόνο σε όσους ξέρουν ήδη τεχνολογία.</span><span lang="en"><b>Why:</b> the programme is for everyone, not only people who already know tech.</span></p>
+      </div>
+      <div class="dec">
+        <h3><span lang="el">Αξιολόγηση χωρίς άγχος, με σαφή βάση</span><span lang="en">Low-pressure checks, a clear pass mark</span></h3>
+        <p><span lang="el"><b>Απόφαση:</b> κουίζ 10 ερωτήσεων ανά ενότητα με απεριόριστες προσπάθειες και τελική αξιολόγηση 20 ερωτήσεων με βάση το 70%.</span><span lang="en"><b>Decision:</b> a 10-question quiz per unit with unlimited attempts, and a 20-question final assessment with a 70% pass mark.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> τα κουίζ λειτουργούν ως εξάσκηση, η τελική αξιολόγηση ως έλεγχος.</span><span lang="en"><b>Why:</b> the quizzes work as practice; the final assessment works as the check.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
+    <ul class="tools">
+      <li>Mindsmith <small lang="el">· συγγραφή και κουίζ</small><small lang="en">· authoring and quizzes</small></li>
+      <li>HTML / CSS / JavaScript <small lang="el">· διαδραστικές δραστηριότητες</small><small lang="en">· interactive activities</small></li>
+      <li>Cloudflare Workers <small lang="el">· φιλοξενία δραστηριοτήτων</small><small lang="en">· activity hosting</small></li>
+      <li>SCORM 1.2 (static) <small lang="el">· λειτουργεί σε κάθε LMS</small><small lang="en">· runs in any LMS</small></li>
+    </ul>
+    <p class="muted" style="margin-top:16px"><span lang="el">Οι δραστηριότητες φιλοξενούνται σε Cloudflare Workers και μπαίνουν στις σελίδες του Mindsmith ως embeds. Όλο το πρόγραμμα παραδίδεται ως ένα πακέτο SCORM 1.2.</span><span lang="en">The activities are hosted on Cloudflare Workers and embedded in the Mindsmith pages. The whole programme ships as a single SCORM 1.2 package.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span><span lang="el">Ένα μάθημα, διαφορετικές δυνατότητες αξιοποίησης</span><span lang="en">One course, several ways to use it</span></h2>
+    <p><span lang="el">Επιλεγμένες θεματικές του προγράμματος μπορούν να αναπτυχθούν σε ξεχωριστά, αυτοτελή μαθήματα, με δικούς τους μαθησιακούς στόχους, δραστηριότητες και αξιολόγηση. Έτσι, το περιεχόμενο προσαρμόζεται σε διαφορετικά κοινά και εκπαιδευτικές ανάγκες.</span><span lang="en">Selected topics from the programme can be developed into separate, standalone courses, with their own learning goals, activities and assessment. This way the content adapts to different audiences and learning needs.</span></p>
+    <p><span lang="el">Ένα αυτοτελές μάθημα δεν είναι απλό «κόψιμο» ενοτήτων: στέκεται μόνο του, χωρίς να προϋποθέτει ότι κάποιος παρακολούθησε το αρχικό πρόγραμμα.</span><span lang="en">A standalone course is not just a few units cut out: it stands on its own, without assuming anyone has taken the original programme.</span></p>
+    <p><span lang="el">Υπάρχει επίσης δυνατότητα αξιοποίησης και προσαρμογής της υπάρχουσας ύλης για επιδοτούμενα προγράμματα κατάρτισης, μετά από έλεγχο των απαιτήσεων της εκάστοτε πρόσκλησης και συμπλήρωση του υλικού όπου χρειάζεται.</span><span lang="en">The existing material can also be used and adapted for funded training programmes, after checking the requirements of each call and adding material where needed.</span></p>
+  </section>
+
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <h2><span lang="el">Θέλετε κάτι αντίστοιχο για τους δικούς σας εκπαιδευόμενους;</span><span lang="en">Want something similar for your learners?</span></h2>
+    <p><span lang="el">Μπορώ να σχεδιάσω και να φτιάξω ψηφιακό μάθημα ή να ψηφιοποιήσω υλικό που ήδη έχετε.</span><span lang="en">I can design and build a digital course, or digitise material you already have.</span></p>
+    <div class="row">
+      <a class="btn primary" href="index.html#contact"><span lang="el">Επικοινωνία</span><span lang="en">Get in touch</span></a>
+      <a class="btn ghost" href="index.html#work"><span lang="el">Δείτε κι άλλα μαθήματα</span><span lang="en">See more courses</span></a>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'How I designed “Introduction to Modern AI” — Andreas Voulgaris' : 'Πώς σχεδίασα το «Εισαγωγή στη Σύγχρονη Τεχνητή Νοημοσύνη» — Ανδρέας Βούλγαρης';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+</body>
+</html>

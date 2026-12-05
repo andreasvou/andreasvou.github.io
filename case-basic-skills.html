@@ -72,6 +72,7 @@ ul.plain li{margin:0 0 6px}
 .btn.ghost{border:1.5px solid #3a4b55;color:#fff}
 .btn.try{background:var(--teal);color:#fff}
 .btn.try:hover{background:var(--teal2)}
+.disc{max-width:760px;background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:12px 16px;font-weight:600;color:#5a4300}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 </style>
 </head>
@@ -96,7 +97,7 @@ ul.plain li{margin:0 0 6px}
     <h1><span lang="el">Πώς έφτιαξα το «Βασικές δεξιότητες <span style="white-space:nowrap">Η/Υ</span> με τη βοήθεια του AI»</span><span lang="en">How I made “Basic Computer Skills with the help of AI”</span></h1>
     <p class="lead"><span lang="el">Ένα ασύγχρονο μάθημα για Excel, Word και Internet-Outlook. Ο στόχος ήταν απλός: ο εκπαιδευόμενος να μάθει κάνοντας, με τον ίδιο τρόπο που θα εξεταστεί.</span><span lang="en">A self-paced course on Excel, Word and Internet-Outlook. The goal was simple: learners should learn by doing, the same way they will be examined.</span></p>
     <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
-    <p style="margin:-8px 0 28px"><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε μια προσομοίωση</span><span lang="en">▶ Try a simulation</span></a></p>
+    <p class="row" style="margin:-8px 0 28px"><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε μια άσκηση</span><span lang="en">▶ Try an exercise</span></a> <a class="btn try" href="demo/mock/"><span lang="el">▶ Δοκίμασε ένα mini mock test</span><span lang="en">▶ Try a mini mock test</span></a></p>
     <ul class="facts">
       <li><b>3</b><span lang="el">ενότητες: Excel, Word, Internet-Outlook</span><span lang="en">units: Excel, Word, Internet-Outlook</span></li>
       <li><b>100</b><span lang="el">ώρες, μαζί με τεστ και εργαστήρια</span><span lang="en">hours, including tests and labs</span></li>
@@ -176,8 +177,23 @@ ul.plain li{margin:0 0 6px}
     </div>
   </section>
 
+  <section id="mock">
+    <h2><span class="n">4</span><span lang="el">Από την εξάσκηση στη δοκιμαστική εξέταση</span><span lang="en">From practice to the mock exam</span></h2>
+    <p><span lang="el">Το μάθημα περιλαμβάνει πέντε mock tests ανά ενότητα, με 28 εργασίες και διάρκεια 45 λεπτών το καθένα. Ο εκπαιδευόμενος εφαρμόζει όσα έμαθε σε συνθήκες χρονικού περιορισμού και, μετά την ολοκλήρωση, εντοπίζει τα σημεία που χρειάζονται περισσότερη εξάσκηση.</span><span lang="en">The course includes five mock tests per unit, each with 28 tasks and a 45-minute limit. Learners apply what they’ve learned under time pressure and, once finished, see which areas need more practice.</span></p>
+    <p><span lang="el">Δοκίμασε ένα σύντομο, ενδεικτικό δείγμα για να γνωρίσεις τη μορφή των εργασιών και την ανατροφοδότηση.</span><span lang="en">Try a short, indicative sample to see what the tasks and the feedback look like.</span></p>
+    <table>
+      <thead><tr><th><span lang="el">Δείγμα</span><span lang="en">Sample</span></th><th><span lang="el">Τι δείχνει</span><span lang="en">What it shows</span></th></tr></thead>
+      <tbody>
+        <tr><td><a href="demo/"><span lang="el">Δοκίμασε μια άσκηση</span><span lang="en">Try an exercise</span></a></td><td><span lang="el">Εξάσκηση με βοήθεια και άμεση ανατροφοδότηση</span><span lang="en">Practice with help and instant feedback</span></td></tr>
+        <tr><td><a href="demo/mock/"><span lang="el">Δοκίμασε ένα mini mock test</span><span lang="en">Try a mini mock test</span></a></td><td><span lang="el">Ανεξάρτητη εκτέλεση εργασιών, χρονόμετρο και αποτελέσματα στο τέλος</span><span lang="en">Doing the tasks on your own, a timer, and results at the end</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted"><span lang="el">Το mini mock test έχει 5 αντιπροσωπευτικές εργασίες Excel και διαρκεί 10 λεπτά. Στο τέλος δείχνει τις σωστές και τις λανθασμένες εργασίες, ανάλυση για κάθε απάντηση και πρόταση επανάληψης.</span><span lang="en">The mini mock test has 5 representative Excel tasks and lasts 10 minutes. At the end it shows the correct and incorrect tasks, an analysis of each answer and what to review.</span></p>
+    <p class="disc" role="note"><span lang="el">Ανεξάρτητο εκπαιδευτικό δείγμα προετοιμασίας. Δεν αποτελεί επίσημη εξέταση ή υλικό φορέα πιστοποίησης.</span><span lang="en">An independent educational preparation sample. It is not an official exam or material from a certification body.</span></p>
+  </section>
+
   <section>
-    <h2><span class="n">4</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
+    <h2><span class="n">5</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
     <ul class="tools">
       <li>Mindsmith <small lang="el">· συγγραφή μαθήματος</small><small lang="en">· course authoring</small></li>
       <li>HTML / JavaScript <small lang="el">· προσομοιώσεις</small><small lang="en">· simulations</small></li>
@@ -190,7 +206,7 @@ ul.plain li{margin:0 0 6px}
   </section>
 
   <section>
-    <h2><span class="n">5</span><span lang="el">Επόμενα βήματα</span><span lang="en">Next steps</span></h2>
+    <h2><span class="n">6</span><span lang="el">Επόμενα βήματα</span><span lang="en">Next steps</span></h2>
     <ul class="plain">
       <li><span lang="el">Επέκταση σε πακέτο έξι ενοτήτων, με Windows, PowerPoint και Access, με την ίδια δομή και μέθοδο.</span><span lang="en">Expanding to a six-unit package, adding Windows, PowerPoint and Access with the same structure and method.</span></li>
       <li><span lang="el">Πιστοποιητικό ολοκλήρωσης για όσους τελειώνουν το μάθημα.</span><span lang="en">A completion certificate for learners who finish the course.</span></li>
