@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Zero Masterclass: παρουσίαση έργου — Ανδρέας Βούλγαρης</title>
+<meta name="description" content="Παρουσίαση έργου σε εξέλιξη: ασύγχρονο πρόγραμμα για Outlook και Gmail. Project in progress: a self-paced programme on Outlook and Gmail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f2f7f5; --mint:#e3f1ec; --ink:#16232b; --muted:#56656e;
+  --teal:#0e5a52; --teal2:#12786d; --coral:#e2603f;--coral-text:#c4472a; --line:#e2ebe8;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{font:600 14px var(--font);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
+.pill.wip{background:#fff1e6;color:#9a4a12;border-color:#f6dcc6}
+.pill.done{background:#dff3e6;color:#1d6b3a;border-color:#c6e7d1}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--teal);font-weight:800}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.shot{margin:clamp(28px,4vw,40px) 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(14,90,82,.12)}
+figcaption{font-size:14px;color:var(--muted);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.3px}
+h2 .n{color:var(--coral);margin-right:8px}
+p{margin:0 0 14px;max-width:760px}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--teal);background:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.dec{background:var(--soft);border-radius:18px;padding:20px 22px}
+.dec h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.dec p{font-size:16px;margin:0 0 6px;color:#33434c}
+.dec p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tools li{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.tools li small{color:var(--muted)}
+ul.plain{margin:0 0 14px;padding-left:22px;max-width:760px}
+ul.plain li{margin:0 0 6px}
+.cta{background:var(--ink);color:#c9d6dc;padding:clamp(40px,6vw,64px) 0;margin-top:clamp(24px,4vw,40px)}
+.cta h2{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--coral-text);color:#fff}
+.btn.ghost{border:1.5px solid #3a4b55;color:#fff}
+.btn.try{background:var(--teal);color:#fff}
+.btn.try:hover{background:var(--teal2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.challenge{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 22px;margin:18px 0 8px;background:#fff}
+.challenge h3{font-size:19px;margin:0 0 10px}
+.challenge p{font-size:16px;margin:0 0 8px;color:#33434c}
+.challenge p b{color:var(--ink)}
+.lg{font-size:14px;color:var(--muted);margin-left:8px;white-space:normal}
+@media (max-width:600px){table.align{font-size:14px}table.align td,table.align th{padding-left:6px;padding-right:6px;overflow-wrap:anywhere;hyphens:auto}}
+</style>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#work"><span lang="el">← Πίσω στο portfolio</span><span lang="en">← Back to portfolio</span></a>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker"><span lang="el">Παρουσίαση έργου</span><span lang="en">Project overview</span></p>
+    <h1>Inbox Zero Masterclass</h1>
+    <p class="lead"><span lang="el">Ένα ασύγχρονο πρόγραμμα για Outlook και Gmail. Ο εκπαιδευόμενος μαθαίνει να παίρνει μία απόφαση για κάθε μήνυμα και να οργανώνει email, ημερολόγιο και εκκρεμότητες με τα εργαλεία που ήδη χρησιμοποιεί.</span><span lang="en">A self-paced programme on Outlook and Gmail. Learners learn to make one decision per message and to organise email, calendar and tasks with the tools they already use.</span></p>
+    <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill wip"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span></div>
+    <p style="margin:-8px 0 28px"><a class="btn try" href="demo/inbox-zero.html"><span lang="el">▶ Δοκίμασε ένα σενάριο: «Έχεις 12 νέα email»</span><span lang="en">▶ Try a scenario: “You have 12 new emails”</span></a> <span class="lg"><span lang="el">Το σενάριο είναι στα ελληνικά.</span><span lang="en">The scenario is in Greek.</span></span></p>
+    <figure class="shot">
+      <img src="img/inbox-zero.webp" width="800" height="550" alt="Άσκηση σειράς βημάτων στον Rules Wizard του Outlook / Rules Wizard step-ordering exercise">
+      <figcaption><span lang="el">Μία από τις πρώτες διαδραστικές ασκήσεις, σε Articulate Storyline: ο εκπαιδευόμενος βάζει στη σωστή σειρά τα βήματα του Rules Wizard στο Outlook.</span><span lang="en">One of the first interactive exercises, in Articulate Storyline: learners put the steps of Outlook’s Rules Wizard in the right order.</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span><span lang="el">Για ποιον και ποια ανάγκη</span><span lang="en">Who it’s for and what need it meets</span></h2>
+    <p><span lang="el">Για επαγγελματίες που περνούν πολύ χρόνο στο email και θέλουν να οργανώσουν καλύτερα τα εισερχόμενα, το ημερολόγιο και τις καθημερινές τους υποχρεώσεις.</span><span lang="en">For professionals who spend a lot of time on email and want to organise their inbox, calendar and daily tasks better.</span></p>
+    <p><span lang="el">Τα εργαλεία έχουν ήδη τις λειτουργίες που χρειάζονται: κανόνες, φίλτρα, ετικέτες, σημαίες, ημερολόγιο. Αυτό που συνήθως λείπει είναι ένας σταθερός τρόπος να τις χρησιμοποιεί κανείς κάθε μέρα.</span><span lang="en">The tools already have the features people need: rules, filters, labels, flags, a calendar. What’s usually missing is a steady way to use them every day.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span><span lang="el">Στόχοι</span><span lang="en">Goals</span></h2>
+    <p><span lang="el">Στο τέλος του προγράμματος, ο εκπαιδευόμενος μπορεί να:</span><span lang="en">By the end of the programme, learners can:</span></p>
+    <ul class="plain">
+      <li><span lang="el">παίρνει μία από πέντε αποφάσεις για κάθε μήνυμα: διαγραφή, αρχειοθέτηση, ανάθεση, άμεση ενέργεια ή αναβολή με σχέδιο·</span><span lang="en">make one of five decisions for each message: delete, archive, delegate, act now or defer with a plan;</span></li>
+      <li><span lang="el">οργανώνει το Outlook και το Gmail με κανόνες, φίλτρα, ετικέτες και σημαίες·</span><span lang="en">organise Outlook and Gmail with rules, filters, labels and flags;</span></li>
+      <li><span lang="el">χρησιμοποιεί το ημερολόγιο για να προγραμματίζει τη δουλειά που αναβάλλει·</span><span lang="en">use the calendar to schedule the work they put off;</span></li>
+      <li><span lang="el">στήνει ένα δικό του σύστημα διαχείρισης email και χρόνου, που μπορεί να το τηρεί.</span><span lang="en">set up their own system for managing email and time, one they can keep up.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span><span lang="el">Η εκπαιδευτική προσέγγιση</span><span lang="en">The learning approach</span></h2>
+    <ul class="plain">
+      <li><span lang="el"><b>Ένα σύστημα για δύο εργαλεία:</b> οι ίδιες πέντε αποφάσεις και οι ίδιες τέσσερις καταστάσεις εκκρεμοτήτων (ACTION, WAITING, REVIEW, REFERENCE) εφαρμόζονται και στο Outlook και στο Gmail.</span><span lang="en"><b>One system for two tools:</b> the same five decisions and the same four task statuses (ACTION, WAITING, REVIEW, REFERENCE) apply in both Outlook and Gmail.</span></li>
+      <li><span lang="el"><b>Πρώτα η θεωρία, μετά η πράξη:</b> κάθε κεφάλαιο εξηγεί την ιδέα και στη συνέχεια περνά σε παραδείγματα και σενάρια.</span><span lang="en"><b>Theory first, then practice:</b> each chapter explains the idea and then moves on to examples and scenarios.</span></li>
+      <li><span lang="el"><b>Το νέο Outlook ως βασική διαδρομή:</b> το νέο Outlook και το Outlook στο web είναι η κύρια διαδρομή, και το κλασικό Outlook καλύπτεται κι αυτό.</span><span lang="en"><b>New Outlook as the main path:</b> the new Outlook and Outlook on the web are the main path, and classic Outlook is covered as well.</span></li>
+      <li><span lang="el"><b>Απλές εξηγήσεις:</b> για όρους που μπορεί να μην ξέρει ο εκπαιδευόμενος, όπως το Snooze, δίνω μια αναλογία και ένα παράδειγμα.</span><span lang="en"><b>Plain explanations:</b> for terms learners may not know, such as Snooze, I give an analogy and an example.</span></li>
+      <li><span lang="el"><b>Αυτοαξιολογήσεις που θέλουν σκέψη:</b> ερωτήσεις πολλαπλών απαντήσεων και άλλοι τύποι που δεν μαντεύονται εύκολα.</span><span lang="en"><b>Self-checks that take some thought:</b> multiple-response and other question types that are hard to guess.</span></li>
+      <li><span lang="el"><b>AI στην καθημερινή δουλειά:</b> το υλικό δείχνει πού μπορεί να βοηθήσει το AI στη διαχείριση του email.</span><span lang="en"><b>AI in everyday work:</b> the material shows where AI can help with managing email.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span><span lang="el">Ο ρόλος μου</span><span lang="en">My role</span></h2>
+    <p><span lang="el">Σχεδίασα το πρόγραμμα και έγραψα το σύγγραμμα. Φτιάχνω τις διαδραστικές ασκήσεις και αναπτύσσω τις ψηφιακές ενότητες. Στη συγγραφή και στην παραγωγή χρησιμοποιώ εργαλεία AI ως βοήθεια, με δικό μου έλεγχο.</span><span lang="en">I designed the programme and wrote the course text. I build the interactive exercises and develop the digital units. I use AI tools to help with writing and production, and I check the results myself.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span><span lang="el">Articulate και Mindsmith</span><span lang="en">Articulate and Mindsmith</span></h2>
+    <p><span lang="el">Οι πρώτες διαδραστικές ασκήσεις φτιάχτηκαν σε Articulate Storyline, όπως αυτή της εικόνας. Η ανάπτυξη των ενοτήτων συνεχίζεται στο Mindsmith, με παράδοση ως Static SCORM.</span><span lang="en">The first interactive exercises were built in Articulate Storyline, like the one pictured. The units are now being developed in Mindsmith, to be delivered as static SCORM.</span></p>
+    <div class="challenge">
+      <h3><span lang="el">Η βασική πρόκληση</span><span lang="en">The main challenge</span></h3>
+      <p><span lang="el"><b>Η ανάγκη:</b> να μεταφερθούν οι ασκήσεις από το Storyline στο Mindsmith χωρίς να χαθεί η διαδραστικότητα, και να δουλεύουν και με πληκτρολόγιο.</span><span lang="en"><b>The need:</b> to move the exercises from Storyline to Mindsmith without losing interactivity, and to make them work with a keyboard too.</span></p>
+      <p><span lang="el"><b>Τι έκανα:</b> οι λειτουργίες των ασκήσεων ξαναγράφονται ως διαδραστικά στοιχεία HTML μέσα στις σελίδες του Mindsmith. Όπου υπήρχε σύρσιμο με το ποντίκι, μπαίνει εναλλακτική με πληκτρολόγιο. Οι βαθμολογούμενες αξιολογήσεις γίνονται με τα κουίζ του Mindsmith.</span><span lang="en"><b>What I did:</b> the exercises’ functions are being rewritten as interactive HTML elements inside the Mindsmith pages. Where there was drag-and-drop, a keyboard alternative replaces it. Graded assessments use Mindsmith quizzes.</span></p>
+      <p><span lang="el"><b>Γιατί ταίριαζε:</b> έτσι κρατώ τον έλεγχο της αλληλεπίδρασης και της προσβασιμότητας, και ο βαθμός καταγράφεται κανονικά στο LMS μέσα από το κουίζ.</span><span lang="en"><b>Why it fit:</b> this way I keep control of the interaction and accessibility, and the score is recorded in the LMS through the quiz.</span></p>
+      <p><span lang="el"><b>Τι μένει ως περιορισμός:</b> τα διαδραστικά στοιχεία δεν στέλνουν βαθμό στο LMS. Γι’ αυτό λειτουργούν ως εξάσκηση με ανατροφοδότηση, και η βαθμολογία μένει στα κουίζ.</span><span lang="en"><b>What remains a limitation:</b> the interactive elements can’t send a score to the LMS. So they work as practice with feedback, and scoring stays with the quizzes.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span><span lang="el">Τι έχει γίνει και τι αναπτύσσεται</span><span lang="en">What’s done and what’s in progress</span></h2>
+    <ul class="plain">
+      <li><span lang="el"><b>Έχει γίνει:</b> το σύγγραμμα του προγράμματος, για Outlook, Gmail και ημερολόγιο, και οι πρώτες διαδραστικές ασκήσεις σε Articulate.</span><span lang="en"><b>Done:</b> the programme’s course text, covering Outlook, Gmail and calendar, and the first interactive exercises in Articulate.</span></li>
+      <li><span lang="el"><b>Σε εξέλιξη:</b> η ανάπτυξη των ενοτήτων στο Mindsmith και η μεταφορά των ασκήσεων.</span><span lang="en"><b>In progress:</b> building the units in Mindsmith and moving the exercises over.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span><span lang="el">Δοκίμασε ένα δείγμα</span><span lang="en">Try a sample</span></h2>
+    <p><span lang="el">Στο σενάριο «Έχεις 12 νέα email» διαλέγεις μία από τις πέντε αποφάσεις για κάθε μήνυμα και παίρνεις εξήγηση για την καλύτερη επιλογή. Το έφτιαξα ως δείγμα για το portfolio, με βάση τη μέθοδο του προγράμματος. Δεν είναι ενότητα του μαθήματος.</span><span lang="en">In the “You have 12 new emails” scenario you choose one of the five decisions for each message and get an explanation of the best choice. I made it as a portfolio sample, based on the programme’s method. It isn’t a unit from the course.</span></p>
+    <p><a class="btn try" href="demo/inbox-zero.html"><span lang="el">▶ Δοκίμασε το σενάριο</span><span lang="en">▶ Try the scenario</span></a> <span class="lg"><span lang="el">Στα ελληνικά.</span><span lang="en">In Greek.</span></span></p>
+  </section>
+
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <h2><span lang="el">Θέλετε εκπαίδευση στα εργαλεία της ομάδας σας;</span><span lang="en">Want training on your team’s tools?</span></h2>
+    <p><span lang="el">Μπορώ να σχεδιάσω ασύγχρονο μάθημα για εργαλεία και διαδικασίες που ήδη χρησιμοποιείτε.</span><span lang="en">I can design a self-paced course on the tools and processes you already use.</span></p>
+    <div class="row">
+      <a class="btn primary" href="index.html#contact"><span lang="el">Επικοινωνία</span><span lang="en">Get in touch</span></a>
+      <a class="btn ghost" href="index.html#work"><span lang="el">Δείτε κι άλλα μαθήματα</span><span lang="en">See more courses</span></a>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'Inbox Zero Masterclass: project overview — Andreas Voulgaris' : 'Inbox Zero Masterclass: παρουσίαση έργου — Ανδρέας Βούλγαρης';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+</body>
+</html>

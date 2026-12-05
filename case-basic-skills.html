@@ -74,6 +74,11 @@ ul.plain li{margin:0 0 6px}
 .btn.try:hover{background:var(--teal2)}
 .disc{max-width:760px;background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:12px 16px;font-weight:600;color:#5a4300}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.challenge{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 22px;margin:18px 0 8px;background:#fff}
+.challenge h3{font-size:19px;margin:0 0 10px}
+.challenge p{font-size:16px;margin:0 0 8px;color:#33434c}
+.challenge p b{color:var(--ink)}
+.lg{font-size:14px;color:var(--muted);align-self:center}
 </style>
 </head>
 <body class="el">
@@ -95,9 +100,9 @@ ul.plain li{margin:0 0 6px}
   <div class="hero">
     <p class="kicker"><span lang="el">Μελέτη περίπτωσης</span><span lang="en">Case study</span></p>
     <h1><span lang="el">Πώς έφτιαξα το «Βασικές δεξιότητες <span style="white-space:nowrap">Η/Υ</span> με τη βοήθεια του AI»</span><span lang="en">How I made “Basic Computer Skills with the help of AI”</span></h1>
-    <p class="lead"><span lang="el">Ένα ασύγχρονο μάθημα για Excel, Word και Internet-Outlook. Ο στόχος ήταν απλός: ο εκπαιδευόμενος να μάθει κάνοντας, με τον ίδιο τρόπο που θα εξεταστεί.</span><span lang="en">A self-paced course on Excel, Word and Internet-Outlook. The goal was simple: learners should learn by doing, the same way they will be examined.</span></p>
+    <p class="lead"><span lang="el">Ένα ασύγχρονο μάθημα για Excel, Word και Internet-Outlook. Ήθελα ο εκπαιδευόμενος να μάθει κάνοντας, με εργασίες σαν αυτές που θα συναντήσει στην εξέταση.</span><span lang="en">A self-paced course on Excel, Word and Internet-Outlook. I wanted learners to learn by doing, with tasks like the ones they will meet in the exam.</span></p>
     <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
-    <p class="row" style="margin:-8px 0 28px"><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε μια άσκηση</span><span lang="en">▶ Try an exercise</span></a> <a class="btn try" href="demo/mock/"><span lang="el">▶ Δοκίμασε ένα mini mock test</span><span lang="en">▶ Try a mini mock test</span></a></p>
+    <p class="row" style="margin:-8px 0 28px"><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε μια άσκηση</span><span lang="en">▶ Try an exercise</span></a> <a class="btn try" href="demo/mock/"><span lang="el">▶ Δοκίμασε ένα mini mock test</span><span lang="en">▶ Try a mini mock test</span></a> <span class="lg"><span lang="el">Τα δείγματα είναι στα ελληνικά.</span><span lang="en">The samples are in Greek.</span></span></p>
     <ul class="facts">
       <li><b>3</b><span lang="el">ενότητες: Excel, Word, Internet-Outlook</span><span lang="en">units: Excel, Word, Internet-Outlook</span></li>
       <li><b>100</b><span lang="el">ώρες, μαζί με τεστ και εργαστήρια</span><span lang="en">hours, including tests and labs</span></li>
@@ -113,7 +118,7 @@ ul.plain li{margin:0 0 6px}
   <section>
     <h2><span class="n">1</span><span lang="el">Για ποιον και ποιο πρόβλημα λύνει</span><span lang="en">Who it’s for and what problem it solves</span></h2>
     <p><span lang="el">Για ενήλικες που χρειάζονται πιστοποίηση γνώσεων υπολογιστή για τον ΑΣΕΠ: μαθητές, φοιτητές, εργαζόμενους, ανέργους, και όποιον ξεκινά από το μηδέν.</span><span lang="en">For adults who need a computer-skills certificate for public-sector hiring in Greece (ASEP): students, employees, job seekers, and anyone starting from zero.</span></p>
-    <p><span lang="el">Η εξέταση είναι πρακτική. Δεν ρωτά θεωρία, σου ζητά να το κάνεις. Πολλοί ξέρουν τα βασικά αλλά «παγώνουν» στο Excel. Χρειάζονταν εξάσκηση στην πράξη, όχι άλλο κείμενο να διαβάσουν.</span><span lang="en">The exam is practical. It doesn’t ask about theory; it asks you to do the task. Many people know the basics but freeze in Excel. They needed hands-on practice, not more text to read.</span></p>
+    <p><span lang="el">Η εξέταση είναι πρακτική: σου ζητά να κάνεις την εργασία στο πρόγραμμα. Πολλοί ξέρουν τα βασικά αλλά «παγώνουν» στο Excel. Χρειάζονταν περισσότερη εξάσκηση στην πράξη.</span><span lang="en">The exam is practical: it asks you to do the task in the software. Many people know the basics but freeze in Excel. They needed more hands-on practice.</span></p>
   </section>
 
   <section>
@@ -132,12 +137,19 @@ ul.plain li{margin:0 0 6px}
 
   <section>
     <h2><span class="n">3</span><span lang="el">Σχεδιαστικές αποφάσεις και γιατί</span><span lang="en">Design decisions and why</span></h2>
-    <p><span lang="el">Η βασική αρχή: ο εκπαιδευόμενος μαθαίνει με τον τρόπο που θα εξεταστεί.</span><span lang="en">The core principle: learners learn the way they will be examined.</span></p>
+    <p><span lang="el">Η βασική αρχή: ο εκπαιδευόμενος εξασκείται σε εργασίες σαν αυτές της εξέτασης.</span><span lang="en">The core principle: learners practise on tasks like the ones in the exam.</span></p>
+    <div class="challenge">
+      <h3><span lang="el">Η βασική πρόκληση</span><span lang="en">The main challenge</span></h3>
+      <p><span lang="el"><b>Η ανάγκη:</b> οι εκπαιδευόμενοι έπρεπε να εξασκηθούν στο ελληνικό Excel, αλλά πολλοί δεν έχουν εγκατεστημένο Office ή μαθαίνουν από το κινητό. Χρειάζονταν επίσης να βλέπουν αμέσως αν η απάντησή τους είναι σωστή.</span><span lang="en"><b>The need:</b> learners had to practise in Greek Excel, but many don’t have Office installed or study on their phone. They also needed to see right away whether their answer was right.</span></p>
+      <p><span lang="el"><b>Τι έκανα:</b> έφτιαξα ένα μίνι-Excel σε HTML και JavaScript, με τις ελληνικές εντολές και διαδρομές του Microsoft 365, και το έβαλα μέσα στις σελίδες του Mindsmith.</span><span lang="en"><b>What I did:</b> I built a mini Excel in HTML and JavaScript, with the Greek commands and paths of Microsoft 365, and placed it inside the Mindsmith pages.</span></p>
+      <p><span lang="el"><b>Γιατί ταίριαζε:</b> ο εκπαιδευόμενος γράφει πραγματικούς τύπους από οποιαδήποτε συσκευή και, όταν κάνει λάθος, βλέπει τι συνέβη και πώς διορθώνεται.</span><span lang="en"><b>Why it fit:</b> learners type real formulas on any device and, when they get something wrong, see what happened and how to fix it.</span></p>
+      <p><span lang="el"><b>Τι μένει ως περιορισμός:</b> η προσομοίωση καλύπτει τις εντολές που χρειάζεται κάθε μάθημα και όχι όλο το Excel. Γι’ αυτό υπάρχει και η άσκηση στο δικό σου αρχείο. Οι προσομοιώσεις φορτώνουν από εξωτερική φιλοξενία, οπότε χρειάζεται σύνδεση στο Internet.</span><span lang="en"><b>What remains a limitation:</b> the simulation covers the commands each lesson needs, not all of Excel. That’s why there is also an exercise in your own file. The simulations load from external hosting, so an internet connection is needed.</span></p>
+    </div>
     <div class="decisions">
       <div class="dec">
         <h3><span lang="el">Ίδιες εντολές με το ελληνικό Office</span><span lang="en">The same commands as Greek Office</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> οι προσομοιώσεις ακολουθούν τις πραγματικές ελληνικές εντολές και διαδρομές του Microsoft 365.</span><span lang="en"><b>Decision:</b> simulations follow the real Greek commands and paths of Microsoft 365.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> ό,τι βλέπει στο μάθημα, το ξαναβλέπει στην εξέταση.</span><span lang="en"><b>Why:</b> what they see in the course is what they see in the exam.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος συνηθίζει τις ονομασίες και τις διαδρομές που θα βρει στο ελληνικό Excel.</span><span lang="en"><b>Why:</b> learners get used to the names and paths they will find in Greek Excel.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Δες, δοκίμασε, μόνος σου</span><span lang="en">Watch, try, do it alone</span></h3>
@@ -150,24 +162,19 @@ ul.plain li{margin:0 0 6px}
         <p><span lang="el"><b>Γιατί:</b> ο ενήλικας δοκιμάζει χωρίς φόβο, και το λάθος γίνεται μάθηση.</span><span lang="en"><b>Why:</b> adults can try without fear, and a mistake becomes learning.</span></p>
       </div>
       <div class="dec">
-        <h3><span lang="el">Μίνι-Excel μέσα στο μάθημα</span><span lang="en">A mini Excel inside the lesson</span></h3>
-        <p><span lang="el"><b>Απόφαση:</b> ο εκπαιδευόμενος γράφει αληθινούς τύπους, που ελέγχονται αμέσως, ακόμα και από το κινητό.</span><span lang="en"><b>Decision:</b> learners type real formulas that are checked instantly, even on a phone.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> εξάσκηση χωρίς να χρειάζεται εγκατεστημένο Office.</span><span lang="en"><b>Why:</b> practice without needing Office installed.</span></p>
-      </div>
-      <div class="dec">
         <h3><span lang="el">AI βοηθός που δεν λύνει για σένα</span><span lang="en">An AI helper that doesn’t do it for you</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> σε κάθε μάθημα, μια σελίδα «Άσκηση με AI» δείχνει πώς να ζητάς από Copilot, ChatGPT ή Claude να σε ρωτά και να σε διορθώνει.</span><span lang="en"><b>Decision:</b> each lesson has a “Practise with AI” page showing how to ask Copilot, ChatGPT or Claude to quiz and correct you.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> το AI στηρίζει τη μάθηση, δεν την αντικαθιστά.</span><span lang="en"><b>Why:</b> AI supports learning rather than replacing it.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος χρησιμοποιεί το AI για να εξασκηθεί και να διορθωθεί, και τη λύση τη βρίσκει ο ίδιος.</span><span lang="en"><b>Why:</b> learners use AI to practise and get corrected, and find the answer themselves.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Τεστ σαν την εξέταση, από το σπίτι</span><span lang="en">Exam-like tests from home</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> πέντε τεστ ανά ενότητα στον browser, με χρονόμετρο, χωρίς αγορά ή εγκατάσταση Office. Στο τέλος, αναφορά λαθών και εργαστήρια.</span><span lang="en"><b>Decision:</b> five timed tests per unit in the browser, with no Office to buy or install. At the end, a report of mistakes and labs to work on them.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος ξέρει πότε είναι έτοιμος.</span><span lang="en"><b>Why:</b> learners know when they are ready.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος βλέπει πού βρίσκεται και τι θέλει ακόμα εξάσκηση.</span><span lang="en"><b>Why:</b> learners see where they stand and what still needs practice.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Έλεγχος του δικού σου αρχείου</span><span lang="en">Check your own file</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> ο εκπαιδευόμενος λύνει και στο δικό του Excel ή Word και ελέγχει το αρχείο του. Το αρχείο δεν ανεβαίνει πουθενά.</span><span lang="en"><b>Decision:</b> learners can also work in their own Excel or Word and check the file. The file isn’t uploaded anywhere.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> σύνδεση με τα πραγματικά προγράμματα, με σεβασμό στην ιδιωτικότητα.</span><span lang="en"><b>Why:</b> a link to the real software, with respect for privacy.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος δουλεύει και στο πραγματικό πρόγραμμα, και το αρχείο του μένει στον υπολογιστή του.</span><span lang="en"><b>Why:</b> learners also work in the real software, and their file stays on their computer.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Προσβασιμότητα και κινητό</span><span lang="en">Accessibility and mobile</span></h3>
@@ -189,20 +196,22 @@ ul.plain li{margin:0 0 6px}
       </tbody>
     </table>
     <p class="muted"><span lang="el">Το mini mock test έχει 5 αντιπροσωπευτικές εργασίες Excel και διαρκεί 10 λεπτά. Στο τέλος δείχνει τις σωστές και τις λανθασμένες εργασίες, ανάλυση για κάθε απάντηση και πρόταση επανάληψης.</span><span lang="en">The mini mock test has 5 representative Excel tasks and lasts 10 minutes. At the end it shows the correct and incorrect tasks, an analysis of each answer and what to review.</span></p>
+    <p><span lang="el">Για την άσκηση SUM και AVERAGE έχω ετοιμάσει και ένα <a href="sample-docs.html">δείγμα τεκμηρίωσης</a>: storyboard και δελτίο ελέγχου πριν από την παράδοση.</span><span lang="en">For the SUM and AVERAGE exercise I have also put together a <a href="sample-docs.html">documentation sample</a>: a storyboard and a pre-delivery checklist.</span></p>
     <p class="disc" role="note"><span lang="el">Ανεξάρτητο εκπαιδευτικό δείγμα προετοιμασίας. Δεν αποτελεί επίσημη εξέταση ή υλικό φορέα πιστοποίησης.</span><span lang="en">An independent educational preparation sample. It is not an official exam or material from a certification body.</span></p>
   </section>
 
   <section>
-    <h2><span class="n">5</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
+    <h2><span class="n">5</span><span lang="el">Ο ρόλος μου και τα εργαλεία</span><span lang="en">My role and the tools</span></h2>
+    <p><span lang="el">Σχεδίασα το μάθημα και τους στόχους του, έγραψα το περιεχόμενο, ανέπτυξα τα μαθήματα στο Mindsmith και τις προσομοιώσεις σε HTML και JavaScript, έφτιαξα τα τεστ εξάσκησης και έκανα τους ελέγχους πριν από την παράδοση. Στην παραγωγή βοήθησαν το ChatGPT και το Claude, και για την αφήγηση χρησιμοποίησα το Cartesia.</span><span lang="en">I designed the course and its goals, wrote the content, built the lessons in Mindsmith and the simulations in HTML and JavaScript, made the practice tests and ran the checks before delivery. ChatGPT and Claude helped with production, and I used Cartesia for narration.</span></p>
     <ul class="tools">
       <li>Mindsmith <small lang="el">· συγγραφή μαθήματος</small><small lang="en">· course authoring</small></li>
       <li>HTML / JavaScript <small lang="el">· προσομοιώσεις</small><small lang="en">· simulations</small></li>
-      <li>Static SCORM <small lang="el">· λειτουργεί σε κάθε LMS</small><small lang="en">· runs in any LMS</small></li>
+      <li>Static SCORM <small lang="el">· πακέτο για το LMS</small><small lang="en">· package for the LMS</small></li>
       <li>Cloudflare <small lang="el">· φιλοξενία προσομοιώσεων</small><small lang="en">· simulation hosting</small></li>
       <li>ChatGPT, Claude <small lang="el">· βοήθεια στην παραγωγή</small><small lang="en">· production support</small></li>
       <li>Cartesia <small lang="el">· αφήγηση</small><small lang="en">· narration</small></li>
     </ul>
-    <p class="muted" style="margin-top:16px"><span lang="el">Το μάθημα παραδίδεται ως Static SCORM, ώστε να ανεβαίνει σε πλατφόρμες που δεν δέχονται ζωντανή σύνδεση.</span><span lang="en">The course ships as static SCORM, so it can run on platforms that don’t allow a live connection.</span></p>
+    <p class="muted" style="margin-top:16px"><span lang="el">Το μάθημα παραδίδεται ως Static SCORM: το περιεχόμενο του Mindsmith είναι μέσα στο πακέτο, γιατί οι πλατφόρμες για τις οποίες σχεδιάστηκε δεν δέχονται πακέτα με ζωντανή σύνδεση (Dynamic SCORM). Οι προσομοιώσεις όμως φορτώνουν από το Cloudflare, οπότε χρειάζεται σύνδεση στο Internet. Τη λειτουργία σε κάθε νέα πλατφόρμα την ελέγχω με δοκιμαστικό ανέβασμα.</span><span lang="en">The course ships as static SCORM: the Mindsmith content sits inside the package, because the platforms it was designed for don’t accept packages that need a live connection (dynamic SCORM). The simulations, however, load from Cloudflare, so an internet connection is needed. I check how it runs on each new platform with a test upload.</span></p>
   </section>
 
   <section>

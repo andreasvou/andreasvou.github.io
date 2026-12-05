@@ -73,6 +73,11 @@ ul.plain li{margin:0 0 6px}
 .btn.try{background:var(--teal);color:#fff}
 .btn.try:hover{background:var(--teal2)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.challenge{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 22px;margin:18px 0 8px;background:#fff}
+.challenge h3{font-size:19px;margin:0 0 10px}
+.challenge p{font-size:16px;margin:0 0 8px;color:#33434c}
+.challenge p b{color:var(--ink)}
+.lg{font-size:14px;color:var(--muted);margin-left:8px;white-space:normal}
 @media (max-width:600px){table.align{font-size:14px}table.align td,table.align th{padding-left:6px;padding-right:6px;overflow-wrap:anywhere;hyphens:auto}}
 </style>
 </head>
@@ -96,7 +101,7 @@ ul.plain li{margin:0 0 6px}
     <h1><span lang="el">Πώς σχεδίασα το «Εισαγωγή στη Σύγχρονη Τεχνητή Νοημοσύνη»</span><span lang="en">How I designed “Introduction to Modern Artificial Intelligence”</span></h1>
     <p class="lead"><span lang="el">Ένα ασύγχρονο πρόγραμμα για ενήλικες χωρίς τεχνικό υπόβαθρο. Κάθε έννοια συνδέεται με ένα παράδειγμα και μια δραστηριότητα, ώστε ο εκπαιδευόμενος να καταλαβαίνει πώς και πότε μπορεί να χρησιμοποιήσει το AI.</span><span lang="en">A self-paced programme for adults with no technical background. Every concept is tied to an example and an activity, so learners understand how and when they can use AI.</span></p>
     <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
-    <p style="margin:-8px 0 28px"><a class="btn try" href="demo/ai-activity.html"><span lang="el">▶ Δοκίμασε μια δραστηριότητα</span><span lang="en">▶ Try an activity</span></a></p>
+    <p style="margin:-8px 0 28px"><a class="btn try" href="demo/ai-activity.html"><span lang="el">▶ Δοκίμασε μια δραστηριότητα</span><span lang="en">▶ Try an activity</span></a> <span class="lg"><span lang="el">Η δραστηριότητα είναι στα ελληνικά.</span><span lang="en">The activity is in Greek.</span></span></p>
     <ul class="facts">
       <li><b>12</b><span lang="el">ενότητες, συν το Καλωσόρισμα</span><span lang="en">units, plus a Welcome lesson</span></li>
       <li><b>32,5</b><span lang="el">ώρες ασύγχρονης μάθησης</span><span lang="en">hours of self-paced learning</span></li>
@@ -181,16 +186,23 @@ ul.plain li{margin:0 0 6px}
 
   <section>
     <h2><span class="n">6</span><span lang="el">Σχεδιαστικές αποφάσεις και γιατί</span><span lang="en">Design decisions and why</span></h2>
+    <div class="challenge">
+      <h3><span lang="el">Η βασική πρόκληση</span><span lang="en">The main challenge</span></h3>
+      <p><span lang="el"><b>Η ανάγκη:</b> ήθελα οι εκπαιδευόμενοι να δουν στην πράξη πώς συμπεριφέρεται ένα chatbot, για παράδειγμα πώς «επινοεί» στοιχεία. Ένα ζωντανό εργαλείο όμως δίνει κάθε φορά άλλη απάντηση και θέλει λογαριασμό. Επιπλέον, το πρόγραμμα παραδίδεται ως Static SCORM, όπου δεν λειτουργούν τα στοιχεία του Mindsmith που χρειάζονται ζωντανή σύνδεση, όπως η συνομιλία με AI.</span><span lang="en"><b>The need:</b> I wanted learners to see for themselves how a chatbot behaves, for example how it “makes up” facts. A live tool, though, gives a different answer every time and needs an account. On top of that, the programme ships as static SCORM, where Mindsmith features that need a live connection, such as AI conversation, don’t work.</span></p>
+      <p><span lang="el"><b>Τι έκανα:</b> έφτιαξα τις δραστηριότητες ως προσομοιώσεις με σταθερό περιεχόμενο, σε HTML και JavaScript, και άφησα τη χρήση πραγματικού εργαλείου για τις Ενότητες 4 και 12.</span><span lang="en"><b>What I did:</b> I built the activities as fixed-content simulations in HTML and JavaScript, and kept real tool use for Units 4 and 12.</span></p>
+      <p><span lang="el"><b>Γιατί ταίριαζε:</b> όλοι βλέπουν το ίδιο φαινόμενο και μπορώ να γράψω ανατροφοδότηση για κάθε περίπτωση.</span><span lang="en"><b>Why it fit:</b> everyone sees the same thing happen, and I can write feedback for every case.</span></p>
+      <p><span lang="el"><b>Τι μένει ως περιορισμός:</b> η προσομοίωση δεν δείχνει πόσο αλλάζουν οι απαντήσεις ενός πραγματικού εργαλείου. Αυτό το συναντούν οι εκπαιδευόμενοι στις Ενότητες 4 και 12. Οι δραστηριότητες φορτώνουν από εξωτερική φιλοξενία, οπότε χρειάζεται σύνδεση στο Internet.</span><span lang="en"><b>What remains a limitation:</b> a simulation can’t show how much a real tool’s answers vary. Learners meet that in Units 4 and 12. The activities load from external hosting, so an internet connection is needed.</span></p>
+    </div>
     <div class="decisions">
       <div class="dec">
         <h3><span lang="el">Προσομοίωση αντί για ζωντανό chatbot</span><span lang="en">A simulation instead of a live chatbot</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> δραστηριότητες όπως «Πιάσε την παραίσθηση» και «Η επόμενη λέξη» είναι προσομοιώσεις με σταθερό περιεχόμενο.</span><span lang="en"><b>Decision:</b> activities such as “Catch the hallucination” and “The next word” are simulations with fixed content.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> όλοι βλέπουν το ίδιο φαινόμενο, μπορούν να κάνουν λάθος χωρίς κόστος και βλέπουν «μέσα» στη μηχανή. Δεν χρειάζεται λογαριασμός και το πακέτο λειτουργεί σε κάθε πλατφόρμα.</span><span lang="en"><b>Why:</b> everyone sees the same thing happen, mistakes cost nothing, and learners get to see “inside” the machine. No account is needed and the package runs on any platform.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> μπορούν να κάνουν λάθος χωρίς κόστος και να δουν τι συμβαίνει «μέσα» στη μηχανή, χωρίς λογαριασμό σε εργαλείο AI.</span><span lang="en"><b>Why:</b> mistakes cost nothing, learners get to see what happens “inside” the machine, and no AI account is needed.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Σύγκριση απαντήσεων</span><span lang="en">Comparing answers</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> στη «Μετάφραση με και χωρίς πλαίσιο» και στο «Δοκιμαστήριο prompt» ο εκπαιδευόμενος βλέπει δίπλα δίπλα δύο εκδοχές.</span><span lang="en"><b>Decision:</b> in “Translation with and without context” and the “Prompt test bench”, learners see two versions side by side.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> η διαφορά που κάνει μια καλή οδηγία φαίνεται, δεν χρειάζεται να περιγραφεί.</span><span lang="en"><b>Why:</b> the difference a good instruction makes is visible; it doesn’t need describing.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> ο εκπαιδευόμενος βλέπει μόνος του τη διαφορά που κάνει μια καλή οδηγία.</span><span lang="en"><b>Why:</b> learners see for themselves the difference a good instruction makes.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Άσκηση εφαρμογής στο τέλος</span><span lang="en">An applied task at the end</span></h3>
@@ -200,7 +212,7 @@ ul.plain li{margin:0 0 6px}
       <div class="dec">
         <h3><span lang="el">Ο εκπαιδευόμενος ως κριτής</span><span lang="en">The learner as judge</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> στην Ενότητα 11 ο εκπαιδευόμενος αποφασίζει αν ένα μήνυμα είναι ύποπτο και δικάζει έναν αλγόριθμο.</span><span lang="en"><b>Decision:</b> in Unit 11, learners decide whether a message is suspicious and put an algorithm on trial.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> η κριτική σκέψη χτίζεται με αποφάσεις, όχι με λίστες κανόνων.</span><span lang="en"><b>Why:</b> critical thinking is built through decisions, not lists of rules.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> η κριτική σκέψη χτίζεται όταν παίρνεις αποφάσεις και βλέπεις τις συνέπειές τους.</span><span lang="en"><b>Why:</b> critical thinking grows when you make decisions and see what follows from them.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Μια ιστορία που δένει το πρόγραμμα</span><span lang="en">A story that ties it together</span></h3>
@@ -215,7 +227,7 @@ ul.plain li{margin:0 0 6px}
       <div class="dec">
         <h3><span lang="el">Απλά ελληνικά και προσβασιμότητα</span><span lang="en">Plain Greek and accessibility</span></h3>
         <p><span lang="el"><b>Απόφαση:</b> φυσική, απλή γλώσσα, Γλωσσάρι AI σε κάθε ενότητα, δραστηριότητες που δουλεύουν με πληκτρολόγιο και έχουν εναλλακτικό κείμενο.</span><span lang="en"><b>Decision:</b> natural, plain language, an AI Glossary in every unit, and activities that work with a keyboard and have alternative text.</span></p>
-        <p><span lang="el"><b>Γιατί:</b> το πρόγραμμα απευθύνεται σε όλους, όχι μόνο σε όσους ξέρουν ήδη τεχνολογία.</span><span lang="en"><b>Why:</b> the programme is for everyone, not only people who already know tech.</span></p>
+        <p><span lang="el"><b>Γιατί:</b> το πρόγραμμα απευθύνεται και σε ανθρώπους χωρίς τεχνικές γνώσεις.</span><span lang="en"><b>Why:</b> the programme is also meant for people with no technical background.</span></p>
       </div>
       <div class="dec">
         <h3><span lang="el">Αξιολόγηση χωρίς άγχος, με σαφή βάση</span><span lang="en">Low-pressure checks, a clear pass mark</span></h3>
@@ -254,15 +266,15 @@ ul.plain li{margin:0 0 6px}
       <li>Mindsmith <small lang="el">· συγγραφή και κουίζ</small><small lang="en">· authoring and quizzes</small></li>
       <li>HTML / CSS / JavaScript <small lang="el">· διαδραστικές δραστηριότητες</small><small lang="en">· interactive activities</small></li>
       <li>Cloudflare Workers <small lang="el">· φιλοξενία δραστηριοτήτων</small><small lang="en">· activity hosting</small></li>
-      <li>SCORM 1.2 (static) <small lang="el">· λειτουργεί σε κάθε LMS</small><small lang="en">· runs in any LMS</small></li>
+      <li>SCORM 1.2 (static) <small lang="el">· πακέτο για το LMS</small><small lang="en">· package for the LMS</small></li>
     </ul>
-    <p class="muted" style="margin-top:16px"><span lang="el">Οι δραστηριότητες φιλοξενούνται σε Cloudflare Workers και μπαίνουν στις σελίδες του Mindsmith ως embeds. Όλο το πρόγραμμα παραδίδεται ως ένα πακέτο SCORM 1.2.</span><span lang="en">The activities are hosted on Cloudflare Workers and embedded in the Mindsmith pages. The whole programme ships as a single SCORM 1.2 package.</span></p>
+    <p class="muted" style="margin-top:16px"><span lang="el">Οι δραστηριότητες φιλοξενούνται σε Cloudflare Workers και μπαίνουν στις σελίδες του Mindsmith ως embeds. Όλο το πρόγραμμα παραδίδεται ως ένα πακέτο SCORM 1.2. Το πακέτο το ανεβάζει ο φορέας στο LMS του. Για να φορτώσουν οι δραστηριότητες χρειάζεται σύνδεση στο Internet, και η συμβατότητα με κάθε πλατφόρμα ελέγχεται με δοκιμαστικό ανέβασμα.</span><span lang="en">The activities are hosted on Cloudflare Workers and embedded in the Mindsmith pages. The whole programme ships as a single SCORM 1.2 package, which the provider uploads to their LMS. The activities need an internet connection to load, and compatibility with each platform is checked with a test upload.</span></p>
   </section>
 
   <section>
     <h2><span class="n">9</span><span lang="el">Ένα μάθημα, διαφορετικές δυνατότητες αξιοποίησης</span><span lang="en">One course, several ways to use it</span></h2>
     <p><span lang="el">Επιλεγμένες θεματικές του προγράμματος μπορούν να αναπτυχθούν σε ξεχωριστά, αυτοτελή μαθήματα, με δικούς τους μαθησιακούς στόχους, δραστηριότητες και αξιολόγηση. Έτσι, το περιεχόμενο προσαρμόζεται σε διαφορετικά κοινά και εκπαιδευτικές ανάγκες.</span><span lang="en">Selected topics from the programme can be developed into separate, standalone courses, with their own learning goals, activities and assessment. This way the content adapts to different audiences and learning needs.</span></p>
-    <p><span lang="el">Ένα αυτοτελές μάθημα δεν είναι απλό «κόψιμο» ενοτήτων: στέκεται μόνο του, χωρίς να προϋποθέτει ότι κάποιος παρακολούθησε το αρχικό πρόγραμμα.</span><span lang="en">A standalone course is not just a few units cut out: it stands on its own, without assuming anyone has taken the original programme.</span></p>
+    <p><span lang="el">Για να σταθεί μόνο του ένα τέτοιο μάθημα, ξαναγράφω την εισαγωγή, τα παραδείγματα και την αξιολόγηση, ώστε να μη χρειάζεται κάποιος να έχει παρακολουθήσει το αρχικό πρόγραμμα.</span><span lang="en">For such a course to stand on its own, I rewrite the introduction, examples and assessment, so nobody needs to have taken the original programme.</span></p>
     <p><span lang="el">Υπάρχει επίσης δυνατότητα αξιοποίησης και προσαρμογής της υπάρχουσας ύλης για επιδοτούμενα προγράμματα κατάρτισης, μετά από έλεγχο των απαιτήσεων της εκάστοτε πρόσκλησης και συμπλήρωση του υλικού όπου χρειάζεται.</span><span lang="en">The existing material can also be used and adapted for funded training programmes, after checking the requirements of each call and adding material where needed.</span></p>
   </section>
 

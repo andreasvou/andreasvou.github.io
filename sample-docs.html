@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Δείγμα τεκμηρίωσης: storyboard και δελτίο ελέγχου — Ανδρέας Βούλγαρης</title>
+<meta name="description" content="Υπόδειγμα τεκμηρίωσης για το portfolio: storyboard και δελτίο ελέγχου για μια άσκηση Excel. Portfolio documentation sample: storyboard and pre-delivery checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f2f7f5; --mint:#e3f1ec; --ink:#16232b; --muted:#56656e;
+  --teal:#0e5a52; --teal2:#12786d; --coral:#e2603f;--coral-text:#c4472a; --line:#e2ebe8;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{font:600 14px var(--font);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
+.note-box{background:#fff8e6;border:1px solid #f1dfae;border-radius:14px;padding:14px 18px;font-size:16px;margin:0 0 24px;max-width:760px}
+.st-ok{color:#1d6b3a;font-weight:700}
+.st-no{color:#8a5a00;font-weight:700}
+table.sb td:first-child{font-weight:700;color:var(--teal);white-space:nowrap}
+@media (max-width:700px){table.sb,table.sb tbody,table.sb tr,table.sb td{display:block;width:100%}table.sb thead{display:none}table.sb tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 0}table.sb td{border:0;padding:6px 12px}table.sb td[data-h]::before{content:attr(data-h);display:block;font-size:13px;color:var(--muted);font-weight:600}body.en table.sb td[data-hen]::before{content:attr(data-hen)}}
+.pill.done{background:#dff3e6;color:#1d6b3a;border-color:#c6e7d1}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--teal);font-weight:800}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.shot{margin:clamp(28px,4vw,40px) 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(14,90,82,.12)}
+figcaption{font-size:14px;color:var(--muted);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.3px}
+h2 .n{color:var(--coral);margin-right:8px}
+p{margin:0 0 14px;max-width:760px}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--teal);background:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.dec{background:var(--soft);border-radius:18px;padding:20px 22px}
+.dec h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.dec p{font-size:16px;margin:0 0 6px;color:#33434c}
+.dec p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tools li{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.tools li small{color:var(--muted)}
+ul.plain{margin:0 0 14px;padding-left:22px;max-width:760px}
+ul.plain li{margin:0 0 6px}
+.cta{background:var(--ink);color:#c9d6dc;padding:clamp(40px,6vw,64px) 0;margin-top:clamp(24px,4vw,40px)}
+.cta h2{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--coral-text);color:#fff}
+.btn.ghost{border:1.5px solid #3a4b55;color:#fff}
+.btn.try{background:var(--teal);color:#fff}
+.btn.try:hover{background:var(--teal2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.challenge{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 22px;margin:18px 0 8px;background:#fff}
+.challenge h3{font-size:19px;margin:0 0 10px}
+.challenge p{font-size:16px;margin:0 0 8px;color:#33434c}
+.challenge p b{color:var(--ink)}
+.lg{font-size:14px;color:var(--muted);margin-left:8px;white-space:normal}
+@media (max-width:600px){table.align{font-size:14px}table.align td,table.align th{padding-left:6px;padding-right:6px;overflow-wrap:anywhere;hyphens:auto}}
+</style>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#work"><span lang="el">← Πίσω στο portfolio</span><span lang="en">← Back to portfolio</span></a>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker"><span lang="el">Δείγμα τεκμηρίωσης</span><span lang="en">Documentation sample</span></p>
+    <h1><span lang="el">Storyboard και δελτίο ελέγχου για μια άσκηση Excel</span><span lang="en">Storyboard and checklist for an Excel exercise</span></h1>
+    <p class="note-box" role="note"><span lang="el"><b>Υπόδειγμα τεκμηρίωσης για το portfolio.</b> Δεν είναι παραδοτέο πελάτη. Δείχνει πώς τεκμηριώνω μια δραστηριότητα, με βάση την άσκηση «SUM και AVERAGE» του μαθήματος «Βασικές δεξιότητες Η/Υ», που μπορείτε να δοκιμάσετε στο portfolio.</span><span lang="en"><b>A documentation template for the portfolio.</b> It is not a client deliverable. It shows how I document an activity, using the “SUM and AVERAGE” exercise from the “Basic Computer Skills” course, which you can try in the portfolio.</span></p>
+    <p><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε την άσκηση</span><span lang="en">▶ Try the exercise</span></a> <span class="lg"><span lang="el">Η άσκηση είναι στα ελληνικά.</span><span lang="en">The exercise is in Greek.</span></span></p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span><span lang="el">Η δραστηριότητα</span><span lang="en">The activity</span></h2>
+    <p><span lang="el"><b>Στόχος:</b> ο εκπαιδευόμενος υπολογίζει σύνολα και μέσους όρους με SUM, AVERAGE και Αυτόματη άθροιση, και ελέγχει την περιοχή που προτείνει το Excel πριν δεχτεί τον τύπο.</span><span lang="en"><b>Goal:</b> learners work out totals and averages with SUM, AVERAGE and AutoSum, and check the range Excel suggests before accepting the formula.</span></p>
+    <p><span lang="el"><b>Ροή:</b> πέντε αποστολές πάνω στο ίδιο φύλλο βαθμολογιών. Κάθε αποστολή χτίζει πάνω στην προηγούμενη.</span><span lang="en"><b>Flow:</b> five missions on the same mark sheet. Each mission builds on the one before.</span></p>
+    <table>
+      <thead><tr><th><span lang="el">Αποστολή</span><span lang="en">Mission</span></th><th><span lang="el">Τι εξασκεί</span><span lang="en">What it practises</span></th></tr></thead>
+      <tbody>
+        <tr><td>1. <span lang="el">Σύνολο κάθε υποψηφίου</span><span lang="en">Each candidate’s total</span></td><td><span lang="el">SUM και αντιγραφή με τη λαβή</span><span lang="en">SUM and copying with the fill handle</span></td></tr>
+        <tr><td>2. <span lang="el">Μέσος όρος</span><span lang="en">Average</span></td><td><span lang="el">AVERAGE</span><span lang="en">AVERAGE</span></td></tr>
+        <tr><td>3. <span lang="el">Το κενό κελί</span><span lang="en">The empty cell</span></td><td><span lang="el">Τι κάνει η AVERAGE με ένα κενό κελί</span><span lang="en">What AVERAGE does with an empty cell</span></td></tr>
+        <tr><td>4. <span lang="el">Αυτόματη άθροιση</span><span lang="en">AutoSum</span></td><td><span lang="el">Το κουμπί Σ και η συντόμευση Alt+=</span><span lang="en">The Σ button and the Alt+= shortcut</span></td></tr>
+        <tr><td>5. <span lang="el">Έλεγξε την περιοχή</span><span lang="en">Check the range</span></td><td><span lang="el">Έλεγχος της περιοχής πριν από το Enter</span><span lang="en">Checking the range before pressing Enter</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span><span lang="el">Storyboard: Αποστολή 5, «Έλεγξε την περιοχή»</span><span lang="en">Storyboard: Mission 5, “Check the range”</span></h2>
+    <p class="muted"><span lang="el">Τα κείμενα σε εισαγωγικά είναι αυτά που βλέπει ο εκπαιδευόμενος στην άσκηση.</span><span lang="en">Text in quotation marks is what learners see in the exercise.</span></p>
+    <table class="sb">
+      <thead><tr><th><span lang="el">Βήμα</span><span lang="en">Step</span></th><th><span lang="el">Τι βλέπει ο εκπαιδευόμενος</span><span lang="en">What the learner sees</span></th><th><span lang="el">Τι κάνει</span><span lang="en">What they do</span></th><th><span lang="el">Ανατροφοδότηση</span><span lang="en">Feedback</span></th></tr></thead>
+      <tbody>
+        <tr><td data-h="Βήμα" data-hen="Step"><span lang="el">1. Οδηγία</span><span lang="en">1. Instruction</span></td><td data-h="Τι βλέπει ο εκπαιδευόμενος" data-hen="What the learner sees"><span lang="el">«Στο B15 βγάλε τον μέσο όρο όλων στο Word. Μπορείς από Σ ▾ → Μέσος όρος, αλλά έλεγξε την περιοχή πριν πατήσεις Enter.»</span><span lang="en">“In B15, work out the average of everyone’s Word marks. You can use Σ ▾ → Average, but check the range before you press Enter.” (shown in Greek)</span></td><td data-h="Τι κάνει" data-hen="What they do"><span lang="el">Επιλέγει το B15 και ανοίγει το Σ ▾ → Μέσος όρος.</span><span lang="en">Selects B15 and opens Σ ▾ → Average.</span></td><td data-h="Ανατροφοδότηση" data-hen="Feedback"><span lang="el">—</span><span lang="en">—</span></td></tr>
+        <tr><td data-h="Βήμα" data-hen="Step"><span lang="el">2. Η παγίδα</span><span lang="en">2. The trap</span></td><td data-h="Τι βλέπει ο εκπαιδευόμενος" data-hen="What the learner sees"><span lang="el">Το Excel προτείνει <code>=AVERAGE(B2:B14)</code>: μέσα στην περιοχή είναι και το σύνολο του B14.</span><span lang="en">Excel suggests <code>=AVERAGE(B2:B14)</code>: the range includes the total in B14.</span></td><td data-h="Τι κάνει" data-hen="What they do"><span lang="el">Διορθώνει την περιοχή σε <code>B2:B13</code> και πατά Enter.</span><span lang="en">Corrects the range to <code>B2:B13</code> and presses Enter.</span></td><td data-h="Ανατροφοδότηση" data-hen="Feedback"><span lang="el">Σωστή απάντηση: η αποστολή ολοκληρώνεται.</span><span lang="en">Correct answer: the mission is complete.</span></td></tr>
+        <tr><td data-h="Βήμα" data-hen="Step"><span lang="el">3. Συχνά λάθη</span><span lang="en">3. Common mistakes</span></td><td data-h="Τι βλέπει ο εκπαιδευόμενος" data-hen="What the learner sees"><span lang="el">Ο εκπαιδευόμενος πατά Enter χωρίς έλεγχο, γράφει τον αριθμό με το χέρι ή χρησιμοποιεί SUM.</span><span lang="en">The learner presses Enter without checking, types the number by hand, or uses SUM.</span></td><td data-h="Τι κάνει" data-hen="What they do"><span lang="el">Ξαναδοκιμάζει.</span><span lang="en">Tries again.</span></td><td data-h="Ανατροφοδότηση" data-hen="Feedback"><span lang="el">Στοχευμένο μήνυμα για κάθε λάθος, π.χ. «Μέσα στην περιοχή μπήκε και το σύνολο του B14, γι’ αυτό ο μέσος όρος βγήκε τεράστιος.» ή «Αυτό είναι άθροισμα. Ζητείται μέσος όρος: AVERAGE.»</span><span lang="en">A targeted message for each mistake, e.g. “The total in B14 got into the range, which is why the average came out so large.” or “That’s a sum. The task asks for an average: AVERAGE.”</span></td></tr>
+        <tr><td data-h="Βήμα" data-hen="Step"><span lang="el">4. Βοήθεια</span><span lang="en">4. Help</span></td><td data-h="Τι βλέπει ο εκπαιδευόμενος" data-hen="What the learner sees"><span lang="el">Κουμπί «💡 Υπόδειξη» με 4 επίπεδα, από γενικό («Κοίτα την παρένθεση: ποια κελιά πήρε το Excel;») μέχρι τη λύση. Μετά από 2 αποτυχημένες προσπάθειες εμφανίζεται μόνη της μία υπόδειξη.</span><span lang="en">A “💡 Hint” button with 4 levels, from general (“Look at the brackets: which cells did Excel take?”) to the answer. After 2 failed attempts, a hint appears on its own.</span></td><td data-h="Τι κάνει" data-hen="What they do"><span lang="el">Ζητά υπόδειξη ή, όταν τελειώσουν οι υποδείξεις, πατά «▶ Δείξε μου».</span><span lang="en">Asks for a hint or, once the hints run out, presses “▶ Show me”.</span></td><td data-h="Ανατροφοδότηση" data-hen="Feedback"><span lang="el">Το «Δείξε μου» κάνει την κίνηση βήμα βήμα μέσα στο φύλλο.</span><span lang="en">“Show me” performs the move step by step on the sheet.</span></td></tr>
+        <tr><td data-h="Βήμα" data-hen="Step"><span lang="el">5. Κλείσιμο</span><span lang="en">5. Wrap-up</span></td><td data-h="Τι βλέπει ο εκπαιδευόμενος" data-hen="What the learner sees"><span lang="el">Ερώτηση «Γιατί;»: «Γιατί εδώ η Αυτόματη άθροιση πρότεινε λάθος περιοχή;» με τρεις επιλογές.</span><span lang="en">A “Why?” question: “Why did AutoSum suggest the wrong range here?” with three options.</span></td><td data-h="Τι κάνει" data-hen="What they do"><span lang="el">Διαλέγει απάντηση.</span><span lang="en">Picks an answer.</span></td><td data-h="Ανατροφοδότηση" data-hen="Feedback"><span lang="el">Εξήγηση: το Excel παίρνει όλους τους αριθμούς πάνω από το κελί, χωρίς να ξέρει ότι το B14 είναι σύνολο. Γι’ αυτό ελέγχεις πάντα την περιοχή.</span><span lang="en">Explanation: Excel takes every number above the cell without knowing B14 is a total. That’s why you always check the range.</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span><span lang="el">Δελτίο ελέγχου πριν από την παράδοση</span><span lang="en">Pre-delivery checklist</span></h2>
+    <p><span lang="el">Η στήλη «Κατάσταση» δείχνει μόνο ελέγχους που έγιναν πραγματικά σε αυτό το δείγμα. Οι υπόλοιποι είναι στη λίστα ως βήματα που κάνω πριν από μια παράδοση.</span><span lang="en">The “Status” column shows only checks actually done on this sample. The rest are listed as steps I take before a delivery.</span></p>
+    <table class="sb">
+      <thead><tr><th><span lang="el">Σημείο ελέγχου</span><span lang="en">Check</span></th><th><span lang="el">Πώς ελέγχεται</span><span lang="en">How</span></th><th><span lang="el">Κατάσταση</span><span lang="en">Status</span></th></tr></thead>
+      <tbody>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Κάθε αποστολή δέχεται τη σωστή απάντηση</span><span lang="en">Each mission accepts the correct answer</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Λύνω και τις 5 αποστολές με τη σωστή απάντηση.</span><span lang="en">I solve all 5 missions with the correct answer.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-no">Δεν έχει ελεγχθεί ακόμα</span></span><span lang="en"><span class="st-no">Not checked yet</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Τα συχνά λάθη δίνουν το σωστό μήνυμα</span><span lang="en">Common mistakes give the right message</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Δοκιμάζω τα λάθη του storyboard ένα ένα.</span><span lang="en">I try each mistake in the storyboard one by one.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-no">Δεν έχει ελεγχθεί ακόμα</span></span><span lang="en"><span class="st-no">Not checked yet</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Υποδείξεις και «Δείξε μου»</span><span lang="en">Hints and “Show me”</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Ανοίγω και τα 4 επίπεδα και παίζω το «Δείξε μου» σε κάθε αποστολή.</span><span lang="en">I open all 4 levels and run “Show me” in each mission.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-no">Δεν έχει ελεγχθεί ακόμα</span></span><span lang="en"><span class="st-no">Not checked yet</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Έξοδος από το φύλλο με πληκτρολόγιο</span><span lang="en">Leaving the sheet with the keyboard</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Μπαίνω στο φύλλο με Tab και βγαίνω με Esc και μετά Tab ή Shift+Tab (αυτοματοποιημένος έλεγχος).</span><span lang="en">I tab into the sheet and leave with Esc then Tab or Shift+Tab (automated test).</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-ok">Ελέγχθηκε 5/12/2026</span></span><span lang="en"><span class="st-ok">Checked 5 Dec 2026</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Ορατή εστίαση πληκτρολογίου</span><span lang="en">Visible keyboard focus</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Περνώ όλα τα στοιχεία με Tab και κοιτάζω αν φαίνεται πού βρίσκομαι.</span><span lang="en">I tab through every element and check that focus is visible.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-ok">Ελέγχθηκε 5/12/2026</span></span><span lang="en"><span class="st-ok">Checked 5 Dec 2026</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Αυτόματος έλεγχος προσβασιμότητας</span><span lang="en">Automated accessibility check</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Έλεγχος με axe (κανόνες WCAG 2.1 A/AA).</span><span lang="en">A check with axe (WCAG 2.1 A/AA rules).</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-ok">Ελέγχθηκε 5/12/2026</span></span><span lang="en"><span class="st-ok">Checked 5 Dec 2026</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Αναγνώστης οθόνης</span><span lang="en">Screen reader</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Περνώ την άσκηση με NVDA.</span><span lang="en">I go through the exercise with NVDA.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-no">Δεν έχει ελεγχθεί ακόμα</span></span><span lang="en"><span class="st-no">Not checked yet</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Κινητό</span><span lang="en">Mobile</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Δοκιμή σε πραγματικό κινητό, με «Άνοιγμα σε όλη την οθόνη» και «Προσαρμογή».</span><span lang="en">A test on a real phone, with “Open full screen” and “Fit to screen”.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-no">Δεν έχει ελεγχθεί ακόμα</span></span><span lang="en"><span class="st-no">Not checked yet</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Κείμενα</span><span lang="en">Text</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Ορθογραφία, όροι ίδιοι με το ελληνικό Excel, ίδια ονόματα κουμπιών παντού.</span><span lang="en">Spelling, terms matching Greek Excel, the same button names everywhere.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el"><span class="st-no">Δεν έχει ελεγχθεί ακόμα</span></span><span lang="en"><span class="st-no">Not checked yet</span></span></td></tr>
+        <tr><td data-h="Σημείο ελέγχου" data-hen="Check"><span lang="el">Μέσα στο LMS</span><span lang="en">Inside the LMS</span></td><td data-h="Πώς ελέγχεται" data-hen="How"><span lang="el">Ανέβασμα του πακέτου SCORM στην πλατφόρμα του πελάτη και δοκιμή ολοκλήρωσης. Δεν ισχύει για αυτό το δημόσιο δείγμα.</span><span lang="en">Uploading the SCORM package to the client’s platform and testing completion. Doesn’t apply to this public sample.</span></td><td data-h="Κατάσταση" data-hen="Status"><span lang="el">—</span><span lang="en">—</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <h2><span lang="el">Θέλετε τεκμηρίωση σαν αυτή για το δικό σας μάθημα;</span><span lang="en">Want documentation like this for your course?</span></h2>
+    <p><span lang="el">Storyboard και δελτίο ελέγχου μπορούν να είναι μέρος των παραδοτέων. Τα συμφωνούμε ανά έργο.</span><span lang="en">A storyboard and checklist can be part of the deliverables. We agree them per project.</span></p>
+    <div class="row">
+      <a class="btn primary" href="index.html#contact"><span lang="el">Επικοινωνία</span><span lang="en">Get in touch</span></a>
+      <a class="btn ghost" href="case-basic-skills.html"><span lang="el">Πίσω στο μάθημα</span><span lang="en">Back to the course</span></a>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'Documentation sample: storyboard and checklist — Andreas Voulgaris' : 'Δείγμα τεκμηρίωσης: storyboard και δελτίο ελέγχου — Ανδρέας Βούλγαρης';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+</body>
+</html>
