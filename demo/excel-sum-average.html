@@ -237,7 +237,7 @@ html.mxfs #app{max-width:none}
 #mxFs{white-space:nowrap}
 </style></head>
 <body>
-<div id="app">
+<div id="app" role="main">
   <section class="task" aria-live="polite">
     <div class="task-top">
       <span class="task-label" id="taskLabel">Αποστολή 1 από 5</span>
@@ -579,7 +579,7 @@ let tdMap={};
 
 function buildGrid(){
   let h='<colgroup><col style="width:36px">'+COLS.map(c=>`<col style="width:${COLW[c]}px">`).join("")+'</colgroup>';
-  h+='<thead><tr><th class="corner rowh" aria-label="Στήλες και γραμμές"></th>'+COLS.map((c,i)=>`<th data-col="${i+1}">${c}</th>`).join("")+'</tr></thead><tbody>';
+  h+='<thead><tr><th class="corner rowh"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Στήλες και γραμμές</span></th>'+COLS.map((c,i)=>`<th data-col="${i+1}">${c}</th>`).join("")+'</tr></thead><tbody>';
   for(let r=1;r<=NROWS;r++){ h+=`<tr><th class="rowh" data-row="${r}">${r}</th>`+COLS.map((c,i)=>`<td data-c="${i+1}" data-r="${r}"></td>`).join("")+"</tr>"; }
   grid.innerHTML=h+"</tbody>";
   tdMap={}; grid.querySelectorAll("td").forEach(td=>{ tdMap[addrOf(+td.dataset.c,+td.dataset.r)]=td; });
