@@ -73,6 +73,7 @@ ul.plain li{margin:0 0 6px}
 .btn.try{background:var(--teal);color:#fff}
 .btn.try:hover{background:var(--teal2)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+@media (max-width:600px){table.align{font-size:14px}table.align td,table.align th{padding-left:6px;padding-right:6px;overflow-wrap:anywhere;hyphens:auto}}
 </style>
 </head>
 <body class="el">
@@ -225,7 +226,30 @@ ul.plain li{margin:0 0 6px}
   </section>
 
   <section>
-    <h2><span class="n">7</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
+    <h2><span class="n">7</span><span lang="el">Πίσω από τη σκηνή: από τον στόχο στη δραστηριότητα</span><span lang="en">Behind the scenes: from goal to activity</span></h2>
+    <h3><span lang="el">Ευθυγράμμιση: στόχος, πρακτική, έλεγχος</span><span lang="en">Alignment: goal, practice, check</span></h3>
+    <table class="align">
+      <thead><tr><th><span lang="el">Στόχος</span><span lang="en">Goal</span></th><th><span lang="el">Πού εξασκείται</span><span lang="en">Where it’s practised</span></th><th><span lang="el">Πώς ελέγχεται</span><span lang="en">How it’s checked</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="el">Ελέγχει τις απαντήσεις της AI</span><span lang="en">Checks AI answers</span></td><td><span lang="el">Πιάσε την παραίσθηση (Ενότητα 1)</span><span lang="en">Catch the hallucination (Unit 1)</span></td><td><span lang="el">Κουίζ Ενότητας 1, τελική αξιολόγηση</span><span lang="en">Unit 1 quiz, final assessment</span></td></tr>
+        <tr><td><span lang="el">Γράφει σαφείς οδηγίες (prompts)</span><span lang="en">Writes clear instructions (prompts)</span></td><td><span lang="el">Δοκιμαστήριο prompt (Ενότητα 5)</span><span lang="en">Prompt test bench (Unit 5)</span></td><td><span lang="el">Κουίζ Ενότητας 5, τελικό εργαστήριο</span><span lang="en">Unit 5 quiz, final workshop</span></td></tr>
+        <tr><td><span lang="el">Αναγνωρίζει απάτες με AI</span><span lang="en">Recognises AI scams</span></td><td><span lang="el">Ύποπτο ή όχι; (Ενότητα 11)</span><span lang="en">Suspicious or not? (Unit 11)</span></td><td><span lang="el">Κουίζ Ενότητας 11, τελική αξιολόγηση</span><span lang="en">Unit 11 quiz, final assessment</span></td></tr>
+        <tr><td><span lang="el">Αποφασίζει ο ίδιος για το αποτέλεσμα</span><span lang="en">Makes the final call on the result</span></td><td><span lang="el">Φάκελος εργασίας σε 4 βήματα (Ενότητα 12)</span><span lang="en">Project folder in 4 steps (Unit 12)</span></td><td><span lang="el">Ο φάκελος και ο δικός του κανόνας χρήσης AI</span><span lang="en">The folder and their own rule for using AI</span></td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin-top:24px"><span lang="el">Storyboard: «Πιάσε την παραίσθηση»</span><span lang="en">Storyboard: “Catch the hallucination”</span></h3>
+    <ul>
+      <li><span lang="el"><b>Στόχος:</b> ο εκπαιδευόμενος μαθαίνει να μην εμπιστεύεται μια απάντηση μόνο επειδή ακούγεται σίγουρη.</span><span lang="en"><b>Goal:</b> learners stop trusting an answer just because it sounds confident.</span></li>
+      <li><span lang="el"><b>Σενάριο:</b> ζητά από ένα chatbot ένα βιβλίο για αρχάριους και λίγη ιστορία της AI. Η απάντηση έχει 7 προτάσεις και κρύβει 3 λάθη.</span><span lang="en"><b>Scenario:</b> the learner asks a chatbot for a beginner’s book and a little AI history. The answer has 7 sentences and hides 3 mistakes.</span></li>
+      <li><span lang="el"><b>Αλληλεπίδραση:</b> πατά όποια πρόταση του φαίνεται ύποπτη και την αναιρεί με δεύτερο πάτημα. Πατά «Έλεγχος» και βλέπει γιατί κάθε πρόταση είναι σωστή ή λάθος.</span><span lang="en"><b>Interaction:</b> the learner taps any sentence that looks suspicious and taps again to undo. Then presses “Check” and sees why each sentence is right or wrong.</span></li>
+      <li><span lang="el"><b>Τα 3 λάθη</b> δείχνουν τρία διαφορετικά είδη παραίσθησης: ένα βιβλίο που δεν υπάρχει (επινοημένη πηγή), αριθμοί που δεν συμφωνούν μεταξύ τους (3 + 8 κεφάλαια ≠ 12) και λάθος ημερομηνία (1975 αντί για 1956).</span><span lang="en"><b>The 3 mistakes</b> show three kinds of hallucination: a book that doesn’t exist (an invented source), numbers that don’t add up (3 + 8 chapters ≠ 12) and a wrong date (1975 instead of 1956).</span></li>
+      <li><span lang="el"><b>Υποστήριξη:</b> οι «5 ερωτήσεις ελέγχου» ανοίγουν σαν υπενθύμιση, για όποιον τη χρειάζεται.</span><span lang="en"><b>Support:</b> the “5 checking questions” open as a reminder for anyone who needs it.</span></li>
+      <li><span lang="el"><b>Γιατί έτσι:</b> τα λάθη είναι μέσα σε σωστές προτάσεις, όπως συμβαίνει και στην πράξη. Ο εκπαιδευόμενος μαθαίνει να ελέγχει κάθε πρόταση χωριστά και όχι την απάντηση συνολικά.</span><span lang="en"><b>Why this way:</b> the mistakes sit among correct sentences, as they do in real life. Learners learn to check each sentence on its own, not the answer as a whole.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span><span lang="el">Εργαλεία και τεχνική υλοποίηση</span><span lang="en">Tools and technical build</span></h2>
     <ul class="tools">
       <li>Mindsmith <small lang="el">· συγγραφή και κουίζ</small><small lang="en">· authoring and quizzes</small></li>
       <li>HTML / CSS / JavaScript <small lang="el">· διαδραστικές δραστηριότητες</small><small lang="en">· interactive activities</small></li>
@@ -236,7 +260,7 @@ ul.plain li{margin:0 0 6px}
   </section>
 
   <section>
-    <h2><span class="n">8</span><span lang="el">Ένα μάθημα, διαφορετικές δυνατότητες αξιοποίησης</span><span lang="en">One course, several ways to use it</span></h2>
+    <h2><span class="n">9</span><span lang="el">Ένα μάθημα, διαφορετικές δυνατότητες αξιοποίησης</span><span lang="en">One course, several ways to use it</span></h2>
     <p><span lang="el">Επιλεγμένες θεματικές του προγράμματος μπορούν να αναπτυχθούν σε ξεχωριστά, αυτοτελή μαθήματα, με δικούς τους μαθησιακούς στόχους, δραστηριότητες και αξιολόγηση. Έτσι, το περιεχόμενο προσαρμόζεται σε διαφορετικά κοινά και εκπαιδευτικές ανάγκες.</span><span lang="en">Selected topics from the programme can be developed into separate, standalone courses, with their own learning goals, activities and assessment. This way the content adapts to different audiences and learning needs.</span></p>
     <p><span lang="el">Ένα αυτοτελές μάθημα δεν είναι απλό «κόψιμο» ενοτήτων: στέκεται μόνο του, χωρίς να προϋποθέτει ότι κάποιος παρακολούθησε το αρχικό πρόγραμμα.</span><span lang="en">A standalone course is not just a few units cut out: it stands on its own, without assuming anyone has taken the original programme.</span></p>
     <p><span lang="el">Υπάρχει επίσης δυνατότητα αξιοποίησης και προσαρμογής της υπάρχουσας ύλης για επιδοτούμενα προγράμματα κατάρτισης, μετά από έλεγχο των απαιτήσεων της εκάστοτε πρόσκλησης και συμπλήρωση του υλικού όπου χρειάζεται.</span><span lang="en">The existing material can also be used and adapted for funded training programmes, after checking the requirements of each call and adding material where needed.</span></p>
