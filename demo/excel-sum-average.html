@@ -133,6 +133,8 @@ table.grid{border-collapse:collapse;table-layout:fixed}
 .msg.info::before{content:"ℹ";color:var(--accent)}
 .msg.hint::before{content:""}
 #gridwrap:focus-visible{outline:2px solid #9cc3ff;outline-offset:-2px}
+#fx:focus-visible{outline:2px solid #1a73e8;outline-offset:-2px}
+.gridhint{margin:6px 2px 0;font-size:13px;color:#56656e}
 .status .errinfo{color:var(--err);font-weight:600;flex:1;text-align:center;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hintBtn.nudge{box-shadow:0 0 0 3px #f0d58c;animation:nudge 1.4s ease-in-out 3}
 @keyframes nudge{50%{box-shadow:0 0 0 6px #f6e3a8}}
@@ -282,6 +284,7 @@ html.mxfs #app{max-width:none}
     <div class="gridwrap" id="gridwrap"><table class="grid" id="grid"></table></div>
     <div class="sheets"><span class="sheettab">Φύλλο1</span><span style="color:#888">+</span></div>
     <div class="status"><span id="mode">Έτοιμο</span><span class="errinfo" id="errinfo" aria-live="polite"></span><span><span id="cnt"></span>&nbsp;&nbsp;100%</span></div>
+    <p class="gridhint" id="gridhint">Πληκτρολόγιο: τα βέλη και το Tab αλλάζουν κελί. Για να βγεις από το φύλλο, πάτα Esc και μετά Tab.</p>
   </div>
 
   <div class="travel hidden" id="travel"></div>
@@ -576,7 +579,7 @@ let tdMap={};
 
 function buildGrid(){
   let h='<colgroup><col style="width:36px">'+COLS.map(c=>`<col style="width:${COLW[c]}px">`).join("")+'</colgroup>';
-  h+='<thead><tr><th class="corner rowh"></th>'+COLS.map((c,i)=>`<th data-col="${i+1}">${c}</th>`).join("")+'</tr></thead><tbody>';
+  h+='<thead><tr><th class="corner rowh" aria-label="Στήλες και γραμμές"></th>'+COLS.map((c,i)=>`<th data-col="${i+1}">${c}</th>`).join("")+'</tr></thead><tbody>';
   for(let r=1;r<=NROWS;r++){ h+=`<tr><th class="rowh" data-row="${r}">${r}</th>`+COLS.map((c,i)=>`<td data-c="${i+1}" data-r="${r}"></td>`).join("")+"</tr>"; }
   grid.innerHTML=h+"</tbody>";
   tdMap={}; grid.querySelectorAll("td").forEach(td=>{ tdMap[addrOf(+td.dataset.c,+td.dataset.r)]=td; });
@@ -711,7 +714,12 @@ document.getElementById("errOk").addEventListener("click",()=>{
 /* ===================== Επιλογή, πλήκτρα ===================== */
 function move(dr,dc){ sel.r=Math.min(NROWS,Math.max(1,sel.r+dr)); sel.c=Math.min(COLS.length,Math.max(1,sel.c+dc)); }
 function focusGrid(){ document.getElementById("gridwrap").focus({preventScroll:true}); }
-const gridwrap=document.getElementById("gridwrap"); gridwrap.tabIndex=0; gridwrap.setAttribute("aria-label","Φύλλο εργασίας");
+const gridwrap=document.getElementById("gridwrap"); gridwrap.tabIndex=0; gridwrap.setAttribute("aria-label","Φύλλο εργασίας"); gridwrap.setAttribute("aria-describedby","gridhint");
+let gridEsc=false;
+gridwrap.addEventListener("keydown",e=>{ if(editing||(e.target&&e.target.tagName==="INPUT")) return;
+  if(e.key==="Escape"){ gridEsc=true; return; }
+  if(e.key==="Tab"&&gridEsc){ gridEsc=false; e.stopImmediatePropagation(); return; }
+  if(e.key!=="Shift") gridEsc=false; },true);
 grid.addEventListener("mousedown",e=>{
   const td=e.target.closest("td"); if(!td||e.target.classList.contains("handle")) return;
   if(e.target.classList.contains("cellinput")) return;
