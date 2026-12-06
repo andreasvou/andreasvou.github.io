@@ -23,8 +23,18 @@
   function L(el,en){return '<span lang="el">'+el+'</span><span lang="en">'+en+'</span>';}
   var isHome=/(^|\/)(index\.html)?$/.test(location.pathname);
 
+  var LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10 0 960 630\" class=\"av-logo\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"avl-cap\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" class=\"avl-s0\"/><stop offset=\".45\" class=\"avl-s1\"/><stop offset=\"1\" stop-color=\"#1f7fe0\"/></linearGradient><linearGradient id=\"avl-dia\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5fb3ff\"/><stop offset=\"1\" stop-color=\"#0b4fb3\"/></linearGradient><linearGradient id=\"avl-tri\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6cc0ff\"/><stop offset=\"1\" stop-color=\"#0a4db0\"/></linearGradient><linearGradient id=\"avl-wire\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" class=\"avl-s0\"/><stop offset=\".5\" stop-color=\"#4fb6ff\"/><stop offset=\"1\" stop-color=\"#22c3f0\"/></linearGradient></defs><g class=\"avl-cap\"><path d=\"M380,196 L510,150 L668,182 L668,206 L510,262 Z\" fill=\"url(#avl-dia)\"/><path d=\"M668,206 L510,256 L200,155 L510,34 L776,131 L740,144\" fill=\"none\" stroke=\"url(#avl-cap)\" stroke-width=\"22\"/><path d=\"M712,140 V266\" stroke=\"#1d6fd6\" stroke-width=\"13\"/><circle cx=\"706\" cy=\"289\" r=\"22\" fill=\"none\" stroke=\"#1d6fd6\" stroke-width=\"13\"/></g><g class=\"avl-ink\"><path d=\"M28,592 L228,262 Q262,212 296,262 L490,592 L414,592 L268,338 L118,592 Z\"/><path d=\"M364,252 L444,264 L594,496 L684,352 Q700,330 724,336 L744,334 L626,566 Q596,610 564,566 Z\"/></g><path class=\"avl-tri\" d=\"M190,572 L270,436 L350,572 Z\" fill=\"url(#avl-tri)\"/><path class=\"avl-wire\" pathLength=\"1\" d=\"M738,334 L796,248 Q802,240 812,240 L888,236\" fill=\"none\" stroke=\"url(#avl-wire)\" stroke-width=\"16\" stroke-linecap=\"round\"/><circle class=\"avl-node\" cx=\"930\" cy=\"232\" r=\"27\" fill=\"none\" stroke=\"#22c3f0\" stroke-width=\"13\"/></svg>";
+  function addLogo(header){
+    var brand=header.querySelector('.brand'), holder=document.createElement('span');
+    holder.innerHTML=LOGO; var svg=holder.firstChild;
+    var first=false; try{first=!sessionStorage.getItem('pf-logo');sessionStorage.setItem('pf-logo','1');}catch(e){}
+    if(first&&!root.hasAttribute('data-motion')){svg.classList.add('intro');}
+    if(brand){brand.insertBefore(svg,brand.firstChild); brand.classList.add('has-logo');}
+    else{var a=document.createElement('a'); a.href='index.html'; a.className='logo-home'; a.setAttribute('aria-label','Ανδρέας Βούλγαρης — αρχική / home'); a.appendChild(svg); header.insertBefore(a,header.firstChild);}
+  }
   function build(){
     var header=document.querySelector('header.top .wrap'); if(!header) return;
+    addLogo(header);
     var btn=document.createElement('button');
     btn.type='button'; btn.className='a11y-btn'; btn.setAttribute('aria-label','Εμφάνιση / Display'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','a11y-panel');
     btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="a11y-txt">'+L('Εμφάνιση','Display')+'</span>';

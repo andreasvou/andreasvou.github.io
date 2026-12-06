@@ -114,3 +114,33 @@ html[data-reading="on"] :is(.hero,#top.hero,.approach,.crs){background-image:non
 html[data-reading="on"] main *{box-shadow:none !important;text-shadow:none !important;animation:none !important}
 html[data-reading="on"] .reveal{opacity:1 !important;transform:none !important}
 html[data-reading="on"] main{font-size:1.04em}
+
+/* ---------- Logo (adaptive and animated) ---------- */
+.av-logo{display:block;height:34px;width:auto;flex:none;overflow:visible}
+.brand.has-logo{white-space:nowrap}
+.brand.has-logo .av-logo{display:inline-block;vertical-align:middle;margin:-6px 10px 0 0}
+html[data-theme="dark"] .brand{color:var(--ink)}
+.logo-home{display:inline-flex;align-items:center;margin-right:12px;border-radius:8px}
+header.top .wrap:has(.logo-home){justify-content:flex-start}
+header.top .wrap:has(.logo-home) .lang{margin-left:auto}
+.avl-ink{fill:#16232b}
+.avl-s0{stop-color:#16232b}
+.avl-s1{stop-color:#2f6fae}
+html[data-theme="dark"] .avl-ink{fill:#fff}
+html[data-theme="dark"] .avl-s0{stop-color:#fff}
+html[data-theme="dark"] .avl-s1{stop-color:#cfe6ff}
+html[data-contrast="high"] .avl-ink{fill:var(--ink)}
+.av-logo .avl-cap{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s ease}
+.av-logo .avl-node{transform-box:fill-box;transform-origin:center}
+a:hover>.av-logo .avl-cap,a:focus-visible>.av-logo .avl-cap{transform:rotate(-6deg) translateY(-6%)}
+.av-logo.intro .avl-cap{animation:avl-cap .9s cubic-bezier(.2,.8,.2,1) both}
+.av-logo.intro .avl-ink,.av-logo.intro .avl-tri{animation:avl-fade .6s ease both}
+.av-logo.intro .avl-wire{stroke-dasharray:1;animation:avl-draw .7s .5s ease both}
+.av-logo.intro .avl-node{animation:avl-pop .4s 1.1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes avl-cap{from{transform:translateY(-60%) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes avl-fade{from{opacity:0}to{opacity:1}}
+@keyframes avl-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes avl-pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.av-logo *{animation:none !important;transition:none !important}}
+@media (max-width:600px){.av-logo{height:28px}.brand.has-logo .av-logo{margin-right:8px}}
+@media (max-width:440px){.av-logo{height:24px}.brand.has-logo{font-size:15px}.brand.has-logo .av-logo{margin-right:6px}header.top .wrap{column-gap:8px}.lang button{padding-left:11px;padding-right:11px}}
