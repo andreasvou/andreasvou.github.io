@@ -1,0 +1,38 @@
+/* Scroll reveal, contact band and contact form. Shared by index.html, tech.html and about.html. */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+.contact-band{background:#1e2124;color:#e4e8ea;padding:clamp(56px,8vw,100px) 0 32px;text-align:center}
+.contact-band .eyebrow2{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#c7ced2;margin:0 0 18px}
+.contact-band h2{color:#fff;font-size:clamp(30px,4.4vw,52px);line-height:1.12;margin:0 auto 18px;max-width:900px;text-wrap:balance}
+.contact-band .sub{max-width:680px;margin:0 auto 14px;color:#e4e8ea;font-size:17px}
+.contact-band .free2{display:inline-block;margin:6px 0 30px;padding:6px 14px;border-radius:999px;border:1px solid #444b50;color:#fff;font-size:14px;font-weight:600}
+.contact-band .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:#0e6b70;color:#fff;font-weight:600;font-size:17px;text-decoration:none;border-radius:4px}
+.contact-band .go:hover{background:#0c5a5e}
+.contact-band a:focus-visible,.contact-band button:focus-visible,.contact-band input:focus-visible,.contact-band textarea:focus-visible{outline:3px solid #ffc2ad;outline-offset:3px}
+
+.cform{max-width:680px;margin:44px auto 0;background:#fff;color:#16232b;text-align:left;border-radius:16px;padding:clamp(22px,4vw,36px)}
+.cform h3{margin:0 0 4px;font-size:22px}
+.cform .req-note{margin:0 0 18px;font-size:14px;color:#56656e}
+.cform .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cform label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.cform .f{margin:0 0 16px}
+.cform input[type=text],.cform input[type=email],.cform textarea{width:100%;font-size:16px;line-height:1.5;font-family:inherit;padding:11px 13px;border:1.5px solid #c9d4d0;border-radius:8px;background:#fff;color:#16232b;min-height:46px}
+.cform textarea{min-height:140px;resize:vertical}
+.cform input:focus,.cform textarea:focus{border-color:#0e6b70;outline:3px solid rgba(14,107,112,.25);outline-offset:0}
+.cform .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:4px 0 8px}
+.cform .consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#0e6b70}
+.cform .consent label{font-weight:400;margin:0}
+.cform .priv{font-size:13.5px;color:#56656e;margin:0 0 18px}
+.cform button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:#0e6b70;color:#fff;border:0;border-radius:6px;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer}
+.cform button:hover{background:#0c5a5e}
+.cform .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.cform .status{margin:14px 0 0;padding:12px 14px;border-radius:8px;font-size:15px}
+.cform .status.ok{background:#dff3e6;color:#1d5a36}
+.cform .status.err{background:#fde7e2;color:#8a2a12}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:36px 0 0}
+.contact-links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid #444b50;color:#fff;text-decoration:none;font-weight:600}
+.contact-links a:hover{border-color:#ffc2ad}
+.contact-band .fine{margin-top:48px;padding-top:20px;border-top:1px solid #33393d;font-size:14px;color:#9aa6ab;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;text-align:left}
+@media (max-width:600px){.cform .row2{grid-template-columns:1fr}}
