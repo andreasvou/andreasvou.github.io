@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Learning Lab — Ανδρέας Βούλγαρης</title>
+<meta name="description" content="Interactive Learning Lab του Ανδρέα Βούλγαρη: πριν και μετά από PowerPoint σε διαδραστικό μάθημα, η διαδικασία ανάπτυξης και 12 τύποι αλληλεπίδρασης για δοκιμή. Before/after, course workflow and 12 interaction types to try.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f2f7f5; --mint:#e3f1ec; --ink:#16232b; --muted:#56656e;
+  --teal:#0e5a52; --teal2:#12786d; --coral:#e2603f;--coral-text:#c4472a; --line:#e2ebe8;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{font:600 14px var(--font);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.need{max-width:720px;margin:-12px 0 24px;color:#33434c}
+.lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
+.pill.wip{background:#fff1e6;color:#9a4a12;border-color:#f6dcc6}
+.pill.done{background:#dff3e6;color:#1d6b3a;border-color:#c6e7d1}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--teal);font-weight:800}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.shot{margin:clamp(28px,4vw,40px) 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(14,90,82,.12)}
+figcaption{font-size:14px;color:var(--muted);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.3px}
+h2 .n{color:var(--coral);margin-right:8px}
+p{margin:0 0 14px;max-width:760px}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--teal);background:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.dec{background:var(--soft);border-radius:18px;padding:20px 22px}
+.dec h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.dec p{font-size:16px;margin:0 0 6px;color:#33434c}
+.dec p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tools li{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.tools li small{color:var(--muted)}
+ul.plain{margin:0 0 14px;padding-left:22px;max-width:760px}
+ul.plain li{margin:0 0 6px}
+.cta{background:var(--ink);color:#c9d6dc;padding:clamp(40px,6vw,64px) 0;margin-top:clamp(24px,4vw,40px)}
+.cta h2{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--coral-text);color:#fff}
+.btn.ghost{border:1.5px solid #3a4b55;color:#fff}
+.btn.try{background:var(--teal);color:#fff}
+.btn.try:hover{background:var(--teal2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.challenge{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 22px;margin:18px 0 8px;background:#fff}
+.challenge h3{font-size:19px;margin:0 0 10px}
+.challenge p{font-size:16px;margin:0 0 8px;color:#33434c}
+.challenge p b{color:var(--ink)}
+.lg{font-size:14px;color:var(--muted);margin-left:8px;white-space:normal}
+@media (max-width:600px){table.align{font-size:14px}table.align td,table.align th{padding-left:6px;padding-right:6px;overflow-wrap:anywhere;hyphens:auto}}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:20px 0 0;padding:0}
+.svc li{background:var(--soft);border-radius:18px;padding:20px 22px}
+.svc h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.svc p{font-size:16px;margin:0;color:#33434c}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);background:#fff;display:flex;flex-direction:column}
+.card .shot{margin:0 0 20px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.card h3{font-size:22px;margin:12px 0 10px}
+.card p{margin:0 0 12px;color:#33434c;font-size:16px}
+.card .pills{margin:0}
+.code-note{background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 20px;font-size:15px;color:#33434c}
+.code-note ol{margin:6px 0 0;padding-left:20px}
+.btn.line{border:2px solid var(--teal);color:var(--teal);background:#fff;align-self:flex-start;margin-top:auto}
+.btn.line:hover{background:var(--mint)}
+@media (max-width:760px){.svc,.duo{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="site-extras.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="a11y.css">
+<script src="a11y.js"></script>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html"><span lang="el">← Πίσω στο portfolio</span><span lang="en">← Back to portfolio</span></a>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">Interactive Learning Lab</p>
+    <h1><span lang="el">Δοκιμάστε πώς μαθαίνει κανείς σε ένα ψηφιακό μάθημα</span><span lang="en">Try out how people learn in a digital course</span></h1>
+    <p class="lead"><span lang="el">Εδώ δεν θα βρείτε ολοκληρωμένα μαθήματα, αλλά μια βιβλιοθήκη από διαφορετικούς τύπους αλληλεπίδρασης. Κάθε δείγμα παίρνει ένα θέμα από τα μαθήματά μου (Excel, Τεχνητή Νοημοσύνη, email) και δουλεύει με ποντίκι, αφή και πληκτρολόγιο.</span><span lang="en">This isn’t a set of finished courses but a library of different interaction types. Each sample takes a topic from my courses (Excel, Artificial Intelligence, email) and works with a mouse, touch and keyboard.</span></p>
+    <nav class="jump" aria-label="Σε αυτή τη σελίδα / On this page">
+      <a href="#before-after"><span lang="el">Πριν και μετά</span><span lang="en">Before and after</span></a>
+      <a href="#workflow"><span lang="el">Από την ανάλυση στο LMS</span><span lang="en">From analysis to the LMS</span></a>
+      <a href="#library"><span lang="el">12 αλληλεπιδράσεις</span><span lang="en">12 interactions</span></a>
+    </nav>
+  </div>
+
+  <section id="before-after">
+    <h2><span lang="el">Από το PowerPoint στο διαδραστικό μάθημα</span><span lang="en">From PowerPoint to an interactive course</span></h2>
+    <p><span lang="el">Μετακινήστε τον δείκτη για να δείτε την ίδια ενότητα πριν και μετά τη μετατροπή.</span><span lang="en">Move the slider to see the same unit before and after the conversion.</span></p>
+    <div class="ba" style="--pos:50%">
+      <div class="ba-view" aria-hidden="true">
+        <div class="ba-before">
+          <div class="ppt">
+            <p class="ppt-t">Η συνάρτηση SUM</p>
+            <ul><li>Η SUM προσθέτει αριθμούς</li><li>Σύνταξη: =SUM(περιοχή)</li><li>Παράδειγμα: =SUM(B2:B5)</li><li>Χρησιμοποιείται πολύ συχνά</li></ul>
+            <p class="ppt-n">4</p>
+          </div>
+        </div>
+        <div class="ba-after">
+          <div class="crs">
+            <div class="crs-top"><span>Excel · 4.2</span><span class="crs-prog"><i></i></span><span>2 / 5</span></div>
+            <p class="crs-t">Πόσο ξοδέψατε συνολικά αυτόν τον μήνα;</p>
+            <div class="crs-row">
+              <table class="crs-tab"><tr><td>Ενοίκιο</td><td>450</td></tr><tr><td>Ρεύμα</td><td>85</td></tr><tr><td>Τηλέφωνο</td><td>40</td></tr><tr><td>Σούπερ μάρκετ</td><td>320</td></tr><tr class="q"><td>Σύνολο</td><td>?</td></tr></table>
+              <div class="crs-opts"><span>=SUM(B2:B5)</span><span>=B2+B5</span><span class="crs-go">Δοκιμάστε το στο Excel →</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="ba-tag l">Πριν / Before</span><span class="ba-tag r">Μετά / After</span>
+        <span class="ba-line"></span>
+      </div>
+      <label class="ba-ctl"><span class="sr"><span lang="el">Σύγκριση πριν και μετά</span><span lang="en">Compare before and after</span></span>
+        <input type="range" min="0" max="100" value="50"></label>
+    </div>
+    <h3 class="sub"><span lang="el">Τι άλλαξε</span><span lang="en">What changed</span></h3>
+    <ol class="changes">
+      <li><span lang="el">Οι κουκκίδες με τη θεωρία έγιναν ερώτηση από την καθημερινότητα: πόσο ξοδέψατε τον μήνα.</span><span lang="en">The bullet points of theory became an everyday question: how much you spent this month.</span></li>
+      <li><span lang="el">Ο εκπαιδευόμενος δοκιμάζει πρώτα και διαβάζει τη θεωρία όταν τη χρειαστεί.</span><span lang="en">The learner tries first and reads the theory when they need it.</span></li>
+      <li><span lang="el">Μικρή ενότητα με ένδειξη προόδου, ώστε να ξέρει πόσο μένει.</span><span lang="en">A short unit with a progress bar, so they know how much is left.</span></li>
+      <li><span lang="el">Σύνδεση με προσομοίωση, όπου κάνει τα ίδια βήματα όπως στο πραγματικό Excel.</span><span lang="en">A link to a simulation where they take the same steps as in real Excel.</span></li>
+    </ol>
+    <p class="note"><span lang="el">Ενδεικτικό παράδειγμα, φτιαγμένο για αυτή τη σελίδα.</span><span lang="en">An illustrative example made for this page.</span></p>
+  </section>
+
+  <section id="workflow">
+    <h2><span lang="el">Από την ανάλυση αναγκών στο LMS</span><span lang="en">From needs analysis to the LMS</span></h2>
+    <p><span lang="el">Η διαδικασία ανάπτυξης ενός μαθήματος σε έξι βήματα, με βάση το μοντέλο ADDIE. Πατήστε ένα βήμα ή χρησιμοποιήστε τα βελάκια του πληκτρολογίου.</span><span lang="en">How a course is built in six steps, based on the ADDIE model. Press a step or use the arrow keys.</span></p>
+    <div class="wf">
+      <div class="wf-tabs" role="tablist" aria-label="Βήματα / Steps">
+        <button type="button" role="tab" id="wt1" aria-controls="wp1"><b>1</b><span lang="el">Ανάλυση</span><span lang="en">Analysis</span></button>
+        <button type="button" role="tab" id="wt2" aria-controls="wp2"><b>2</b><span lang="el">Σχεδιασμός</span><span lang="en">Design</span></button>
+        <button type="button" role="tab" id="wt3" aria-controls="wp3"><b>3</b>Storyboard</button>
+        <button type="button" role="tab" id="wt4" aria-controls="wp4"><b>4</b><span lang="el">Ανάπτυξη</span><span lang="en">Development</span></button>
+        <button type="button" role="tab" id="wt5" aria-controls="wp5"><b>5</b><span lang="el">Δοκιμή</span><span lang="en">Testing</span></button>
+        <button type="button" role="tab" id="wt6" aria-controls="wp6"><b>6</b>LMS</button>
+      </div>
+      <div class="wf-track" aria-hidden="true"><i></i></div>
+      <div role="tabpanel" id="wp1" aria-labelledby="wt1" class="wf-p" tabindex="0">
+        <h3><span lang="el">Ανάλυση αναγκών</span><span lang="en">Needs analysis</span></h3>
+        <p><span lang="el">Ποιοι θα μάθουν, τι ξέρουν ήδη, τι πρέπει να μπορούν να κάνουν στο τέλος, σε ποια συσκευή και σε ποια πλατφόρμα θα τρέξει το μάθημα.</span><span lang="en">Who will learn, what they already know, what they should be able to do at the end, and on which device and platform the course will run.</span></p>
+        <p class="out"><b><span lang="el">Παραδοτέο:</span><span lang="en">Deliverable:</span></b> <span lang="el">σύντομη ανάλυση και μαθησιακοί στόχοι.</span><span lang="en">a short analysis and learning objectives.</span></p>
+      </div>
+      <div role="tabpanel" id="wp2" aria-labelledby="wt2" class="wf-p" tabindex="0" hidden>
+        <h3><span lang="el">Σχεδιασμός</span><span lang="en">Design</span></h3>
+        <p><span lang="el">Χωρίζω την ύλη σε ενότητες, διαλέγω δραστηριότητες για κάθε στόχο και αποφασίζω πώς θα γίνει η αξιολόγηση.</span><span lang="en">I split the material into units, choose activities for each objective and decide how assessment will work.</span></p>
+        <p class="out"><b><span lang="el">Παραδοτέο:</span><span lang="en">Deliverable:</span></b> <span lang="el">σχέδιο μαθήματος με ενότητες, δραστηριότητες και διάρκεια.</span><span lang="en">a course outline with units, activities and duration.</span></p>
+      </div>
+      <div role="tabpanel" id="wp3" aria-labelledby="wt3" class="wf-p" tabindex="0" hidden>
+        <h3>Storyboard</h3>
+        <p><span lang="el">Κάθε οθόνη περιγράφεται πριν χτιστεί: κείμενο, εικόνα, αφήγηση, αλληλεπίδραση και τι βλέπει ο εκπαιδευόμενος όταν απαντά σωστά ή λάθος.</span><span lang="en">Each screen is described before it’s built: text, image, narration, interaction, and what the learner sees after a right or wrong answer.</span></p>
+        <p class="out"><b><span lang="el">Παραδοτέο:</span><span lang="en">Deliverable:</span></b> <span lang="el">storyboard για έγκριση από τον πελάτη.</span><span lang="en">a storyboard for the client to approve.</span></p>
+      </div>
+      <div role="tabpanel" id="wp4" aria-labelledby="wt4" class="wf-p" tabindex="0" hidden>
+        <h3><span lang="el">Ανάπτυξη</span><span lang="en">Development</span></h3>
+        <p><span lang="el">Χτίζω το μάθημα στο εργαλείο συγγραφής, προσθέτω ήχο και βίντεο, και φροντίζω την προσβασιμότητα: εναλλακτικό κείμενο, υπότιτλους, πλοήγηση με πληκτρολόγιο.</span><span lang="en">I build the course in the authoring tool, add audio and video, and take care of accessibility: alt text, captions and keyboard navigation.</span></p>
+        <p class="out"><b><span lang="el">Παραδοτέο:</span><span lang="en">Deliverable:</span></b> <span lang="el">πρώτη λειτουργική εκδοχή του μαθήματος.</span><span lang="en">a first working version of the course.</span></p>
+      </div>
+      <div role="tabpanel" id="wp5" aria-labelledby="wt5" class="wf-p" tabindex="0" hidden>
+        <h3><span lang="el">Έλεγχος και πιλοτική δοκιμή</span><span lang="en">Review and pilot</span></h3>
+        <p><span lang="el">Λίγοι χρήστες δοκιμάζουν το μάθημα. Ελέγχω κείμενα, συνδέσμους, κινητό και πληκτρολόγιο, και διορθώνω ό,τι μπερδεύει.</span><span lang="en">A few users try the course. I check texts, links, mobile and keyboard, and fix whatever confuses people.</span></p>
+        <p class="out"><b><span lang="el">Παραδοτέο:</span><span lang="en">Deliverable:</span></b> <span lang="el">διορθωμένη εκδοχή και λίστα αλλαγών.</span><span lang="en">a corrected version and a list of changes.</span></p>
+      </div>
+      <div role="tabpanel" id="wp6" aria-labelledby="wt6" class="wf-p" tabindex="0" hidden>
+        <h3><span lang="el">Παράδοση στο LMS</span><span lang="en">Delivery to the LMS</span></h3>
+        <p><span lang="el">Εξάγω πακέτο SCORM, το ανεβάζω στην πλατφόρμα και ελέγχω ότι καταγράφονται σωστά η πρόοδος, οι βαθμοί και η ολοκλήρωση.</span><span lang="en">I export a SCORM package, upload it to the platform and check that progress, scores and completion are recorded correctly.</span></p>
+        <p class="out"><b><span lang="el">Παραδοτέο:</span><span lang="en">Deliverable:</span></b> <span lang="el">μάθημα έτοιμο στην πλατφόρμα και σύντομες οδηγίες για τους διαχειριστές.</span><span lang="en">a course ready on the platform and short notes for the administrators.</span></p>
+      </div>
+      <div class="wf-nav"><button type="button" class="btn-s ghost" data-wf="prev"><span lang="el">← Προηγούμενο</span><span lang="en">← Previous</span></button><button type="button" class="btn-s" data-wf="next"><span lang="el">Επόμενο βήμα →</span><span lang="en">Next step →</span></button></div>
+    </div>
+  </section>
+
+  <section id="library">
+    <h2><span lang="el">Βιβλιοθήκη αλληλεπιδράσεων</span><span lang="en">Interaction library</span></h2>
+    <p><span lang="el">Δώδεκα τύποι δραστηριότητας που χρησιμοποιούνται σε ψηφιακά μαθήματα. Δοκιμάστε όποιον θέλετε.</span><span lang="en">Twelve activity types used in digital courses. Try whichever you like.</span></p>
+    <ul class="lib-index">
+      <li><a href="#x-dnd">Drag &amp; Drop</a></li><li><a href="#x-fc">Flashcards</a></li><li><a href="#x-br">Branching scenario</a></li><li><a href="#x-gm">Gamification</a></li><li><a href="#x-sim">Software simulation</a></li><li><a href="#x-hs">Hotspots</a></li><li><a href="#x-sort">Sorting</a></li><li><a href="#x-seq">Sequencing</a></li><li><a href="#x-fill">Fill in the blank</a></li><li><a href="#x-mr">Multiple response</a></li><li><a href="#x-sl">Slider</a></li><li><a href="#x-rf">Reflection</a></li>
+    </ul>
+
+    <div class="lab">
+      <!-- 1 -->
+      <article class="x" id="x-dnd">
+        <p class="x-k">Drag &amp; Drop · <span lang="el">Τεχνητή Νοημοσύνη</span><span lang="en">Artificial Intelligence</span></p>
+        <h3><span lang="el">Αντιστοιχίστε τον όρο με την περιγραφή</span><span lang="en">Match each term to its description</span></h3>
+        <p class="x-how"><span lang="el">Σύρετε μια κάρτα στη θέση της, ή πατήστε την κάρτα και μετά «Εδώ».</span><span lang="en">Drag a card into place, or press the card and then “Here”.</span></p>
+        <div class="dnd" data-mode="match" data-answer='{"a":"z1","b":"z2","c":"z3"}'>
+          <div class="dnd-bank" role="group" aria-label="Κάρτες / Cards">
+            <button type="button" class="chip" draggable="true" data-id="a" aria-pressed="false">Prompt</button>
+            <button type="button" class="chip" draggable="true" data-id="b" aria-pressed="false"><span lang="el">Παραίσθηση</span><span lang="en">Hallucination</span></button>
+            <button type="button" class="chip" draggable="true" data-id="c" aria-pressed="false">Chatbot</button>
+          </div>
+          <div class="dnd-zones">
+            <div class="zone" data-zone="z1"><span class="zone-l"><span lang="el">Οι οδηγίες που γράφουμε στο AI</span><span lang="en">The instructions we write to the AI</span></span><div class="zone-items"></div><button type="button" class="zone-drop"><span lang="el">Εδώ</span><span lang="en">Here</span><span class="sr">: <span lang="el">Οι οδηγίες που γράφουμε στο AI</span><span lang="en">The instructions we write to the AI</span></span></button></div>
+            <div class="zone" data-zone="z2"><span class="zone-l"><span lang="el">Απάντηση που ακούγεται σωστή αλλά είναι λάθος</span><span lang="en">An answer that sounds right but is wrong</span></span><div class="zone-items"></div><button type="button" class="zone-drop"><span lang="el">Εδώ</span><span lang="en">Here</span><span class="sr">: <span lang="el">Απάντηση που ακούγεται σωστή αλλά είναι λάθος</span><span lang="en">An answer that sounds right but is wrong</span></span></button></div>
+            <div class="zone" data-zone="z3"><span class="zone-l"><span lang="el">Πρόγραμμα που συνομιλεί μαζί μας σε φυσική γλώσσα</span><span lang="en">A program that chats with us in natural language</span></span><div class="zone-items"></div><button type="button" class="zone-drop"><span lang="el">Εδώ</span><span lang="en">Here</span><span class="sr">: <span lang="el">Πρόγραμμα που συνομιλεί μαζί μας σε φυσική γλώσσα</span><span lang="en">A program that chats with us in natural language</span></span></button></div>
+          </div>
+          <div class="x-act"><button type="button" class="btn-s" data-act="check"><span lang="el">Έλεγχος</span><span lang="en">Check</span></button><button type="button" class="btn-s ghost" data-act="reset"><span lang="el">Από την αρχή</span><span lang="en">Reset</span></button></div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      </article>
+      <!-- 2 -->
+      <article class="x" id="x-fc">
+        <p class="x-k">Flashcards · Excel</p>
+        <h3><span lang="el">Τι κάνει κάθε συνάρτηση;</span><span lang="en">What does each function do?</span></h3>
+        <p class="x-how"><span lang="el">Πατήστε την κάρτα για να τη γυρίσετε.</span><span lang="en">Press the card to flip it.</span></p>
+        <div class="fc" data-cards='[["=SUM(B2:B5)","Προσθέτει τις τιμές από το B2 έως το B5.","Adds up the values from B2 to B5."],["=AVERAGE(B2:B5)","Βρίσκει τον μέσο όρο των τιμών B2 έως B5.","Finds the average of B2 to B5."],["=MAX(B2:B5)","Δίνει τη μεγαλύτερη τιμή της περιοχής.","Returns the largest value in the range."],["=MIN(B2:B5)","Δίνει τη μικρότερη τιμή της περιοχής.","Returns the smallest value in the range."],["=COUNT(B2:B5)","Μετράει πόσα κελιά περιέχουν αριθμούς.","Counts how many cells contain numbers."]]'>
+          <button type="button" class="fc-card"><span class="fc-in"><span class="fc-front"></span><span class="fc-back"></span></span></button>
+          <div class="x-act fc-nav"><button type="button" class="btn-s ghost" data-act="prev" aria-label="Προηγούμενη κάρτα / Previous card">←</button><span class="fc-n" aria-live="polite"></span><button type="button" class="btn-s ghost" data-act="next" aria-label="Επόμενη κάρτα / Next card">→</button></div>
+        </div>
+      </article>
+      <!-- 3 -->
+      <article class="x" id="x-br">
+        <p class="x-k">Branching scenario · Email</p>
+        <h3><span lang="el">Ένα ύποπτο email</span><span lang="en">A suspicious email</span></h3>
+        <p class="x-how"><span lang="el">Κάθε επιλογή οδηγεί σε διαφορετική συνέχεια.</span><span lang="en">Each choice leads somewhere different.</span> <span class="br-path"></span></p>
+        <div class="br"><div class="br-box" aria-live="polite"></div></div>
+      </article>
+      <!-- 6 -->
+      <article class="x" id="x-gm">
+        <p class="x-k">Gamification · <span lang="el">Τεχνητή Νοημοσύνη</span><span lang="en">Artificial Intelligence</span></p>
+        <h3><span lang="el">Μίνι κουίζ με πόντους και σήμα</span><span lang="en">Mini quiz with points and a badge</span></h3>
+        <div class="gm">
+          <div class="gm-hud"><span><span lang="el">Πόντοι</span><span lang="en">Points</span>: <b class="gm-pts">0</b></span><span><span lang="el">Σερί</span><span lang="en">Streak</span>: <b class="gm-streak">0</b></span></div>
+          <div class="gm-bar" aria-hidden="true"><i></i></div>
+          <div class="gm-box"></div>
+        </div>
+      </article>
+      <!-- 4 -->
+      <article class="x wide" id="x-sim">
+        <p class="x-k">Software simulation · Excel</p>
+        <h3><span lang="el">Υπολογίστε το σύνολο με την Αυτόματη Άθροιση</span><span lang="en">Work out the total with AutoSum</span></h3>
+        <div class="sim">
+          <div class="sim-task fb" aria-live="polite"></div>
+          <div class="sim-win">
+            <div class="sim-rib"><span class="sim-tab">Κεντρική</span><button type="button" class="sim-sum" data-act="sum" aria-label="Αυτόματη Άθροιση / AutoSum"><b aria-hidden="true">Σ</b><span aria-hidden="true">Αυτόματη<br>Άθροιση</span></button></div>
+            <div class="sim-bar"><span class="sim-nb" aria-label="Πλαίσιο ονόματος / Name box">B2</span><span class="sim-fxl" aria-hidden="true">fx</span><span class="sim-fx" aria-label="Γραμμή τύπων / Formula bar"></span><button type="button" class="sim-enter" data-act="enter">Enter ↵</button></div>
+            <table class="sim-grid">
+              <tr><th></th><th>A</th><th>B</th></tr>
+              <tr><th>1</th><td><b>Έξοδο</b></td><td><b>Ποσό</b></td></tr>
+              <tr><th>2</th><td>Ενοίκιο</td><td class="num"><button type="button" data-cell="B2">450</button></td></tr>
+              <tr><th>3</th><td>Ρεύμα</td><td class="num"><button type="button" data-cell="B3">85</button></td></tr>
+              <tr><th>4</th><td>Τηλέφωνο</td><td class="num"><button type="button" data-cell="B4">40</button></td></tr>
+              <tr><th>5</th><td>Σούπερ μάρκετ</td><td class="num"><button type="button" data-cell="B5">320</button></td></tr>
+              <tr><th>6</th><td><b>Σύνολο</b></td><td><button type="button" data-cell="B6" aria-label="Κελί B6 / Cell B6"></button></td></tr>
+            </table>
+          </div>
+          <div class="x-act"><button type="button" class="btn-s ghost" data-act="reset"><span lang="el">Από την αρχή</span><span lang="en">Start over</span></button><a class="x-more" href="demo/excel-sum-average.html"><span lang="el">Πλήρης προσομοίωση SUM και AVERAGE →</span><span lang="en">Full SUM and AVERAGE simulation →</span></a></div>
+        </div>
+      </article>
+      <!-- 5 -->
+      <article class="x wide" id="x-hs">
+        <p class="x-k">Hotspots · Excel</p>
+        <h3><span lang="el">Γνωρίστε το παράθυρο του Excel</span><span lang="en">Get to know the Excel window</span></h3>
+        <p class="x-how"><span lang="el">Πατήστε τους αριθμούς για να δείτε τι κάνει κάθε σημείο.</span><span lang="en">Press the numbers to see what each part does.</span></p>
+        <div class="hs">
+          <div class="hs-img">
+            <div class="hs-rib" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="hs-fbar" aria-hidden="true"><span>C3</span><span>=B3*2</span></div>
+            <div class="hs-cells" aria-hidden="true"></div>
+            <div class="hs-tabs" aria-hidden="true"><span>Φύλλο1</span><span>Φύλλο2</span></div>
+            <button type="button" class="hs-dot" data-k="1" style="left:50%;top:8%" aria-pressed="false"><span aria-hidden="true">1</span><span class="sr hs-h"><span lang="el">Κορδέλα</span><span lang="en">Ribbon</span></span><span class="sr hs-d"><span lang="el">Οι εντολές του Excel, οργανωμένες σε καρτέλες όπως Κεντρική, Εισαγωγή και Τύποι.</span><span lang="en">Excel’s commands, organised in tabs such as Home, Insert and Formulas.</span></span></button>
+            <button type="button" class="hs-dot" data-k="2" style="left:9%;top:26%" aria-pressed="false"><span aria-hidden="true">2</span><span class="sr hs-h"><span lang="el">Πλαίσιο ονόματος</span><span lang="en">Name box</span></span><span class="sr hs-d"><span lang="el">Δείχνει ποιο κελί έχετε επιλέξει, εδώ το C3.</span><span lang="en">Shows which cell is selected, here C3.</span></span></button>
+            <button type="button" class="hs-dot" data-k="3" style="left:46%;top:26%" aria-pressed="false"><span aria-hidden="true">3</span><span class="sr hs-h"><span lang="el">Γραμμή τύπων</span><span lang="en">Formula bar</span></span><span class="sr hs-d"><span lang="el">Δείχνει τον τύπο του κελιού, ενώ το κελί δείχνει το αποτέλεσμα.</span><span lang="en">Shows the cell’s formula, while the cell shows the result.</span></span></button>
+            <button type="button" class="hs-dot" data-k="4" style="left:60%;top:58%" aria-pressed="false"><span aria-hidden="true">4</span><span class="sr hs-h"><span lang="el">Κελί</span><span lang="en">Cell</span></span><span class="sr hs-d"><span lang="el">Η τομή μιας στήλης και μιας γραμμής. Το όνομά του είναι γράμμα και αριθμός, π.χ. C3.</span><span lang="en">Where a column meets a row. Its name is a letter and a number, e.g. C3.</span></span></button>
+            <button type="button" class="hs-dot" data-k="5" style="left:6%;top:94%" aria-pressed="false"><span aria-hidden="true">5</span><span class="sr hs-h"><span lang="el">Καρτέλες φύλλων</span><span lang="en">Sheet tabs</span></span><span class="sr hs-d"><span lang="el">Ένα αρχείο μπορεί να έχει πολλά φύλλα. Αλλάζετε φύλλο από εδώ.</span><span lang="en">A file can hold many sheets. You switch between them here.</span></span></button>
+          </div>
+          <p class="hs-info fb" aria-live="polite"><span lang="el">Επιλέξτε έναν αριθμό.</span><span lang="en">Choose a number.</span></p>
+          <p class="hs-count muted"></p>
+        </div>
+      </article>
+      <!-- 7 -->
+      <article class="x" id="x-sort">
+        <p class="x-k">Sorting · Excel</p>
+        <h3><span lang="el">Τι είδους δεδομένο είναι;</span><span lang="en">What kind of data is it?</span></h3>
+        <p class="x-how"><span lang="el">Βάλτε κάθε τιμή στη σωστή κατηγορία.</span><span lang="en">Put each value in the right category.</span></p>
+        <div class="dnd sort" data-mode="sort" data-answer='{"n1":"num","n2":"num","t1":"txt","t2":"txt","d1":"date","d2":"date"}'>
+          <div class="dnd-bank" role="group" aria-label="Τιμές / Values">
+            <button type="button" class="chip" draggable="true" data-id="n1" aria-pressed="false">250</button>
+            <button type="button" class="chip" draggable="true" data-id="n2" aria-pressed="false">3,5</button>
+            <button type="button" class="chip" draggable="true" data-id="t1" aria-pressed="false">Πωλήσεις</button>
+            <button type="button" class="chip" draggable="true" data-id="t2" aria-pressed="false">Ιανουάριος</button>
+            <button type="button" class="chip" draggable="true" data-id="d1" aria-pressed="false">15/01/2026</button>
+            <button type="button" class="chip" draggable="true" data-id="d2" aria-pressed="false">01/12/2025</button>
+          </div>
+          <div class="dnd-zones three">
+            <div class="zone" data-zone="num"><span class="zone-l"><span lang="el">Αριθμός</span><span lang="en">Number</span></span><div class="zone-items"></div><button type="button" class="zone-drop"><span lang="el">Εδώ</span><span lang="en">Here</span><span class="sr">: <span lang="el">Αριθμός</span><span lang="en">Number</span></span></button></div>
+            <div class="zone" data-zone="txt"><span class="zone-l"><span lang="el">Κείμενο</span><span lang="en">Text</span></span><div class="zone-items"></div><button type="button" class="zone-drop"><span lang="el">Εδώ</span><span lang="en">Here</span><span class="sr">: <span lang="el">Κείμενο</span><span lang="en">Text</span></span></button></div>
+            <div class="zone" data-zone="date"><span class="zone-l"><span lang="el">Ημερομηνία</span><span lang="en">Date</span></span><div class="zone-items"></div><button type="button" class="zone-drop"><span lang="el">Εδώ</span><span lang="en">Here</span><span class="sr">: <span lang="el">Ημερομηνία</span><span lang="en">Date</span></span></button></div>
+          </div>
+          <div class="x-act"><button type="button" class="btn-s" data-act="check"><span lang="el">Έλεγχος</span><span lang="en">Check</span></button><button type="button" class="btn-s ghost" data-act="reset"><span lang="el">Από την αρχή</span><span lang="en">Reset</span></button></div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      </article>
+      <!-- 8 -->
+      <article class="x" id="x-seq">
+        <p class="x-k">Sequencing · Excel</p>
+        <h3><span lang="el">Βάλτε σε σειρά τα βήματα για ένα γράφημα</span><span lang="en">Put the steps for a chart in order</span></h3>
+        <p class="x-how"><span lang="el">Χρησιμοποιήστε τα βελάκια ↑ ↓.</span><span lang="en">Use the ↑ ↓ arrows.</span></p>
+        <div class="seq">
+          <ol>
+            <li data-o="1"><span class="seq-t"><span lang="el">Επιλέξτε τα δεδομένα</span><span lang="en">Select the data</span></span><span class="seq-b"><button type="button" data-m="up" aria-label="Πάνω / Up">↑</button><button type="button" data-m="down" aria-label="Κάτω / Down">↓</button></span></li>
+            <li data-o="2"><span class="seq-t"><span lang="el">Ανοίξτε την καρτέλα Εισαγωγή</span><span lang="en">Open the Insert tab</span></span><span class="seq-b"><button type="button" data-m="up" aria-label="Πάνω / Up">↑</button><button type="button" data-m="down" aria-label="Κάτω / Down">↓</button></span></li>
+            <li data-o="3"><span class="seq-t"><span lang="el">Διαλέξτε τύπο γραφήματος</span><span lang="en">Choose a chart type</span></span><span class="seq-b"><button type="button" data-m="up" aria-label="Πάνω / Up">↑</button><button type="button" data-m="down" aria-label="Κάτω / Down">↓</button></span></li>
+            <li data-o="4"><span class="seq-t"><span lang="el">Γράψτε τίτλο στο γράφημα</span><span lang="en">Give the chart a title</span></span><span class="seq-b"><button type="button" data-m="up" aria-label="Πάνω / Up">↑</button><button type="button" data-m="down" aria-label="Κάτω / Down">↓</button></span></li>
+          </ol>
+          <div class="x-act"><button type="button" class="btn-s" data-act="check"><span lang="el">Έλεγχος</span><span lang="en">Check</span></button><button type="button" class="btn-s ghost" data-act="reset"><span lang="el">Ανακάτεμα</span><span lang="en">Shuffle</span></button></div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      </article>
+      <!-- 9 -->
+      <article class="x" id="x-fill">
+        <p class="x-k">Fill in the blank · Excel</p>
+        <h3><span lang="el">Συμπληρώστε τον τύπο</span><span lang="en">Complete the formula</span></h3>
+        <div class="fill">
+          <form novalidate>
+            <label for="fill-in"><span lang="el">Θέλετε τον μέσο όρο των κελιών B2 έως B5. Ποια συνάρτηση λείπει;</span><span lang="en">You want the average of cells B2 to B5. Which function is missing?</span></label>
+            <p class="fill-f"><code>=</code><input id="fill-in" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"><code>(B2:B5)</code></p>
+            <button type="submit" class="btn-s"><span lang="el">Έλεγχος</span><span lang="en">Check</span></button>
+          </form>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      </article>
+      <!-- 10 -->
+      <article class="x" id="x-mr">
+        <p class="x-k">Multiple response · <span lang="el">Τεχνητή Νοημοσύνη</span><span lang="en">Artificial Intelligence</span></p>
+        <h3><span lang="el">Τι κάνει ένα prompt πιο αποτελεσματικό;</span><span lang="en">What makes a prompt more effective?</span></h3>
+        <div class="mr">
+          <fieldset><legend><span lang="el">Επιλέξτε όσα ισχύουν.</span><span lang="en">Choose all that apply.</span></legend>
+            <label><input type="checkbox" data-right="1"> <span><span lang="el">Δίνω πλαίσιο: ποιος είμαι και για ποιον γράφω</span><span lang="en">I give context: who I am and who it’s for</span><span class="why" hidden><span lang="el">Το πλαίσιο κάνει την απάντηση πιο σχετική.</span><span lang="en">Context makes the answer more relevant.</span></span></span></label>
+            <label><input type="checkbox" data-right="1"> <span><span lang="el">Ορίζω τη μορφή, π.χ. «λίστα με 5 σημεία»</span><span lang="en">I set the format, e.g. “a list of 5 points”</span><span class="why" hidden><span lang="el">Έτσι παίρνετε την απάντηση έτοιμη για χρήση.</span><span lang="en">That way the answer is ready to use.</span></span></span></label>
+            <label><input type="checkbox" data-right="0"> <span><span lang="el">Γράφω όσο πιο λίγο γίνεται, μία-δύο λέξεις</span><span lang="en">I write as little as possible, a word or two</span><span class="why" hidden><span lang="el">Πολύ σύντομο prompt σημαίνει γενική απάντηση.</span><span lang="en">A very short prompt means a generic answer.</span></span></span></label>
+            <label><input type="checkbox" data-right="1"> <span><span lang="el">Δίνω ένα παράδειγμα του τι θέλω</span><span lang="en">I give an example of what I want</span><span class="why" hidden><span lang="el">Το παράδειγμα δείχνει ύφος και μήκος καλύτερα από την περιγραφή.</span><span lang="en">An example shows tone and length better than a description.</span></span></span></label>
+          </fieldset>
+          <div class="x-act"><button type="button" class="btn-s" data-act="check"><span lang="el">Έλεγχος</span><span lang="en">Check</span></button><button type="button" class="btn-s ghost" data-act="reset"><span lang="el">Από την αρχή</span><span lang="en">Reset</span></button></div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      </article>
+      <!-- 11 -->
+      <article class="x" id="x-sl">
+        <p class="x-k">Slider · <span lang="el">Τεχνητή Νοημοσύνη</span><span lang="en">Artificial Intelligence</span></p>
+        <h3><span lang="el">Από το αόριστο στο συγκεκριμένο prompt</span><span lang="en">From a vague to a specific prompt</span></h3>
+        <div class="sl">
+          <label for="sl-r"><span lang="el">Πόσο συγκεκριμένο είναι το prompt;</span><span lang="en">How specific is the prompt?</span></label>
+          <input id="sl-r" type="range" min="1" max="4" step="1" value="1">
+          <div class="sl-m" aria-hidden="true"><i></i></div>
+          <p class="sl-lbl"><b>Prompt:</b></p><p class="sl-p"></p>
+          <p class="sl-lbl"><b><span lang="el">Τι απάντηση να περιμένετε:</span><span lang="en">What answer to expect:</span></b></p><p class="sl-o" aria-live="polite"></p>
+        </div>
+      </article>
+      <!-- 12 -->
+      <article class="x" id="x-rf">
+        <p class="x-k">Reflection · <span lang="el">Τεχνητή Νοημοσύνη</span><span lang="en">Artificial Intelligence</span></p>
+        <h3><span lang="el">Πώς θα σας βοηθούσε το AI;</span><span lang="en">How could AI help you?</span></h3>
+        <div class="rf">
+          <label for="rf-t"><span lang="el">Σκεφτείτε μια εργασία που επαναλαμβάνετε συχνά στη δουλειά. Πώς θα μπορούσε να βοηθήσει το AI, και τι θα ελέγχατε εσείς;</span><span lang="en">Think of a task you repeat often at work. How could AI help, and what would you check yourself?</span></label>
+          <textarea id="rf-t" rows="4"></textarea>
+          <p class="muted" style="font-size:14px;margin:6px 0 0"><span lang="el">Η απάντησή σας μένει μόνο στη σελίδα σας· δεν αποθηκεύεται ούτε στέλνεται.</span><span lang="en">Your answer stays on your page only; it isn’t saved or sent.</span></p>
+          <div class="x-act"><button type="button" class="btn-s" data-act="show" aria-expanded="false" aria-controls="rf-m"><span lang="el">Δείτε ένα παράδειγμα απάντησης</span><span lang="en">See an example answer</span></button></div>
+          <div class="rf-model" id="rf-m" tabindex="-1" hidden>
+            <p><span lang="el">«Κάθε εβδομάδα γράφω την ίδια ενημέρωση για την ομάδα. Το AI μπορεί να φτιάξει ένα πρώτο προσχέδιο από τις σημειώσεις μου. Εγώ ελέγχω τα νούμερα, τα ονόματα και ότι δεν έγραψα εμπιστευτικά στοιχεία.»</span><span lang="en">“Every week I write the same update for the team. AI can draft it from my notes. I check the figures, the names, and that I didn’t include anything confidential.”</span></p>
+            <p><b><span lang="el">Ελέγξτε τη δική σας απάντηση:</span><span lang="en">Check your own answer:</span></b></p>
+            <ul class="plain"><li><span lang="el">Αναφέρατε μια συγκεκριμένη εργασία;</span><span lang="en">Did you name a specific task?</span></li><li><span lang="el">Είπατε τι θα κάνει το AI και τι εσείς;</span><span lang="en">Did you say what the AI does and what you do?</span></li><li><span lang="el">Σκεφτήκατε τα προσωπικά ή εμπιστευτικά δεδομένα;</span><span lang="en">Did you think about personal or confidential data?</span></li></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="note"><span lang="el">Τα δείγματα είναι φτιαγμένα σε HTML και JavaScript για αυτή τη σελίδα. Οι ίδιοι τύποι αλληλεπίδρασης υπάρχουν σε εργαλεία συγγραφής όπως τα Articulate Rise και Storyline, το iSpring Suite και το Mindsmith.</span><span lang="en">These samples are built in HTML and JavaScript for this page. The same interaction types exist in authoring tools such as Articulate Rise and Storyline, iSpring Suite and Mindsmith.</span></p>
+  </section>
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <h2><span lang="el">Θέλετε τέτοιες δραστηριότητες στο δικό σας μάθημα;</span><span lang="en">Want activities like these in your course?</span></h2>
+    <p><span lang="el">Μπορώ να μετατρέψω το υλικό σας σε σύντομες ενότητες με πρακτική εξάσκηση.</span><span lang="en">I can turn your material into short units with hands-on practice.</span></p>
+    <div class="row">
+      <a class="btn primary" href="contact.html"><span lang="el">Στείλτε μου μήνυμα</span><span lang="en">Send me a message</span></a>
+      <a class="btn ghost" href="index.html#work"><span lang="el">Δείτε τα μαθήματα</span><span lang="en">See the courses</span></a>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'Interactive Learning Lab — Andreas Voulgaris' : 'Interactive Learning Lab — Ανδρέας Βούλγαρης';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+<script src="lab.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
