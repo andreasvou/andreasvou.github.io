@@ -3,7 +3,7 @@
 (function(){
   var KEY='pf-a11y', root=document.documentElement;
   var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-  var s={theme:'auto',font:'m',contrast:false,motion:mq&&mq.matches};
+  var s={theme:'auto',font:'m',contrast:false,motion:mq&&mq.matches,reading:false};
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'null'); if(saved){for(var k in saved){s[k]=saved[k];}}}catch(e){}
 
   function isNight(){var h=new Date().getHours(); return h>=20||h<7;}
@@ -13,6 +13,7 @@
     root.setAttribute('data-font',s.font);
     if(s.contrast){root.setAttribute('data-contrast','high');}else{root.removeAttribute('data-contrast');}
     if(s.motion){root.setAttribute('data-motion','reduce');}else{root.removeAttribute('data-motion');}
+    if(s.reading){root.setAttribute('data-reading','on');}else{root.removeAttribute('data-reading');}
     var mt=document.querySelector('meta[name="theme-color"]'); if(mt){mt.setAttribute('content',dark?'#0f1719':'#0e5a52');}
   }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
@@ -45,10 +46,12 @@
         '<button type="button" data-v="xl" aria-label="Πολύ μεγάλο / Extra large" style="font-size:19px">A++</button></div></fieldset>'+
       '<div class="a11y-group"><button type="button" class="a11y-toggle" data-k="contrast">'+L('Υψηλή αντίθεση','High contrast')+'<span class="sw" aria-hidden="true"></span></button></div>'+
       '<div class="a11y-group"><button type="button" class="a11y-toggle" data-k="motion">'+L('Λιγότερη κίνηση','Reduced motion')+'<span class="sw" aria-hidden="true"></span></button></div>'+
+      '<div class="a11y-group"><button type="button" class="a11y-toggle" data-k="reading">'+L('Λειτουργία ανάγνωσης','Reading mode')+'<span class="sw" aria-hidden="true"></span></button><p class="a11y-hint">'+L('Μεγαλύτερες αποστάσεις, χωρίς διακοσμητικά στοιχεία.','More spacing, no decorative elements.')+'</p></div>'+
       '<div class="a11y-actions">'+
         (isHome?'<button type="button" class="a11y-action main" data-act="tour">'+L('Ξενάγηση στο site','Website tour')+'</button>'
                :'<a class="a11y-action main" href="index.html#tour" style="display:inline-flex;align-items:center;text-decoration:none">'+L('Ξενάγηση στο site','Website tour')+'</a>')+
-        '<button type="button" class="a11y-action" data-act="reset">'+L('Επαναφορά','Reset')+'</button></div>';
+        '<button type="button" class="a11y-action" data-act="reset">'+L('Επαναφορά','Reset')+'</button></div>'+
+      '<p class="a11y-more"><a href="accessibility.html">'+L('Κέντρο προσβασιμότητας →','Accessibility Center →')+'</a></p>';
     document.body.appendChild(p);
 
     function sync(){
@@ -60,14 +63,18 @@
     function close(back){p.hidden=true; btn.setAttribute('aria-expanded','false'); if(back){btn.focus();}}
     btn.addEventListener('click',function(){ if(p.hidden){open();}else{close(true);} });
     p.querySelector('.a11y-close').addEventListener('click',function(){close(true);});
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){close(true);} });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!p.hidden){close(true);}
+      else if(e.altKey&&e.shiftKey&&e.code==='KeyA'){e.preventDefault(); if(p.hidden){open();}else{close(true);}}
+    });
+    var ob=document.querySelector('[data-open-a11y]'); if(ob){ob.addEventListener('click',function(e){e.stopPropagation(); open();});}
     document.addEventListener('click',function(e){ if(!p.hidden&&!p.contains(e.target)&&!btn.contains(e.target)){close(false);} });
     p.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
       var g=b.closest('.a11y-seg');
       if(g){s[g.getAttribute('data-k')]=b.getAttribute('data-v');}
       else if(b.classList.contains('a11y-toggle')){var k=b.getAttribute('data-k'); s[k]=!s[k];}
-      else if(b.getAttribute('data-act')==='reset'){s={theme:'auto',font:'m',contrast:false,motion:mq&&mq.matches};}
+      else if(b.getAttribute('data-act')==='reset'){s={theme:'auto',font:'m',contrast:false,motion:mq&&mq.matches,reading:false};}
       else if(b.getAttribute('data-act')==='tour'){close(false); startTour(); return;}
       else return;
       apply(); save(); sync();

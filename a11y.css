@@ -101,3 +101,16 @@ html[data-contrast="high"][data-theme="dark"] :is(a,button,summary,input,textare
 .tour-nav .tour-end{margin-left:auto;background:transparent;border-color:transparent;text-decoration:underline}
 @media (max-width:600px){.tour-card{left:12px !important;right:12px;bottom:12px;top:auto !important;width:auto}}
 html[data-motion="reduce"] .tour-spot{transition:none}
+
+/* ---------- Reading mode ---------- */
+.a11y-more{margin:10px 0 0;font-size:14px}
+.a11y-more a{color:var(--teal2);font-weight:600}
+html[data-reading="on"] body{letter-spacing:.012em;word-spacing:.08em}
+html[data-reading="on"] main :is(p,li,dd,td){line-height:1.9 !important}
+html[data-reading="on"] main p{max-width:68ch}
+html[data-reading="on"] .stack{display:none !important}
+html[data-reading="on"] .hero .hgrid{grid-template-columns:1fr !important}
+html[data-reading="on"] :is(.hero,#top.hero,.approach,.crs){background-image:none !important}
+html[data-reading="on"] main *{box-shadow:none !important;text-shadow:none !important;animation:none !important}
+html[data-reading="on"] .reveal{opacity:1 !important;transform:none !important}
+html[data-reading="on"] main{font-size:1.04em}
