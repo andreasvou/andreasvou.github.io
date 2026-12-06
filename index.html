@@ -128,9 +128,14 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 12px;text-wrap:b
 .start p{margin:0 0 6px;font-size:15px;color:#33434c}
 .start ul{margin:0 0 8px;padding-left:18px;font-size:15px;color:#33434c}
 .muted-s{font-size:14px !important;color:var(--muted) !important;margin-top:8px !important}
-.case-link{margin:18px 0 0 !important;font-weight:700}
-.case-link a{text-decoration:none;color:var(--coral-text)}
-.case-link a:hover{text-decoration:underline}
+.case-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.case-actions .btn{min-height:44px;font-size:15px;padding:0 18px;box-shadow:0 2px 0 rgba(14,90,82,.25)}
+.case-actions .btn.ghost,.card .btn.ghost{border:2px solid var(--teal);color:var(--teal);background:#fff}
+.case-actions .btn.ghost:hover,.card .btn.ghost:hover{background:var(--mint);color:var(--teal)}
+.case-actions .btn:active{transform:translateY(1px);box-shadow:none}
+.case-actions+.lg{display:block;margin:8px 0 0}
+.card .more.btn{padding:0 20px;font-weight:600}
+@media (max-width:560px){.case-actions .btn{width:100%;justify-content:center;text-align:center;padding:10px 16px;line-height:1.3}}
 .tools li{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px}
 @media (max-width:860px){.course{grid-template-columns:1fr}.course:nth-child(even) .shot{order:0}}
 
@@ -281,7 +286,7 @@ footer .intro{color:#c9d6dc}
           <p><span lang="el"><b>Τι έφτιαξα:</b> ασύγχρονο μάθημα για Word, Excel και Internet-Outlook, με διαδραστικές προσομοιώσεις Excel και τεστ εξάσκησης βασισμένα στην ύλη της ΚΥΑ 33198/Κ6/2023.</span><span lang="en"><b>What I made:</b> a self-paced course on Word, Excel and Internet-Outlook, with interactive Excel simulations and practice tests based on the official Greek syllabus (JMD 33198/K6/2023).</span></p>
           <p><span lang="el"><b>Τι κερδίζει ο εκπαιδευόμενος:</b> δοκιμάζει χωρίς φόβο λάθους, σε μικρές ενότητες που χωράνε στη μέρα του.</span><span lang="en"><b>What the learner gains:</b> they can try things without fear of mistakes, in short units that fit into their day.</span></p>
           <ul class="tools"><li>Mindsmith</li><li>AI</li><li>Instructional design</li></ul>
-          <p class="case-link"><a href="case-basic-skills.html"><span lang="el">Δες πώς το έφτιαξα →</span><span lang="en">See how I made it →</span></a> &nbsp;·&nbsp; <a href="demo/"><span lang="el">Δοκίμασε μια άσκηση ▶</span><span lang="en">Try an exercise ▶</span></a> &nbsp;·&nbsp; <a href="demo/mock/"><span lang="el">Δοκίμασε ένα mini mock test ▶</span><span lang="en">Try a mini mock test ▶</span></a> <span class="lg"><span lang="el">Τα δείγματα είναι στα ελληνικά.</span><span lang="en">The samples are in Greek.</span></span></p>
+          <div class="case-actions"><a class="btn primary" href="demo/"><span lang="el">Δοκίμασε μια άσκηση ▶</span><span lang="en">Try an exercise ▶</span></a><a class="btn primary" href="demo/mock/"><span lang="el">Δοκίμασε ένα mini mock test ▶</span><span lang="en">Try a mini mock test ▶</span></a><a class="btn ghost" href="case-basic-skills.html"><span lang="el">Δες πώς το έφτιαξα →</span><span lang="en">See how I made it →</span></a></div><span class="lg"><span lang="el">Τα δείγματα είναι στα ελληνικά.</span><span lang="en">The samples are in Greek.</span></span>
         </div>
       </article>
 
@@ -294,7 +299,7 @@ footer .intro{color:#c9d6dc}
           <p><span lang="el"><b>Τι δημιούργησα:</b> ασύγχρονο μάθημα 12 ενοτήτων στο Mindsmith, με διαδραστικές δραστηριότητες και έμφαση στην ενεργή συμμετοχή.</span><span lang="en"><b>What I created:</b> a self-paced 12-unit course in Mindsmith, with interactive activities and a focus on active participation.</span></p>
           <p><span lang="el"><b>Η εκπαιδευτική προσέγγιση:</b> οι βασικές έννοιες συνδέονται με παραδείγματα και δραστηριότητες, ώστε ο εκπαιδευόμενος να κατανοεί πώς και πότε μπορεί να χρησιμοποιήσει το AI.</span><span lang="en"><b>The learning approach:</b> key concepts are tied to examples and activities, so learners understand how and when they can use AI.</span></p>
           <ul class="tools"><li>Mindsmith</li><li>Instructional design</li><li>HTML/JavaScript</li></ul>
-          <p class="case-link"><a href="case-ai-course.html"><span lang="el">Δες πώς το σχεδίασα →</span><span lang="en">See how I designed it →</span></a> &nbsp;·&nbsp; <a href="demo/ai-activity.html"><span lang="el">Δοκίμασε μια δραστηριότητα ▶</span><span lang="en">Try an activity ▶</span></a> <span class="lg"><span lang="el">Στα ελληνικά.</span><span lang="en">In Greek.</span></span></p>
+          <div class="case-actions"><a class="btn primary" href="demo/ai-activity.html"><span lang="el">Δοκίμασε μια δραστηριότητα ▶</span><span lang="en">Try an activity ▶</span></a><a class="btn ghost" href="case-ai-course.html"><span lang="el">Δες πώς το σχεδίασα →</span><span lang="en">See how I designed it →</span></a></div><span class="lg"><span lang="el">Στα ελληνικά.</span><span lang="en">In Greek.</span></span>
         </div>
       </article>
 
@@ -307,7 +312,7 @@ footer .intro{color:#c9d6dc}
           <p><span lang="el"><b>Τι αναπτύσσω:</b> ασύγχρονο πρόγραμμα για Outlook και Gmail, με πρακτικά σενάρια, ώστε ο εκπαιδευόμενος να στήσει ένα δικό του σύστημα για το email και τον χρόνο του.</span><span lang="en"><b>What I’m developing:</b> a self-paced programme on Outlook and Gmail, with practical scenarios, so learners can set up their own system for email and time.</span></p>
           <p class="status"><span lang="el"><b>Έχει γίνει:</b> το σύγγραμμα του προγράμματος και οι πρώτες διαδραστικές ασκήσεις σε Articulate, όπως αυτή της εικόνας. <b>Σε εξέλιξη:</b> η ανάπτυξη των ενοτήτων στο Mindsmith.</span><span lang="en"><b>Done:</b> the programme’s full text and the first interactive exercises in Articulate, like the one pictured. <b>In progress:</b> building the units in Mindsmith.</span></p>
           <ul class="tools"><li>Outlook</li><li>Gmail</li><li>AI</li><li>Articulate</li><li>Mindsmith</li></ul>
-          <p class="case-link"><a href="case-inbox-zero.html"><span lang="el">Δες την παρουσίαση του έργου →</span><span lang="en">See the project overview →</span></a> &nbsp;·&nbsp; <a href="demo/inbox-zero.html"><span lang="el">Δοκίμασε ένα σενάριο: «Έχεις 12 νέα email» ▶</span><span lang="en">Try a scenario: “You have 12 new emails” ▶</span></a> <span class="lg"><span lang="el">Στα ελληνικά.</span><span lang="en">In Greek.</span></span></p>
+          <div class="case-actions"><a class="btn primary" href="demo/inbox-zero.html"><span lang="el">Δοκίμασε ένα σενάριο: «Έχεις 12 νέα email» ▶</span><span lang="en">Try a scenario: “You have 12 new emails” ▶</span></a><a class="btn ghost" href="case-inbox-zero.html"><span lang="el">Δες την παρουσίαση του έργου →</span><span lang="en">See the project overview →</span></a></div><span class="lg"><span lang="el">Στα ελληνικά.</span><span lang="en">In Greek.</span></span>
         </div>
       </article>
       <article class="course solo">
@@ -346,7 +351,7 @@ footer .intro{color:#c9d6dc}
         <h3><span lang="el">Αυτοματισμοί με Google Apps Script</span><span lang="en">Google Apps Script automations</span></h3>
         <p><span lang="el">Μικρά scripts πάνω στο Google Workspace που αναλαμβάνουν τις βαρετές δουλειές: ειδοποιήσεις, ελέγχους εγγραφών και ενημέρωση δεδομένων ανάμεσα σε εργαλεία. Λιγότερη ρουτίνα και λιγότερα λάθη, ώστε η ομάδα να ασχολείται με τους εκπαιδευόμενους.</span><span lang="en">Small scripts on Google Workspace that take over the dull jobs: reminders, enrolment checks and keeping data in sync between tools. Less routine and fewer errors, so the team can focus on learners.</span></p>
         <p style="font-size:14px;color:var(--muted)"><span lang="el">Ο κώδικας που γράφτηκε για εργοδότες δεν δημοσιεύεται· στο GitHub υπάρχουν ξαναγραμμένα παραδείγματα με ψεύτικα δεδομένα.</span><span lang="en">Code written for employers isn’t published; GitHub has rewritten examples with sample data.</span></p>
-        <a class="more" href="https://github.com/andreasvou/apps-script-automations" rel="noopener"><span lang="el">Δείτε τα παραδείγματα στο GitHub →</span><span lang="en">See the examples on GitHub →</span></a>
+        <a class="more btn ghost" href="https://github.com/andreasvou/apps-script-automations" rel="noopener" style="align-self:flex-start;margin-top:auto"><span lang="el">Δείτε τα παραδείγματα στο GitHub →</span><span lang="en">See the examples on GitHub →</span></a>
       </article>
     </div>
   </div>
