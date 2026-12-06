@@ -48,3 +48,4 @@
 .site-foot .foot-nav{flex-basis:100%}
 .site-foot .foot-nav a{color:#e3ecef;text-underline-offset:3px}
 .site-foot .foot-nav a:hover{color:#ffc2ad}
+main:has(> .cta:last-child)+.site-foot{border-top:1px solid #2c3d47}
