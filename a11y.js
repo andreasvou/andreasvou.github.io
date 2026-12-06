@@ -67,8 +67,11 @@
       if(e.key==='Escape'&&!p.hidden){close(true);}
       else if(e.altKey&&e.shiftKey&&e.code==='KeyA'){e.preventDefault(); if(p.hidden){open();}else{close(true);}}
     });
-    var ob=document.querySelector('[data-open-a11y]'); if(ob){ob.addEventListener('click',function(e){e.stopPropagation(); open();});}
-    document.addEventListener('click',function(e){ if(!p.hidden&&!p.contains(e.target)&&!btn.contains(e.target)){close(false);} });
+    document.addEventListener('click',function(e){
+      var o=e.target.closest&&e.target.closest('[data-open-a11y]');
+      if(o){e.preventDefault(); open(); return;}
+      if(!p.hidden&&!p.contains(e.target)&&!btn.contains(e.target)){close(false);}
+    });
     p.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
       var g=b.closest('.a11y-seg');

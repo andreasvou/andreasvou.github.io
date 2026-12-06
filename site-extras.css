@@ -45,3 +45,6 @@
 .site-foot .links-row a.main{background:#c4472a;border-color:#c4472a}
 .site-foot .fine{margin-top:44px;font-size:14px;color:#8fa2ab;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .site-foot a:focus-visible{outline:3px solid #ffc2ad;outline-offset:3px}
+.site-foot .foot-nav{flex-basis:100%}
+.site-foot .foot-nav a{color:#e3ecef;text-underline-offset:3px}
+.site-foot .foot-nav a:hover{color:#ffc2ad}

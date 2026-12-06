@@ -1,0 +1,56 @@
+/* Cinematic first screen (home page only). Everything else keeps the normal design. */
+html[data-theme] body #top.hero,#top.hero{position:relative;isolation:isolate;overflow:hidden;color:#eef6f4;
+  background:
+    radial-gradient(60% 70% at 78% 38%,rgba(32,160,142,.38),transparent 70%),
+    radial-gradient(45% 55% at 12% 0%,rgba(226,96,63,.20),transparent 70%),
+    linear-gradient(180deg,#06191a 0%,#0a2a28 55%,#0c3330 100%);
+  padding-bottom:clamp(44px,6vw,80px)}
+#top.hero::before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 200deg at 70% 30%,transparent 0 40%,rgba(255,177,153,.10) 46%,transparent 54% 100%);
+  filter:blur(30px);animation:cine-sweep 18s ease-in-out infinite alternate}
+#top.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+@keyframes cine-sweep{from{transform:translateX(-4%) rotate(-3deg)}to{transform:translateX(4%) rotate(3deg)}}
+
+#top .eyebrow{background:rgba(255,255,255,.08);color:#d6ebe6;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+#top h1{color:#fff;font-size:clamp(34px,5vw,60px);text-shadow:0 10px 40px rgba(0,0,0,.35)}
+#top h1 em{color:transparent;background:linear-gradient(90deg,#ffb199,#ff8a66);-webkit-background-clip:text;background-clip:text}
+#top .lead{color:#c9dcd8}
+#top .btn.primary{background:#c4472a;color:#fff;box-shadow:0 10px 30px rgba(196,71,42,.35)}
+#top .btn.primary:hover{background:#d4553a}
+#top .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.35)}
+#top .btn.ghost:hover{border-color:#ffb199;color:#ffb199}
+#top .tour-link{color:#ffb199}
+
+/* Depth: the three screenshots float in perspective */
+#top .stack{perspective:1400px;transform-style:preserve-3d}
+#top .stack figure{border-color:rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+#top .stack .s1{transform:rotateY(18deg) rotateZ(-4deg) translateZ(-60px);filter:brightness(.8)}
+#top .stack .s2{transform:rotateY(-14deg) rotateZ(3deg) translateZ(-20px);filter:brightness(.9)}
+#top .stack .s3{transform:rotateY(8deg) rotateX(6deg) translateZ(40px)}
+#top .stack::after{content:"";position:absolute;left:10%;right:10%;bottom:-6%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(32,160,142,.45),transparent);filter:blur(10px);z-index:0}
+@media (prefers-reduced-motion:no-preference){
+  #top .stack figure{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+  #top .stack:hover .s1{transform:rotateY(10deg) rotateZ(-6deg) translateZ(-40px) translateX(-10px);filter:brightness(.95)}
+  #top .stack:hover .s2{transform:rotateY(-8deg) rotateZ(5deg) translateZ(0) translateX(10px);filter:brightness(1)}
+  #top .stack:hover .s3{transform:rotateY(0) rotateX(0) translateZ(60px)}
+}
+
+/* Facts as glass cards on the dark stage */
+#top .fact{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+#top .fact b{color:#7fdccd}
+#top .fact span{color:#c9dcd8}
+
+/* Respect settings */
+html[data-motion="reduce"] #top.hero::before{animation:none}
+@media (prefers-reduced-motion:reduce){#top.hero::before{animation:none}}
+html[data-reading="on"] #top.hero{background:var(--bg) !important;color:var(--ink)}
+html[data-reading="on"] #top.hero::before,html[data-reading="on"] #top.hero::after{display:none}
+html[data-reading="on"] #top :is(h1,.lead,.fact span){color:var(--ink);text-shadow:none}
+html[data-reading="on"] #top h1 em{color:var(--teal);background:none}
+html[data-reading="on"] #top .fact b{color:var(--teal)}
+html[data-contrast="high"] #top.hero{background:#000 !important}
+html[data-contrast="high"] #top.hero::before{display:none}
+html[data-contrast="high"] #top :is(.lead,.fact span){color:#fff !important}
+html[data-contrast="high"] #top h1 em{color:#ffe14d;background:none}
+html[data-contrast="high"] #top .btn.ghost{border-color:#fff !important;color:#fff !important}
