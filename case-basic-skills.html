@@ -35,6 +35,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
 .kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text);margin:0 0 10px}
 h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.need{max-width:720px;margin:-12px 0 24px;color:#33434c}
 .lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 .pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
@@ -51,6 +52,7 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:bal
 h2 .n{color:var(--coral);margin-right:8px}
 p{margin:0 0 14px;max-width:760px}
 .muted{color:var(--muted)}
+@media (max-width:640px){table.align thead{display:none}table.align tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}table.align td{display:block;border:0;padding:4px 0}table.align td::before{content:attr(data-h);display:block;font-weight:700;color:var(--teal);font-size:14px}html[lang=en] table.align td::before{content:attr(data-hen)}}
 table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:700;color:var(--teal);background:var(--soft)}
@@ -101,7 +103,8 @@ ul.plain li{margin:0 0 6px}
     <p class="kicker"><span lang="el">Μελέτη περίπτωσης</span><span lang="en">Case study</span></p>
     <h1><span lang="el">Πώς έφτιαξα το «Βασικές δεξιότητες <span style="white-space:nowrap">Η/Υ</span> με τη βοήθεια του AI»</span><span lang="en">How I made “Basic Computer Skills with the help of AI”</span></h1>
     <p class="lead"><span lang="el">Ένα ασύγχρονο μάθημα για Excel, Word και Internet-Outlook. Ήθελα ο εκπαιδευόμενος να μάθει κάνοντας, με εργασίες σαν αυτές που θα συναντήσει στην εξέταση.</span><span lang="en">A self-paced course on Excel, Word and Internet-Outlook. I wanted learners to learn by doing, with tasks like the ones they will meet in the exam.</span></p>
-    <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
+    <p class="need"><strong><span lang="el">Η δυσκολία:</span><span lang="en">The difficulty:</span></strong> <span lang="el">Πολλοί υποψήφιοι ξέρουν τη θεωρία, αλλά δυσκολεύονται να εκτελέσουν μια εργασία στο Excel στον χρόνο της εξέτασης. Η ύλη βασίζεται στην ΚΥΑ 33198/Κ6/2023.</span><span lang="en">Many candidates know the theory but struggle to carry out an Excel task within exam time. The syllabus is based on Joint Ministerial Decision 33198/K6/2023.</span></p>
+    <div class="pills"><span class="pill">E-learning</span><span class="pill">Instructional design</span><span class="pill"><span lang="el">Δικό μου πρόγραμμα</span><span lang="en">My own programme</span></span><span class="pill done"><span lang="el">Ολοκληρώθηκε</span><span lang="en">Completed</span></span></div>
     <p class="row" style="margin:-8px 0 28px"><a class="btn try" href="demo/"><span lang="el">▶ Δοκίμασε μια άσκηση</span><span lang="en">▶ Try an exercise</span></a> <a class="btn try" href="demo/mock/"><span lang="el">▶ Δοκίμασε ένα mini mock test</span><span lang="en">▶ Try a mini mock test</span></a> <span class="lg"><span lang="el">Τα δείγματα είναι στα ελληνικά.</span><span lang="en">The samples are in Greek.</span></span></p>
     <ul class="facts">
       <li><b>3</b><span lang="el">ενότητες: Excel, Word, Internet-Outlook</span><span lang="en">units: Excel, Word, Internet-Outlook</span></li>
@@ -133,6 +136,17 @@ ul.plain li{margin:0 0 6px}
       </tbody>
     </table>
     <p class="muted"><span lang="el">Στις 100 ώρες περιλαμβάνονται και τα τεστ εξάσκησης και τα εργαστήρια. Κάθε τεστ έχει 28 εργασίες και διαρκεί 45 λεπτά.</span><span lang="en">The 100 hours include the practice tests and labs. Each test has 28 tasks and lasts 45 minutes.</span></p>
+    <h3><span lang="el">Στόχος, εξάσκηση και έλεγχος</span><span lang="en">Goal, practice and check</span></h3>
+    <p><span lang="el">Για κάθε στόχο υπάρχει άσκηση που ζητά την ίδια ενέργεια και τρόπος να ελεγχθεί. Παράδειγμα από την ενότητα Excel:</span><span lang="en">For each goal there is practice that asks for the same action, and a way to check it. Example from the Excel unit:</span></p>
+    <table class="align">
+      <thead><tr><th><span lang="el">Ο εκπαιδευόμενος…</span><span lang="en">The learner…</span></th><th><span lang="el">Πώς εξασκείται</span><span lang="en">How they practise</span></th><th><span lang="el">Πώς ελέγχεται</span><span lang="en">How it is checked</span></th></tr></thead>
+      <tbody>
+        <tr><td data-h="Ο εκπαιδευόμενος…" data-hen="The learner…"><span lang="el">Γράφει τύπους και συναρτήσεις στο ελληνικό Excel χωρίς λάθη σύνταξης</span><span lang="en">Writes formulas and functions in Greek Excel without syntax errors</span></td><td data-h="Πώς εξασκείται" data-hen="How they practise"><span lang="el">Προσομοίωση σε τρία βήματα (δες, δοκίμασε με βοήθεια, μόνος σου) με εξήγηση σε κάθε λάθος</span><span lang="en">Three-step simulation (watch, try with help, on your own) with an explanation for every mistake</span></td><td data-h="Πώς ελέγχεται" data-hen="How it is checked"><span lang="el">Εργασίες των τεστ που ζητούν τον ίδιο τύπο</span><span lang="en">Test tasks that ask for the same formula</span></td></tr>
+        <tr><td data-h="Ο εκπαιδευόμενος…" data-hen="The learner…"><span lang="el">Βρίσκει τις εντολές στις ελληνικές διαδρομές του Microsoft 365</span><span lang="en">Finds commands in the Greek Microsoft 365 menus</span></td><td data-h="Πώς εξασκείται" data-hen="How they practise"><span lang="el">Προσομοιώσεις με τις πραγματικές ελληνικές εντολές και διαδρομές</span><span lang="en">Simulations with the real Greek commands and menu paths</span></td><td data-h="Πώς ελέγχεται" data-hen="How it is checked"><span lang="el">Εργασίες των τεστ στις ίδιες διαδρομές</span><span lang="en">Test tasks using the same paths</span></td></tr>
+        <tr><td data-h="Ο εκπαιδευόμενος…" data-hen="The learner…"><span lang="el">Εκτελεί την εργασία στο πραγματικό πρόγραμμα</span><span lang="en">Carries out the task in the real application</span></td><td data-h="Πώς εξασκείται" data-hen="How they practise"><span lang="el">Άσκηση στο δικό του Excel ή Word</span><span lang="en">Exercise in their own Excel or Word</span></td><td data-h="Πώς ελέγχεται" data-hen="How it is checked"><span lang="el">Έλεγχος του δικού του αρχείου</span><span lang="en">Check of their own file</span></td></tr>
+        <tr><td data-h="Ο εκπαιδευόμενος…" data-hen="The learner…"><span lang="el">Ολοκληρώνει εργασίες στον χρόνο της εξέτασης</span><span lang="en">Completes tasks within exam time</span></td><td data-h="Πώς εξασκείται" data-hen="How they practise"><span lang="el">Πέντε τεστ ανά ενότητα, 28 εργασίες σε 45 λεπτά</span><span lang="en">Five tests per unit, 28 tasks in 45 minutes</span></td><td data-h="Πώς ελέγχεται" data-hen="How it is checked"><span lang="el">Βάση 70% εντελώς σωστών εργασιών· κάθε εργασία συνδέεται με σημεία της ύλης και η αναφορά δείχνει ποια σημεία χρειάζονται εξάσκηση</span><span lang="en">70% of tasks fully correct to pass; each task is linked to syllabus points and the report shows which points need more practice</span></td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section>
