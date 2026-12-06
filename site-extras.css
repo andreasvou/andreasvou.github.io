@@ -1,18 +1,18 @@
-/* Scroll reveal, contact band and contact form. Shared by index.html, tech.html and about.html. */
+/* Scroll reveal, contact band, footer and contact form. Shared by index, tech, about and contact pages. */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
-.contact-band{background:#1e2124;color:#e4e8ea;padding:clamp(56px,8vw,100px) 0 32px;text-align:center}
+.contact-band{background:#1e2124;color:#e4e8ea;padding:clamp(56px,8vw,100px) 0;text-align:center;border-bottom:1px solid #33393d}
 .contact-band .eyebrow2{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#c7ced2;margin:0 0 18px}
 .contact-band h2{color:#fff;font-size:clamp(30px,4.4vw,52px);line-height:1.12;margin:0 auto 18px;max-width:900px;text-wrap:balance}
 .contact-band .sub{max-width:680px;margin:0 auto 14px;color:#e4e8ea;font-size:17px}
-.contact-band .free2{display:inline-block;margin:6px 0 30px;padding:6px 14px;border-radius:999px;border:1px solid #444b50;color:#fff;font-size:14px;font-weight:600}
+.contact-band .free2{display:inline-block;margin:6px 0 28px;padding:6px 14px;border-radius:999px;border:1px solid #444b50;color:#fff;font-size:14px;font-weight:600}
 .contact-band .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:#0e6b70;color:#fff;font-weight:600;font-size:17px;text-decoration:none;border-radius:4px}
 .contact-band .go:hover{background:#0c5a5e}
 .contact-band a:focus-visible,.contact-band button:focus-visible,.contact-band input:focus-visible,.contact-band textarea:focus-visible{outline:3px solid #ffc2ad;outline-offset:3px}
 
-.cform{max-width:680px;margin:44px auto 0;background:#fff;color:#16232b;text-align:left;border-radius:16px;padding:clamp(22px,4vw,36px)}
+.cform{max-width:720px;margin:0;border:1px solid #dfe8e4;box-shadow:0 12px 30px rgba(14,90,82,.08);background:#fff;color:#16232b;text-align:left;border-radius:16px;padding:clamp(22px,4vw,36px)}
 .cform h3{margin:0 0 4px;font-size:22px}
 .cform .req-note{margin:0 0 18px;font-size:14px;color:#56656e}
 .cform .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -31,8 +31,17 @@
 .cform .status{margin:14px 0 0;padding:12px 14px;border-radius:8px;font-size:15px}
 .cform .status.ok{background:#dff3e6;color:#1d5a36}
 .cform .status.err{background:#fde7e2;color:#8a2a12}
-.contact-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:36px 0 0}
-.contact-links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid #444b50;color:#fff;text-decoration:none;font-weight:600}
-.contact-links a:hover{border-color:#ffc2ad}
-.contact-band .fine{margin-top:48px;padding-top:20px;border-top:1px solid #33393d;font-size:14px;color:#9aa6ab;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;text-align:left}
 @media (max-width:600px){.cform .row2{grid-template-columns:1fr}}
+
+/* Footer (same look as before) for pages that don't carry the home page styles */
+.site-foot{background:#16232b;color:#c9d6dc;padding:clamp(48px,7vw,80px) 0 32px}
+.site-foot .kicker{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;margin:0 0 8px}
+.site-foot h2{color:#fff;font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 12px;font-weight:800;letter-spacing:-.3px}
+.site-foot .intro{color:#c9d6dc;max-width:640px;margin:0 0 36px}
+.site-foot .free{display:inline-block;margin:0 0 18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid #3a4b55;color:#fff;font-weight:600;font-size:15px}
+.site-foot .links-row{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}
+.site-foot .links-row a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #3a4b55;color:#fff;text-decoration:none;font-weight:600}
+.site-foot .links-row a:hover{border-color:#ffc2ad}
+.site-foot .links-row a.main{background:#c4472a;border-color:#c4472a}
+.site-foot .fine{margin-top:44px;font-size:14px;color:#8fa2ab;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.site-foot a:focus-visible{outline:3px solid #ffc2ad;outline-offset:3px}

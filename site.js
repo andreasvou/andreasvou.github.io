@@ -26,11 +26,14 @@
     if(!form.reportValidity()) return;
     if(form.querySelector('.hp input').value) return;
     var f=form.elements;
-    var d={name:f['name'].value.trim(),email:f['email'].value.trim(),subject:f['subject'].value.trim(),message:f['message'].value.trim()};
+    var first=f['name'].value.trim(), last=f['surname']?f['surname'].value.trim():'';
+    var d={name:(first+' '+last).trim(),email:f['email'].value.trim(),subject:f['subject'].value.trim(),message:f['message'].value.trim()};
     var endpoint=form.getAttribute('data-endpoint');
     if(endpoint){
       var btn=form.querySelector('button'); btn.disabled=true;
-      fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,_subject:d.subject||'Portfolio',message:d.message})})
+      var key=form.getAttribute('data-key');
+      var payload=key?{access_key:key,subject:d.subject||('Portfolio — '+d.name),from_name:d.name,name:d.name,email:d.email,message:d.message,botcheck:false}:{name:d.name,email:d.email,_subject:d.subject||'Portfolio',message:d.message};
+      fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){ if(r.ok){ form.reset(); show('ok'); } else { show('err'); } })
         .catch(function(){ show('err'); })
         .then(function(){ btn.disabled=false; });
