@@ -2,7 +2,7 @@
 (function(){
   var root=document.documentElement;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if('IntersectionObserver' in window && !reduce){
+  if('IntersectionObserver' in window && !reduce && !root.hasAttribute('data-motion')){
     root.classList.add('js');
     var sel='.course,.course .shot,.card,.svc>li,.steps>li,.flow>li,.who-grid>div,.who-card,.who-main,.side,.tech-teaser,.facts .fact,.tl-item,.skills-col,.about-bio,.cform';
     var els=document.querySelectorAll(sel);
