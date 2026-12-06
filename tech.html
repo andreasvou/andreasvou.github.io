@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Τεχνολογία — Ανδρέας Βούλγαρης</title>
+<meta name="description" content="Η τεχνική πλευρά της δουλειάς του Ανδρέα Βούλγαρη: εργαλεία, αυτοματισμοί, LMS, δίκτυα και υπολογιστές. The technical side of Andreas Voulgaris’s work: tools, automations, LMS, networks and computers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f2f7f5; --mint:#e3f1ec; --ink:#16232b; --muted:#56656e;
+  --teal:#0e5a52; --teal2:#12786d; --coral:#e2603f;--coral-text:#c4472a; --line:#e2ebe8;
+  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.back{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.lang button{font:600 14px var(--font);border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.5px;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.need{max-width:720px;margin:-12px 0 24px;color:#33434c}
+.lead{font-size:clamp(18px,1.6vw,20px);color:#33434c;max-width:720px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);border:1px solid var(--line)}
+.pill.wip{background:#fff1e6;color:#9a4a12;border-color:#f6dcc6}
+.pill.done{background:#dff3e6;color:#1d6b3a;border-color:#c6e7d1}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--teal);font-weight:800}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.shot{margin:clamp(28px,4vw,40px) 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(14,90,82,.12)}
+figcaption{font-size:14px;color:var(--muted);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.3px}
+h2 .n{color:var(--coral);margin-right:8px}
+p{margin:0 0 14px;max-width:760px}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--teal);background:var(--soft)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+.dec{background:var(--soft);border-radius:18px;padding:20px 22px}
+.dec h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.dec p{font-size:16px;margin:0 0 6px;color:#33434c}
+.dec p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tools li{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.tools li small{color:var(--muted)}
+ul.plain{margin:0 0 14px;padding-left:22px;max-width:760px}
+ul.plain li{margin:0 0 6px}
+.cta{background:var(--ink);color:#c9d6dc;padding:clamp(40px,6vw,64px) 0;margin-top:clamp(24px,4vw,40px)}
+.cta h2{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.primary{background:var(--coral-text);color:#fff}
+.btn.ghost{border:1.5px solid #3a4b55;color:#fff}
+.btn.try{background:var(--teal);color:#fff}
+.btn.try:hover{background:var(--teal2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.challenge{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 22px;margin:18px 0 8px;background:#fff}
+.challenge h3{font-size:19px;margin:0 0 10px}
+.challenge p{font-size:16px;margin:0 0 8px;color:#33434c}
+.challenge p b{color:var(--ink)}
+.lg{font-size:14px;color:var(--muted);margin-left:8px;white-space:normal}
+@media (max-width:600px){table.align{font-size:14px}table.align td,table.align th{padding-left:6px;padding-right:6px;overflow-wrap:anywhere;hyphens:auto}}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:20px 0 0;padding:0}
+.svc li{background:var(--soft);border-radius:18px;padding:20px 22px}
+.svc h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+.svc p{font-size:16px;margin:0;color:#33434c}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);background:#fff;display:flex;flex-direction:column}
+.card .shot{margin:0 0 20px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.card h3{font-size:22px;margin:12px 0 10px}
+.card p{margin:0 0 12px;color:#33434c;font-size:16px}
+.card .pills{margin:0}
+.code-note{background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 20px;font-size:15px;color:#33434c}
+.code-note ol{margin:6px 0 0;padding-left:20px}
+.btn.line{border:2px solid var(--teal);color:var(--teal);background:#fff;align-self:flex-start;margin-top:auto}
+.btn.line:hover{background:var(--mint)}
+@media (max-width:760px){.svc,.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="el">
+<a class="skip" href="#main"><span lang="el">Μετάβαση στο περιεχόμενο</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html"><span lang="el">← Πίσω στο portfolio</span><span lang="en">← Back to portfolio</span></a>
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker"><span lang="el">Τεχνολογία</span><span lang="en">Technology</span></p>
+    <h1><span lang="el">Η τεχνική πλευρά της δουλειάς μου</span><span lang="en">The technical side of my work</span></h1>
+    <p class="lead"><span lang="el">Από το 2015 δουλεύω στην πληροφορική: δίκτυα, servers, υποστήριξη χρηστών και διαχείριση πλατφορμών. Σήμερα, ως τεχνικός σύμβουλος, βοηθώ επιχειρήσεις και επαγγελματίες σε θέματα τεχνολογίας, AI και ψηφιακού μετασχηματισμού.</span><span lang="en">I’ve worked in IT since 2015: networks, servers, user support and running platforms. Today, as a technical consultant, I help businesses and professionals with technology, AI and digital transformation.</span></p>
+  </div>
+
+  <section>
+    <h2><span lang="el">Τι μπορώ να αναλάβω</span><span lang="en">What I can take on</span></h2>
+    <ul class="svc">
+      <li><h3><span lang="el">Υπολογιστές και δίκτυα</span><span lang="en">Computers and networks</span></h3><p><span lang="el">Windows και Windows Server, χρήστες και δικαιώματα, δίκτυα, συντήρηση υπολογιστών γραφείων και εργαστηρίων κατάρτισης.</span><span lang="en">Windows and Windows Server, users and permissions, networks, and maintenance of office and training-lab computers.</span></p></li>
+      <li><h3><span lang="el">Πλατφόρμες e-learning (LMS)</span><span lang="en">E-learning platforms (LMS)</span></h3><p><span lang="el">Διαχείριση Moodle, MELo και Pixel: χρήστες, μαθήματα, πακέτα SCORM και υποστήριξη εκπαιδευτών και εκπαιδευομένων.</span><span lang="en">Running Moodle, MELo and Pixel: users, courses, SCORM packages and support for trainers and learners.</span></p></li>
+      <li><h3><span lang="el">Google Workspace και αυτοματισμοί</span><span lang="en">Google Workspace and automations</span></h3><p><span lang="el">Διαχείριση λογαριασμών και εργαλείων, και αυτοματισμοί με Google Apps Script για ειδοποιήσεις, ελέγχους και ενημέρωση δεδομένων.</span><span lang="en">Managing accounts and tools, plus Google Apps Script automations for reminders, checks and keeping data up to date.</span></p></li>
+      <li><h3><span lang="el">Συμβουλευτική τεχνολογίας</span><span lang="en">Technology consulting</span></h3><p><span lang="el">Επιλογή εργαλείων, στήσιμο συστημάτων ERP/CRM, χρήση του AI στην καθημερινή δουλειά και ψηφιακός μετασχηματισμός.</span><span lang="en">Choosing tools, setting up ERP/CRM systems, using AI in everyday work, and digital transformation.</span></p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span lang="el">Εργαλεία που κάνουν τη δουλειά πιο απλή</span><span lang="en">Tools that make work simpler</span></h2>
+    <p><span lang="el">Τα καλά μαθήματα χρειάζονται και τεχνολογία που δεν εμποδίζει. Αυτά τα έφτιαξα για να γλιτώνουν οι συνάδελφοι χρόνο σε επαναλαμβανόμενες δουλειές.</span><span lang="en">Good courses also need technology that stays out of the way. I built these so colleagues spend less time on repetitive work.</span></p>
+    <div class="duo">
+      <article class="card">
+        <figure class="shot"><img src="img/it-master-tools.webp" width="800" height="500" loading="lazy" alt="IT Master Tools — οθόνη Σύστημα με δεδομένα επίδειξης / System screen with demo data"></figure>
+        <div class="pills"><span class="pill"><span lang="el">Εφαρμογή Windows</span><span lang="en">Windows app</span></span><span class="pill wip"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span></div>
+        <h3>IT Master Tools</h3>
+        <p><span lang="el">Για όσους φροντίζουν υπολογιστές γραφείων και εργαστηρίων κατάρτισης. Συγκεντρώνει σε μία εφαρμογή Windows τις συνηθισμένες εργασίες συντήρησης, όπως χρήστες, ασφάλεια, δίσκους και δίκτυο, και επιτρέπει μαζικές ενέργειες με αναφορά για όσα έγιναν.</span><span lang="en">For people who look after office and training-lab computers. It brings everyday maintenance tasks, such as users, security, disks and network, into one Windows app, and allows bulk actions with a report of what was done.</span></p>
+        <p class="muted" style="font-size:14px;margin-top:auto"><span lang="el">Η εικόνα δείχνει δεδομένα επίδειξης.</span><span lang="en">The screenshot shows demo data.</span></p>
+      </article>
+      <article class="card">
+        <div class="code-note"><b><span lang="el">Πριν → μετά</span><span lang="en">Before → after</span></b>
+          <ol><li><span lang="el">Έλεγχοι και υπενθυμίσεις με το χέρι, κάθε εβδομάδα</span><span lang="en">Checks and reminders by hand, every week</span></li><li><span lang="el">Αυτόματες ειδοποιήσεις και έλεγχοι εγγραφών</span><span lang="en">Automatic reminders and enrolment checks</span></li></ol>
+        </div>
+        <div class="pills"><span class="pill"><span lang="el">Αυτοματοποίηση</span><span lang="en">Automation</span></span></div>
+        <h3><span lang="el">Αυτοματισμοί με Google Apps Script</span><span lang="en">Google Apps Script automations</span></h3>
+        <p><span lang="el">Μικρά scripts πάνω στο Google Workspace που αναλαμβάνουν τις βαρετές δουλειές: ειδοποιήσεις, ελέγχους εγγραφών και ενημέρωση δεδομένων ανάμεσα σε εργαλεία. Λιγότερη ρουτίνα και λιγότερα λάθη, ώστε η ομάδα να ασχολείται με τους εκπαιδευόμενους.</span><span lang="en">Small scripts on Google Workspace that take over the dull jobs: reminders, enrolment checks and keeping data in sync between tools. Less routine and fewer errors, so the team can focus on learners.</span></p>
+        <p class="muted" style="font-size:14px"><span lang="el">Ο κώδικας που γράφτηκε για εργοδότες δεν δημοσιεύεται· στο GitHub υπάρχουν ξαναγραμμένα παραδείγματα με ψεύτικα δεδομένα.</span><span lang="en">Code written for employers isn’t published; GitHub has rewritten examples with sample data.</span></p>
+        <a class="btn line" href="https://github.com/andreasvou/apps-script-automations" rel="noopener"><span lang="el">Δείτε τα παραδείγματα στο GitHub →</span><span lang="en">See the examples on GitHub →</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="el">Τεχνολογίες που χρησιμοποιώ</span><span lang="en">Technologies I use</span></h2>
+    <ul class="tools"><li>Windows Server</li><li><span lang="el">Δίκτυα</span><span lang="en">Networks</span></li><li>Google Workspace</li><li>Google Apps Script</li><li>Moodle</li><li>MELo</li><li>Pixel</li><li>SCORM</li><li>ERP/CRM</li><li>AI</li></ul>
+  </section>
+</div>
+
+<div class="cta">
+  <div class="wrap">
+    <h2><span lang="el">Χρειάζεστε τεχνική βοήθεια;</span><span lang="en">Need technical help?</span></h2>
+    <p><span lang="el">Συνεργάζομαι ως ελεύθερος επαγγελματίας (freelancer), με έκδοση τιμολογίου.</span><span lang="en">I work as a freelancer and issue invoices.</span></p>
+    <div class="row">
+      <a class="btn primary" href="index.html#contact"><span lang="el">Επικοινωνία</span><span lang="en">Get in touch</span></a>
+      <a class="btn ghost" href="index.html#work"><span lang="el">Δείτε τα μαθήματα</span><span lang="en">See the courses</span></a>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'Technology — Andreas Voulgaris' : 'Τεχνολογία — Ανδρέας Βούλγαρης';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('pf-lang', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'el');
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,7 @@ LAYOUT: intro + screen stack, a quiet facts row, large course cards, two tool ca
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (max-width:860px){html{scroll-padding-top:120px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
 body.en [lang="el"]:not(html), body.el [lang="en"]:not(html){display:none !important}
 a{color:var(--teal2)}
@@ -44,7 +45,13 @@ nav.links a:hover{color:var(--teal)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
 .lang button{background:transparent;color:var(--muted);border:0;padding:8px 14px;min-height:38px;font:600 13px var(--font);cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
-@media (max-width:720px){nav.links{display:none}}
+@media (max-width:860px){
+  header.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}
+  nav.links{order:3;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{flex:none;font-size:13.5px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
+}
+nav.links a{white-space:nowrap}
 
 /* hero */
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(36px,5vw,64px);background:linear-gradient(180deg,var(--soft),#fff 85%)}
@@ -216,6 +223,11 @@ footer .intro{color:#c9d6dc}
 .free{display:inline-block;margin:0 0 18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid #3a4b55;color:#fff;font-weight:600;font-size:15px}
 .fine{margin-top:44px;font-size:14px;color:#8fa2ab;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tech-teaser{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:2px solid var(--teal);border-radius:24px;padding:clamp(20px,3vw,32px);background:var(--soft);text-decoration:none;color:var(--ink)}
+.tech-teaser b{display:block;font-size:clamp(21px,2.2vw,26px);line-height:1.2;margin-bottom:6px}
+.tech-teaser .tt{display:block;color:#33434c;font-size:16px}
+.tech-teaser:hover{background:var(--mint)}
+.tech-teaser:hover .btn{background:var(--teal2)}
 .course.solo{grid-template-columns:1fr}
 </style>
 </head>
@@ -227,11 +239,9 @@ footer .intro{color:#c9d6dc}
     <a class="brand" href="#top"><span lang="el">Ανδρέας Βούλγαρης</span><span lang="en">Andreas Voulgaris</span><i>.</i></a>
     <nav class="links" aria-label="Menu">
       <a href="#work"><span lang="el">Δουλειά</span><span lang="en">Work</span></a>
-      <a href="#who"><span lang="el">Για ποιους</span><span lang="en">Who I help</span></a>
       <a href="#services"><span lang="el">Υπηρεσίες</span><span lang="en">Services</span></a>
-      <a href="#approach"><span lang="el">Πώς δουλεύω</span><span lang="en">Approach</span></a>
+      <a href="tech.html"><span lang="el">Τεχνολογία</span><span lang="en">Technology</span></a>
       <a href="#about"><span lang="el">Σχετικά</span><span lang="en">About</span></a>
-      <a href="#faq"><span lang="el">FAQ</span><span lang="en">FAQ</span></a>
       <a href="#contact"><span lang="el">Επικοινωνία</span><span lang="en">Contact</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Γλώσσα / Language">
@@ -332,28 +342,12 @@ footer .intro{color:#c9d6dc}
 
 <section id="tools" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker"><span lang="el">Και από την πλευρά της τεχνολογίας</span><span lang="en">On the technology side</span></p>
-    <h2><span lang="el">Εργαλεία που κάνουν τη δουλειά πιο απλή</span><span lang="en">Tools that make work simpler</span></h2>
-    <p class="intro"><span lang="el">Τα καλά μαθήματα χρειάζονται και τεχνολογία που δεν εμποδίζει. Αυτά τα έφτιαξα για να γλιτώνουν οι συνάδελφοι χρόνο σε επαναλαμβανόμενες δουλειές.</span><span lang="en">Good courses also need technology that stays out of the way. I built these so colleagues spend less time on repetitive work.</span></p>
-    <div class="duo">
-      <article class="card">
-        <figure class="shot"><img src="img/it-master-tools.webp" width="800" height="500" loading="lazy" alt="IT Master Tools — οθόνη Σύστημα με δεδομένα επίδειξης / System screen with demo data"></figure>
-        <div class="pills"><span class="pill"><span lang="el">Εφαρμογή Windows</span><span lang="en">Windows app</span></span><span class="pill wip"><span lang="el">Σε εξέλιξη</span><span lang="en">In progress</span></span></div>
-        <h3>IT Master Tools</h3>
-        <p><span lang="el">Για όσους φροντίζουν υπολογιστές γραφείων και εργαστηρίων κατάρτισης. Συγκεντρώνει σε μία εφαρμογή Windows τις συνηθισμένες εργασίες συντήρησης, όπως χρήστες, ασφάλεια, δίσκους και δίκτυο, και επιτρέπει μαζικές ενέργειες με αναφορά για όσα έγιναν.</span><span lang="en">For people who look after office and training-lab computers. It brings everyday maintenance tasks, such as users, security, disks and network, into one Windows app, and allows bulk actions with a report of what was done.</span></p>
-        <p class="more" style="font-weight:400;color:var(--muted);font-size:14px"><span lang="el">Η εικόνα δείχνει δεδομένα επίδειξης.</span><span lang="en">The screenshot shows demo data.</span></p>
-      </article>
-      <article class="card">
-        <div class="code-note"><b><span lang="el">Πριν → μετά</span><span lang="en">Before → after</span></b>
-          <ol><li><span lang="el">Έλεγχοι και υπενθυμίσεις με το χέρι, κάθε εβδομάδα</span><span lang="en">Checks and reminders by hand, every week</span></li><li><span lang="el">Αυτόματες ειδοποιήσεις και έλεγχοι εγγραφών</span><span lang="en">Automatic reminders and enrolment checks</span></li></ol>
-        </div>
-        <div class="pills"><span class="pill"><span lang="el">Αυτοματοποίηση</span><span lang="en">Automation</span></span></div>
-        <h3><span lang="el">Αυτοματισμοί με Google Apps Script</span><span lang="en">Google Apps Script automations</span></h3>
-        <p><span lang="el">Μικρά scripts πάνω στο Google Workspace που αναλαμβάνουν τις βαρετές δουλειές: ειδοποιήσεις, ελέγχους εγγραφών και ενημέρωση δεδομένων ανάμεσα σε εργαλεία. Λιγότερη ρουτίνα και λιγότερα λάθη, ώστε η ομάδα να ασχολείται με τους εκπαιδευόμενους.</span><span lang="en">Small scripts on Google Workspace that take over the dull jobs: reminders, enrolment checks and keeping data in sync between tools. Less routine and fewer errors, so the team can focus on learners.</span></p>
-        <p style="font-size:14px;color:var(--muted)"><span lang="el">Ο κώδικας που γράφτηκε για εργοδότες δεν δημοσιεύεται· στο GitHub υπάρχουν ξαναγραμμένα παραδείγματα με ψεύτικα δεδομένα.</span><span lang="en">Code written for employers isn’t published; GitHub has rewritten examples with sample data.</span></p>
-        <a class="more btn ghost" href="https://github.com/andreasvou/apps-script-automations" rel="noopener" style="align-self:flex-start;margin-top:auto"><span lang="el">Δείτε τα παραδείγματα στο GitHub →</span><span lang="en">See the examples on GitHub →</span></a>
-      </article>
-    </div>
+    <a class="tech-teaser" href="tech.html">
+      <span><span class="kicker" style="margin:0 0 6px"><span lang="el">Και από την πλευρά της τεχνολογίας</span><span lang="en">On the technology side</span></span>
+      <b><span lang="el">Εργαλεία, αυτοματισμοί και τεχνική υποστήριξη</span><span lang="en">Tools, automations and technical support</span></b>
+      <span class="tt"><span lang="el">IT Master Tools, αυτοματισμοί με Google Apps Script, LMS, δίκτυα και υπολογιστές.</span><span lang="en">IT Master Tools, Google Apps Script automations, LMS, networks and computers.</span></span></span>
+      <span class="btn primary" aria-hidden="true"><span lang="el">Δείτε τη σελίδα →</span><span lang="en">See the page →</span></span>
+    </a>
   </div>
 </section>
 
