@@ -144,3 +144,6 @@ a:hover>.av-logo .avl-cap,a:focus-visible>.av-logo .avl-cap{transform:rotate(-6d
 @media (prefers-reduced-motion:reduce){.av-logo *{animation:none !important;transition:none !important}}
 @media (max-width:600px){.av-logo{height:28px}.brand.has-logo .av-logo{margin-right:8px}}
 @media (max-width:440px){.av-logo{height:24px}.brand.has-logo{font-size:15px}.brand.has-logo .av-logo{margin-right:6px}header.top .wrap{column-gap:8px}.lang button{padding-left:11px;padding-right:11px}}
+.brand.has-logo{flex:none}
+@media (max-width:1100px) and (min-width:601px){.a11y-btn .a11y-txt{display:none}.a11y-btn{padding:0;width:42px}nav.links{gap:16px}}
+@media (max-width:1000px) and (min-width:861px){.brand.has-logo>span,.brand.has-logo>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
