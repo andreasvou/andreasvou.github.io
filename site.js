@@ -32,7 +32,7 @@
     if(endpoint){
       var btn=form.querySelector('button'); btn.disabled=true;
       var key=form.getAttribute('data-key');
-      var payload=key?{access_key:key,subject:d.subject||('Portfolio — '+d.name),from_name:d.name,name:d.name,email:d.email,message:d.message,botcheck:false}:{name:d.name,email:d.email,_subject:d.subject||'Portfolio',message:d.message};
+      var payload=key?{access_key:key,subject:'[Portfolio] '+(d.subject||('Νέο μήνυμα από '+d.name)),from_name:'Portfolio Ανδρέα Βούλγαρη',name:d.name,email:d.email,message:d.message,botcheck:false}:{name:d.name,email:d.email,_subject:d.subject||'Portfolio',message:d.message};
       fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){ if(r.ok){ return r.json(); } throw new Error('Submission failed'); })
         .then(function(result){ if(result.success === true){ form.reset(); show('ok'); } else { show('err'); } })
