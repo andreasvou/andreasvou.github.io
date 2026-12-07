@@ -14,7 +14,7 @@
 
   var form=document.getElementById('cform');
   if(!form) return;
-  var to='a1voulgaris@gmail.com';
+  var to='voulgaris.info@gmail.com';
   function lang(){ return document.body.classList.contains('en')?'en':'el'; }
   function show(kind){
     form.querySelectorAll('.status').forEach(function(s){ s.hidden=true; });
@@ -34,7 +34,8 @@
       var key=form.getAttribute('data-key');
       var payload=key?{access_key:key,subject:d.subject||('Portfolio — '+d.name),from_name:d.name,name:d.name,email:d.email,message:d.message,botcheck:false}:{name:d.name,email:d.email,_subject:d.subject||'Portfolio',message:d.message};
       fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
-        .then(function(r){ if(r.ok){ form.reset(); show('ok'); } else { show('err'); } })
+        .then(function(r){ if(r.ok){ return r.json(); } throw new Error('Submission failed'); })
+        .then(function(result){ if(result.success === true){ form.reset(); show('ok'); } else { show('err'); } })
         .catch(function(){ show('err'); })
         .then(function(){ btn.disabled=false; });
     } else {
