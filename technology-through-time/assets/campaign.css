@@ -31,6 +31,11 @@ nav a,.tools button{padding:.35rem 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;padding:0;list-style:none}
 .card,.comparison section{background:var(--panel);border:1px solid var(--line);padding:1.2rem;border-radius:.75rem}
 .card h3{margin:.4em 0}
+.card-photo{margin-top:1rem}
+.card-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#263743;border-radius:.45rem}
+.card-photo figcaption{font-size:.77rem;line-height:1.45;overflow-wrap:anywhere}
+.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.photo-pair img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#263743;border-radius:.45rem}
 .controls{margin-block:2rem .7rem}
 label{display:grid;gap:.2rem;font-weight:600}
 input,select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:.35rem;min-height:44px;padding:.35rem .65rem}
@@ -42,5 +47,6 @@ article figure{max-width:43rem;margin-block:1.5rem}
 .comparison{align-items:stretch}
 footer{padding-block:2rem;border-top:1px solid var(--line);margin-top:3rem}
 a[id]{scroll-margin-top:1rem}
-@media(max-width:42rem){.hero,.comparison{grid-template-columns:1fr}.controls{align-items:stretch}.controls label{width:100%}}
+@media(max-width:42rem){.hero,.comparison,.photo-pair{grid-template-columns:1fr}.controls{align-items:stretch}.controls label{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
